@@ -16,9 +16,15 @@ The panel follows the device language by default and falls back to English. The 
 - **Volume** changes the player volume when you scroll over the artwork or video. Each step is five percentage points by default. Hold Shift for one point. Middle-click or use `Shift + M` to mute and restore. You can reverse the direction, change the step, hide the indicator or enable scrolling across the player bar. System volume stays unchanged.
 - **Equalizer** provides ten bands, three presets, stereo balance and mono mixing. Start a compatible track before enabling effects. The audio graph is opt-in per session and rejects encrypted or cross-origin media sources.
 
+**Queue files.** Export the current queue to JSON or load a previously exported file in Session and queue. Import stages the tracks for review. Choose Resume queue to start playback. The limit is 1,000 entries and 1 MiB. Queue files contain track metadata and IDs only.
+
+**Fade in and out.** Enable the equalizer for the session to apply a fade of up to ten seconds at each end of a compatible stream. The player still loads one stream at a time.
+
+**Local files.** Open Local files from the system tray. Add audio files you own, then click a track or press play. Adjust the crossfade from zero to twelve seconds. The two local players overlap for at most half of the outgoing track. Format support depends on the webview. The local window and YouTube Music have independent controls. Pause streaming first to avoid simultaneous playback. Closing the main window also closes the local player.
+
 ## Synced lyrics
 
-Open **Patches → Lyrics** and load a local LRC or opt in to automatic matching. Open the song view and select **Lyrics**. The current line scrolls into view. You can click a line to seek, scroll manually to pause tracking for 4.5 seconds, or turn off following and blur independently. Timed words light up if the file provides word timestamps. Without a match the original lyrics remain available. The floating overlay is now optional and stays hidden while the synced panel is visible.
+Open **Patches → Lyrics** and load a local LRC, SRT or WebVTT file or opt in to automatic matching. Open the song view and select **Lyrics**. The current line scrolls into view. You can click a line to seek, scroll manually to pause tracking for 4.5 seconds, or turn off following and blur independently. Karaoke highlighting fills the current word from left to right with a soft glow. Enhanced LRC word or syllable timestamps control the fill when present. For ordinary line cues, the app estimates the timing from word lengths and the next line. It cannot hear or align vocals. SRT and WebVTT use cue starts only. Performance mode disables the continuous frame loop and glow. Use the timing slider to correct a constant offset. Without a match the original lyrics remain available. The floating overlay is now optional and stays hidden while the synced panel is visible.
 
 ## Appearance and navigation
 
@@ -30,7 +36,7 @@ Open **Patches → Lyrics** and load a local LRC or opt in to automatic matching
 | Home | Hide Shorts, podcasts, category suggestions, horizontal shelves or grids. Use compact album cards. |
 | Performance | Control app animations independently of system motion settings. Performance mode disables app transitions and blur. Switching it off restores the previous animation preference. |
 | Desktop | Toggle playback shortcuts, use a smaller toolbar icon, clean selected links or copy the current track link. |
-| Backup | Export and import patch preferences as JSON. The import keeps local choices for queue saving, automatic playback, online lyrics and SponsorBlock. |
+| Backup | Export and import patch preferences and EQ levels as JSON. The import keeps local choices for queue saving, automatic playback, online lyrics, SponsorBlock and dislike lookup. |
 
 Use `Ctrl + Alt + M` to switch between the main window and the always-on-top mini player. You can also start the executable with `--mini`. In the mini player or compact dock, drag the title left for the next track or right for the previous one. Use the speaker button to mute or restore audio.
 
@@ -42,6 +48,17 @@ Use `Ctrl + Alt + M` to switch between the main window and the always-on-top min
 
 **Discord Rich Presence** requires a running Discord desktop client and a Discord application ID supplied through `YTMUSIC_DISCORD_ID`. Enable sharing in the tray. See [what gets shared](PRIVACY.md#optional-services).
 
+**[Return YouTube Dislike](https://returnyoutubedislike.com/)** displays estimated dislikes next to the normal rating controls when available. You can show dislikes as a percentage of total ratings. The compact dock omits the badge. See Patches for both counts. The app sends no votes.
+
+**Listening history.** Configure your own credentials in the environment before launching the desktop process. Each service requires a separate opt-in from the native tray on each launch. The Scrobbling panel shows the switches' state. Missing credentials disable the corresponding tray entry.
+
+| Service | Required environment variables |
+| --- | --- |
+| [ListenBrainz](https://listenbrainz.org/profile/) | `YTMUSIC_LISTENBRAINZ_TOKEN` |
+| [Last.fm](https://www.last.fm/api/authentication) | `YTMUSIC_LASTFM_KEY`, `YTMUSIC_LASTFM_SECRET`, `YTMUSIC_LASTFM_SESSION` |
+
+For online tracks longer than 30 seconds, the player counts active listening time up to half the duration or four minutes, whichever comes first. Pauses, ads and seek jumps do not count. Submissions are attempted once per play. There is no offline retry queue or built-in token sign-in. Read [privacy and security](PRIVACY.md) before enabling these services.
+
 ## Sign-in and account switching
 
 Sign in from YouTube Music or use **Google · YouTube Music** in the tray. The app opens a separate sign-in window without player patches, using the same webview profile. Returning to Music closes it and reloads the main window. If Google stalls after you complete sign-in, close just the sign-in window to refresh Music. This also interrupts current playback. Google may reject embedded sign-in.
@@ -50,7 +67,7 @@ Sign in from YouTube Music or use **Google · YouTube Music** in the tray. The a
 
 - Playback depends on YouTube Music’s internal interfaces, including the `STATE_STORE_TOKEN` approach studied in [ytmdesktop](https://github.com/ytmdesktop/ytmdesktop). Upstream changes can break playback, queue restoration or patches.
 - Queue restoration depends on available tracks and the site's queue service. Google may reject embedded sign-in. Linux tray behavior depends on the desktop environment.
-- Streaming requires a connection. This build does not export music files or provide offline downloads.
+- YouTube Music streaming requires a connection. This build does not export streamed audio or download songs for offline playback. Local playback requires your own files.
 - TODO: Verify interactive sign-in and account switching with a real account, and test installed builds on Linux and both Mac architectures.
 - In signed-out headless Edge tests, the same 186-second track stalled near 60 seconds with and without patches. A separate Windows WebView2 test build played through 94 seconds and buffered the full track. The cause of the headless stall is unknown.
 
