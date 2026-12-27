@@ -75,6 +75,7 @@ async function trackLyrics(id){
   }finally{clearTimeout(timer);lyricsRefresh();}
 }
 function buildLyricsDisplay(words){
+  const panel=lyricsPanel();
   let shown,painted=-2,wordsTimed=[];
   const before=element(words,'div','',{class:'neighbor'});
   const now=element(words,'div','',{class:'sung'});
@@ -82,9 +83,12 @@ function buildLyricsDisplay(words){
   const progress=element(words,'div','',{class:'timeline'});
   function draw(){
     const m=media();
-    if(!prefs.lyrics || !m || !lrc.length || lrcId!==loadedId || adActive()){words.hidden=true;return;}
+    if(!prefs.lyrics || !m || !lrc.length || lrcId!==loadedId || adActive()){
+      words.hidden=true;panel.reset();return;
+    }
     const time=m.currentTime+prefs.offset/1000;
     const i=activeRow(lrc,time);
+    if(panel.update(i,time,m) || !prefs.floatingLyrics){words.hidden=true;return;}
     if(i<0){words.hidden=true;return;}
     const [start,text,timed]=lrc[i];
     words.hidden=!text;

@@ -79,12 +79,27 @@ jobs:
           cargo test --release --locked --features tauri/custom-protocol
 
       - name: Build packages
-        if: matrix.platform != 'macos-arm64'
+        if: runner.os != 'macOS'
         run: npm run tauri -- build --ci --bundles ${{ matrix.bundles }} -- --locked
 
-      - name: Build Apple silicon DMG
-        if: matrix.platform == 'macos-arm64'
-        run: npm run tauri -- build --ci --target aarch64-apple-darwin --bundles dmg -- --locked
+      - name: Build macOS DMG
+        if: runner.os == 'macOS'
+        shell: bash
+        env:
+          MAC_TARGET: ${{ matrix.target }}
+        run: |
+          set -eo pipefail
+          args=(--ci --bundles dmg)
+          if [[ -n "$MAC_TARGET" ]]; then args+=(--target "$MAC_TARGET"); fi
+          for attempt in 1 2 3; do
+            if npm run tauri -- build "${args[@]}" -- --locked 2>&1 | tee "$RUNNER_TEMP/bundle.log"; then
+              exit 0
+            fi
+            if [[ "$attempt" == 3 ]] || ! grep -Eq 'hdiutil: .*Resource busy' "$RUNNER_TEMP/bundle.log"; then
+              exit 1
+            fi
+            sleep "$((attempt * 8))"
+          done
 
       - uses: actions/upload-artifact@v4
         with:

@@ -21,16 +21,20 @@ if(!Object.hasOwn(languages,choice)) choice='auto';
 let language=pickLocale(choice==='auto'?deviceLanguage:choice);
 function t(id){return languages[language][id]??languages.en[id]??id;}
 const defaults={
+  motion:true,
+  glassMenu:true,dim:55,menuBlur:22,menuOpacity:84,hideHome:false,hideExplore:false,hideLibrary:false,
+  hideUpgrade:true,hideCast:false,noRows:false,noGrid:false,shareYT:false,startPage:0,
   coverWheel:true,volumeHud:true,middleMute:true,reverseWheel:false,
   glass:true, blur:28, radius:34, opacity:76, width:94, plain:false, lite:false, round:true, glow:false,dynamic:false,
   repeat:true, queue:false, position:true, shuffle:true, volume:true, speed:100, wheel:false, step:5, seek:10,
   ads:true, filter:true, skipAds:true, quietAds:true, sponsor:false, nonMusic:false, hideVideo:false,
-  onlineLyrics:false,karaoke:true,offset:0,nearby:true,
+  onlineLyrics:false,karaoke:true,offset:0,nearby:true,floatingLyrics:false,followLine:true,blurLines:true,
   compact:false, sidebar:false, noShorts:false, noPodcasts:false, focus:false, cleanLinks:false,
   chords:true, lyrics:false, lyricsSize:20, minimal:false, autoresume:false,
   dbl:false, endPause:false, accent:270,dock:false,mono:false,balance:0
 };
 const limits={offset:[-5000,5000],blur:[0,48],radius:[0,48],opacity:[30,100],width:[80,100],speed:[50,200],step:[1,20],seek:[2,60],lyricsSize:[14,40],balance:[-100,100],accent:[0,360]};
+Object.assign(limits,{dim:[0,90],menuBlur:[0,48],menuOpacity:[30,100],startPage:[0,2]});
 function settings(raw) {
   const out={...defaults};
   for(const k of Object.keys(defaults)){

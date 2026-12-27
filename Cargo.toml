@@ -1,6 +1,6 @@
 [package]
 name="ytmusic-rust"
-version="0.2.3"
+version="0.2.4"
 edition="2021"
 [features]
 custom-protocol= ["tauri/custom-protocol"]

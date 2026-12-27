@@ -1,11 +1,11 @@
 // Offline WebView behavior test. Every request is intercepted and fulfilled locally.
 const assert=require('node:assert/strict');
 const {chromium}=require('playwright-core');
-const code=require('./source.cjs').replace("mode:'closed'","mode:'open'");
+const code=require('./source.cjs').replaceAll("mode:'closed'","mode:'open'");
 const html=`<!doctype html><html><head><meta charset="utf-8"><title>Fixture</title>
 <style>body{color:#aaa;background:linear-gradient(135deg,#30203d,#0a0a10);min-height:100vh;margin:0}
 ytmusic-player-bar{display:block;padding:24px;height:86px}ytmusic-app{display:block}</style></head>
-<body><ytmusic-app><ytmusic-player-bar id="player-bar"><span class="title">Deneme</span></ytmusic-player-bar>
+<body><ytmusic-app><ytmusic-nav-bar><div id="right-content"></div></ytmusic-nav-bar><ytmusic-player-bar id="player-bar"><span class="title">Deneme</span></ytmusic-player-bar>
 <ytmusic-player style="display:block;width:420px;height:340px"><div id="song-image">Cover</div>
 <div id="movie_player"><video></video><button class="ytp-skip-ad-button">Atla</button></div></ytmusic-player></ytmusic-app>
 <script>
@@ -51,7 +51,7 @@ document.querySelector('.ytp-skip-ad-button').onclick=()=>window.skipped=true;
 (async()=>{
 const browser=await chromium.launch({channel:'msedge',headless:true});
 try{
- const page=await browser.newPage({viewport:{width:1280,height:800}});
+ const page=await browser.newPage({viewport:{width:1280,height:800},reducedMotion:'reduce'});
  page.setDefaultTimeout(4000);
  const errors=[];page.on('pageerror',e=>errors.push(e.message));
  const fixture={playerResponse:{adSlots:[1],playerAds:[1],adPlacements:[1],streamingData:{ok:true},videoDetails:{videoId:'aaaaaaaaaaa'}}};
@@ -69,6 +69,20 @@ try{
  const box=name=>page.getByRole('checkbox',{name,exact:true});
  const click=async name=>btn(name).click();
  await click('Yamalar');
+ assert.equal(await page.locator('ytmusic-nav-bar #ytmr-tools').count(),1);
+ assert(await page.evaluate(()=>matchMedia('(prefers-reduced-motion: reduce)').matches));
+ const animation=()=>page.locator('dialog').evaluate(el=>getComputedStyle(el).animationName);
+ assert.equal(await animation(),'enter');
+ await click('Performans');
+ await box('Performans modu').check();
+ assert.equal(await animation(),'none');
+ assert(await box('Uygulama animasyonları').isDisabled());
+ await box('Performans modu').uncheck();
+ assert.equal(await animation(),'enter');
+ await box('Uygulama animasyonları').uncheck();
+ assert.equal(await animation(),'none');
+ await box('Uygulama animasyonları').check();
+ await click('Görünüm');
  await page.getByText('Oynatıcı bağlı').waitFor();
  const locales=require('../ui/locales.json');
  const choice=page.getByRole('combobox');
@@ -89,7 +103,8 @@ try{
  if(process.env.SCREEN)await page.screenshot({path:process.env.SCREEN});
  const search=page.getByRole('searchbox');
  await search.fill('bulaniklik');
- assert.equal(await page.getByRole('slider',{name:'Bulanıklık'}).count(),1);
+ assert.equal(await page.getByRole('slider',{name:'Bulanıklık',exact:true}).count(),1);
+ assert.equal(await page.getByRole('slider',{name:'Cam menüler · Bulanıklık',exact:true}).count(),1);
  await search.fill('');
  await box('Yüzen cam oynatıcı').uncheck();
  assert.equal(await page.locator('ytmusic-player-bar').evaluate(e=>getComputedStyle(e).position),'static');
@@ -201,6 +216,24 @@ try{
  await box('Şarkı sözlerini otomatik bul').check();
  await page.locator('#lyricsSource').filter({hasText:'LRCLIB'}).waitFor();
  await click('Kapat');
+ assert(await page.locator('#words').isHidden());
+ await page.evaluate(()=>{
+   const p=document.createElement('ytmusic-player-page');
+   p.innerHTML='<div id="side-panel" style="position:fixed;top:12px;right:50px;width:360px"><tp-yt-paper-tab aria-selected="false">Queue</tp-yt-paper-tab><tp-yt-paper-tab aria-selected="true">Lyrics</tp-yt-paper-tab><ytmusic-tab-renderer style="height:330px;display:block"><ytmusic-description-shelf-renderer style="display:block">Native</ytmusic-description-shelf-renderer></ytmusic-tab-renderer></div>';
+   document.body.append(p);
+   m.dispatchEvent(new Event('timeupdate'));
+ });
+ const panel=page.locator('#ytmr-synced');
+ assert.equal(await panel.locator('.active').textContent(),'One two');
+ assert.equal(await panel.locator('.active span').count(),2);
+ assert(await page.locator('ytmusic-description-shelf-renderer').isHidden());
+ await panel.locator('button').last().click();
+ assert.equal(await page.evaluate(()=>Math.floor(m.currentTime)),70);
+ await page.evaluate(()=>{m.currentTime=47;m.dispatchEvent(new Event('timeupdate'));document.querySelectorAll('tp-yt-paper-tab')[1].setAttribute('aria-selected','false')});
+ await panel.waitFor({state:'detached'});
+ assert(await page.locator('ytmusic-description-shelf-renderer').isVisible());
+ assert(await page.locator('#words').isHidden());
+ await click('Yamalar');await box('Sözleri oynatıcı üzerinde göster').check();await click('Kapat');
  assert.equal(await page.locator('#words .sung').textContent(),'One two');
  assert.equal(await page.locator('#words .sung span').count(),2);
  await page.evaluate(()=>{queue={...queue,items:[make('aaaaaaaaaaa',true)]};emit()});

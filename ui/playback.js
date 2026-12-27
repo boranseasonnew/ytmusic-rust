@@ -146,12 +146,12 @@ function initPlayback(){
     const run=keys[e.code];if(run){e.preventDefault();e.stopPropagation();run();}
   },true);
   document.addEventListener('copy',e=>{
-    if(!prefs.cleanLinks)return;
+    if(!e.clipboardData)return;
     const str=window.getSelection()?.toString().trim();
-    if(!str || !/^https:\/\/(music\.|www\.)?youtube\.com\/watch\?/.test(str))return;
-    const url=new URL(str);if(!validId(url.searchParams.get('v')))return;
-    for(const k of ['si','feature','pp','utm_source','utm_campaign','utm_medium'])url.searchParams.delete(k);
-    e.clipboardData?.setData('text/plain',url.href);e.preventDefault();
+    if(!str)return;
+    const next=cleanShare(str);
+    if(next===str)return;
+    e.clipboardData.setData('text/plain',next);e.preventDefault();
   });
   window.addEventListener('pagehide',()=>savePosition(true));
   for(const name of ['timeupdate','loadedmetadata','play','pause','ended','volumechange','durationchange']){

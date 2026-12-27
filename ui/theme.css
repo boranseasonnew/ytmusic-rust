@@ -14,11 +14,10 @@ button:hover{background:#ffffff15}button:focus-visible,input:focus-visible,selec
 #muteControl{color:#e5d9ff;background:#bb9aff1f}
 #muteControl[aria-pressed=true]{background:#fc85852e;color:#ffaba9}
 svg{width:19px;height:19px;flex:none;fill:none;stroke:currentColor;stroke-linecap:round;stroke-linejoin:round;stroke-width:1.75}
-#open,#toast{position:fixed;z-index:2147483645;border:1px solid #ffffff30;background:linear-gradient(145deg,#36333fbf,#141319e8);box-shadow:0 7px 24px #0005,inset 0 1px #ffffff15;backdrop-filter:blur(22px);border-radius:30px;font-weight:600}
-#open{right:22px;bottom:108px;padding:10px 16px}#open:hover{background:#413656}#open svg{color:var(--purple)}
+#toast{position:fixed;z-index:2147483645;border:1px solid #ffffff30;background:linear-gradient(145deg,#36333fbf,#141319e8);box-shadow:0 7px 24px #0005,inset 0 1px #ffffff15;backdrop-filter:blur(22px);border-radius:30px;font-weight:600}
 #toast{left:50%;bottom:123px;padding:10px 20px;transform:translateX(-50%);pointer-events:none}
 dialog{color:inherit;background:linear-gradient(122deg,#1b1923f7,#0c0c10fc 46%);border:1px solid #ffffff23;padding:0;border-radius:25px;width:min(820px,95vw);height:min(625px,92vh);box-shadow:0 24px 100px #000b;overflow:hidden}
-dialog::backdrop{background:#03030699;backdrop-filter:blur(7px)}
+dialog::backdrop{background:rgba(3,3,6,var(--dim,.55))}
 #frame{height:100%;display:grid;grid-template-columns:225px 1fr;grid-template-rows:1fr 46px}
 aside,main{overflow:auto;scrollbar-width:thin;scrollbar-color:#494751 transparent;min-width:0}
 aside{padding:22px 13px 16px;border-right:1px solid var(--line);background:#ffffff03}
@@ -68,12 +67,18 @@ footer{grid-column:1/-1;border-top:1px solid var(--line);padding:0 22px;color:#a
 #words{position:fixed;bottom:114px;left:50%;transform:translateX(-50%);max-width:65%;text-align:center;padding:9px 18px;background:#111117df;backdrop-filter:blur(14px);border:1px solid #ffffff21;border-radius:18px;z-index:2147483643;pointer-events:none}
 @media(max-width:730px){#frame{grid-template-columns:176px 1fr}aside{padding:14px 5px}aside button{font-size:13px;gap:7px}.brand{font-size:14px}main{padding:2px 15px 14px}header{padding:12px}}
 @media(max-height:280px){
-#open,#toast,#words,dialog{display:none!important}
+#toast,#words,dialog{display:none!important}
 #mini{display:flex;flex-direction:column;justify-content:center;gap:13px;position:fixed;inset:0;z-index:2147483647;background:radial-gradient(ellipse at top left,#453757,#141319 78%);padding:12px 17px}
 #mini .between{gap:8px}#mini button{padding:7px}#mini input{width:100%;margin:0}#mini .art{width:54px;height:54px;border-radius:15px}
 #mini .play{border-radius:50%;background:#f8f5ff;color:#171320;padding:11px}
 }
-@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+@keyframes rise{from{opacity:0;translate:0 7px}to{opacity:1;translate:0 0}}
+@keyframes enter{from{opacity:0;transform:scale(.97)}to{opacity:1;transform:none}}
+dialog[open]{animation:enter .2s cubic-bezier(.18,.8,.3,1)}
+dialog main>h1,#volumeMeter,#toast,#dock,#words{animation:rise .2s ease-out}
+aside button,button{transition:color .16s,background-color .16s}
+:host([quiet]) *,:host([quiet]) *::before,:host([quiet]) *::after{animation:none!important;transition:none!important}
+:host([lite]) *{backdrop-filter:none!important;box-shadow:none!important}
 header select{min-width:80px;max-width:145px;height:40px;border-radius:24px;flex:0 1 auto}
 header select option{background:#1b1923;color:#fff}
 .search{min-width:0}

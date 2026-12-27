@@ -77,6 +77,8 @@ fn main() {
                     include_str!("../ui/core.js"),
                     "\n",include_str!("../ui/ads.js"),
                     "\n",include_str!("../ui/lyrics.js"),
+                    "\n",include_str!("../ui/panel.js"),
+                    "\n",include_str!("../ui/navigation.js"),
                     "\n",include_str!("../ui/volume.js"),
                     "\n",
                     include_str!("../ui/playback.js"),
