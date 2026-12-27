@@ -1,0 +1,33 @@
+name: WinGet install test
+on: workflow_dispatch
+permissions:
+  contents: read
+jobs:
+  install:
+    runs-on: windows-2025
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - name: Check manifest and install the published Windows package
+        shell: pwsh
+        run: |
+          $ErrorActionPreference = 'Stop'
+          if (!(Get-Command winget -ErrorAction SilentlyContinue)) {
+            Install-Module -Name Microsoft.WinGet.Client -Force -Repository PSGallery -Scope CurrentUser
+            Repair-WinGetPackageManager -AllUsers
+          }
+          winget --version
+          winget validate --manifest packaging/winget
+          if ($LASTEXITCODE) { throw 'Manifest validation failed' }
+          winget settings --enable LocalManifestFiles
+          if ($LASTEXITCODE) { throw 'Local manifests unavailable on runner' }
+          winget install --manifest packaging/winget --silent --disable-interactivity --accept-source-agreements
+          if ($LASTEXITCODE) { throw 'WinGet install failed' }
+          $app = Get-ItemProperty 'HKCU:\Software\Microsoft\Windows\CurrentVersion\Uninstall\*' |
+            Where-Object DisplayName -eq 'ytmusic-rust'
+          $app | Format-List DisplayName,DisplayVersion,Publisher
+          if ($app.Publisher -cne 'boranseason' -or $app.DisplayVersion -ne (Get-Content package.json -Raw | ConvertFrom-Json).version) {
+            throw 'Installer registration mismatch'
+          }

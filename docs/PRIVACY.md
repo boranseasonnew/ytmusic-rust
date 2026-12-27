@@ -33,11 +33,19 @@ Closing the sign-in window reloads the main player and interrupts playback. Swit
 | SponsorBlock | Off by default. [SponsorBlock](https://sponsor.ajay.app/) receives the first four hexadecimal characters of the video ID’s SHA-256 hash and the requested categories. The service can see your IP address. A short hash prefix is not a guarantee of anonymity. |
 | [Return YouTube Dislike](https://returnyoutubedislike.com/) | Off by default. Enabling it sends the full video ID to returnyoutubedislikeapi.com, which can see your IP. Estimated counts are cached in page memory. |
 | ListenBrainz and Last.fm | Off by default. Each enabled service receives the title, artist, estimated start time and authentication details over HTTPS. It can see your IP and may publish your history according to your account settings. |
-| Discord Rich Presence | When configured and enabled, the app sends the track title to the running Discord desktop client over local IPC. Discord can display listening activity to others according to your account settings. |
+| Discord Rich Presence | When configured and enabled, the app sends the track title (plus artist, playback timestamps and the public cover URL, which may include the video ID starting with 1.1.0) to the running Discord desktop client over local IPC. Discord can display listening activity to others according to your account settings. |
 
 **Protect your credentials.** Rust reads scrobbling credentials from process environment variables. The app does not return them to the music page or include them in backups. Environment variables are not a secure vault. Other processes or inherited environments may expose them. Never put secrets in the repository, screenshots, issues or commands saved to shell history. While a tray switch is on, code running on the music origin can request submissions of track metadata to that service under your account. The app restricts destinations and rate limits submissions. Turn sharing off before switching accounts. Disabling it cannot recall submissions already sent.
 
 Filtering selected requests and removing tracking parameters from copied links cannot stop all advertising, tracking or service-side history. YouTube Music’s internal interfaces may change and break patches.
+
+## Updates and Discord configuration in 1.1.0
+
+Opening the update checker contacts GitHub, which receives your IP address and the updater user agent. Windows setup downloads require confirmation. Package signatures are checked against the public key bundled in the app. This does not replace Windows publisher signing. Downloaded installers may remain in the local app data updates folder.
+
+Starting in 1.1.0, the first playback asks whether to share listening activity. The choice is saved in the local app data file `discord-sharing` and applies to all accounts in this app profile. If you opt in, future playback automatically updates your Discord activity while Discord is running. You can turn this off in Patches → Discord Rich Presence or the tray. Check Discord activity privacy settings. The app uses a built-in public Application ID. No token or client secret is needed.
+
+The optional per-track lyric timing setting stores up to 200 video IDs and offsets in YouTube Music webview storage. Accounts sharing the profile and scripts on the site can read those entries. Disable the setting to delete them. Discord artwork and timestamps can be turned off separately. Cleaning titles does not anonymize listening activity.
 
 ## Diagnostic logs
 

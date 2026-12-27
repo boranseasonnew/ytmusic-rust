@@ -8,6 +8,12 @@ Click the sliders icon in the top toolbar, use the tray menu or press `Ctrl + Al
 
 The panel follows the device language by default and falls back to English. The selector next to search overrides the panel language. The tray uses the device language. YouTube Music manages the website language separately.
 
+## Compact player
+
+Enable **Appearance → Compact floating player** or press `Ctrl + Alt + M` for the mini window. The repeat control beside volume cycles through off, all and one. A small 1 marks single-track repeat. Enable **Remember repeat mode** to keep it across launches. Hover over the progress bar to preview the destination, then click or drag to seek. The lighter secondary segment shows the end of the buffered range containing the playhead when available.
+
+Scroll over artwork for a background-free volume indicator. The keyboard and mute controls retain their usual panel. **Rotate artwork** is optional and stops when playback pauses, animations are disabled or performance mode is on.
+
 ## Playback and sessions
 
 - **Player** remembers repeat and shuffle independently. Set playback speed, seek interval, pause after each track or loop a passage with `Shift + A` and `Shift + B`. Clear the loop with `Shift + X`.
@@ -24,7 +30,9 @@ The panel follows the device language by default and falls back to English. The 
 
 ## Synced lyrics
 
-Open **Patches → Lyrics** and load a local LRC, SRT or WebVTT file or opt in to automatic matching. Open the song view and select **Lyrics**. The current line scrolls into view. You can click a line to seek, scroll manually to pause tracking for 4.5 seconds, or turn off following and blur independently. Karaoke highlighting fills the current word from left to right with a soft glow. Enhanced LRC word or syllable timestamps control the fill when present. For ordinary line cues, the app estimates the timing from word lengths and the next line. It cannot hear or align vocals. SRT and WebVTT use cue starts only. Performance mode disables the continuous frame loop and glow. Use the timing slider to correct a constant offset. Without a match the original lyrics remain available. The floating overlay is now optional and stays hidden while the synced panel is visible.
+Open **Patches → Lyrics** and load a local LRC, SRT or WebVTT file or opt in to automatic matching. Open the song view and select **Lyrics**. The current line scrolls into view. You can click a line to seek, scroll manually to pause tracking for 4.5 seconds, or turn off following and blur independently. Karaoke highlighting fills the current word from left to right with a soft glow. Enhanced LRC word or syllable timestamps control the fill when present. For ordinary line cues, the app estimates the timing from word lengths and the next line. It cannot hear or align vocals. SRT and WebVTT use cue starts only. Performance mode disables the continuous frame loop and glow. Use the timing slider to correct a constant offset. With no timed match, version 1.1.0 can animate plain lyrics locally using estimated times marked ≈. Turn off timing estimates to keep plain text. When the site disables its own tab but synced data exists, click Lyrics in the same location. The floating overlay is now optional and stays hidden while the synced panel is visible.
+
+Enable **Timing per track** to use a separate offset for each track instead of the global offset. New tracks start at zero. Turning it off deletes saved corrections and restores the global value. Parenthesized lines use smaller type and empty timed lines show dots.
 
 ## Appearance and navigation
 
@@ -46,7 +54,7 @@ Use `Ctrl + Alt + M` to switch between the main window and the always-on-top min
 
 **SponsorBlock** skips matching sponsored segments and optionally non-music segments. It requires a network request and depends on community coverage.
 
-**Discord Rich Presence** requires a running Discord desktop client and a Discord application ID supplied through `YTMUSIC_DISCORD_ID`. Enable sharing in the tray. See [what gets shared](PRIVACY.md#optional-services).
+**Discord Rich Presence** requires the Discord desktop client and activity sharing. In 1.0.0 set `YTMUSIC_DISCORD_ID` before launch. Starting with 1.1.0 a default public application ID is included. Choose whether to share when playback starts for the first time. The app remembers the choice. Change it in Patches → Discord Rich Presence or from the tray. The optional environment variable overrides the built-in ID. The app clears activity on pause and includes playback timestamps when duration is available. It uses the largest supported queue thumbnail or a YouTube video thumbnail for the cover. Under Patches → Discord Rich Presence, turn off artwork or timestamps or remove common title suffixes such as (Official Video) and - Topic. See [what gets shared](PRIVACY.md#optional-services).
 
 **[Return YouTube Dislike](https://returnyoutubedislike.com/)** displays estimated dislikes next to the normal rating controls when available. You can show dislikes as a percentage of total ratings. The compact dock omits the badge. See Patches for both counts. The app sends no votes.
 
@@ -70,6 +78,10 @@ Sign in from YouTube Music or use **Google · YouTube Music** in the tray. The a
 - YouTube Music streaming requires a connection. This build does not export streamed audio or download songs for offline playback. Local playback requires your own files.
 - TODO: Verify interactive sign-in and account switching with a real account, and test installed builds on Linux and both Mac architectures.
 - In signed-out headless Edge tests, the same 186-second track stalled near 60 seconds with and without patches. A separate Windows WebView2 test build played through 94 seconds and buffered the full track. The cause of the headless stall is unknown.
+
+## Updates from 1.1.0
+
+Choose Patches → Desktop → Check for updates. Checking is manual. The app compares the latest stable GitHub release to the running version. On Windows x64, choose Download and install to download a signed setup package, check its Ed25519 signature and launch the installer. Playback stops during installation. Linux and macOS can check versions only. Version 1.0.0 has no built-in updater, so upgrading it requires a manual installation.
 
 ## Platform setup
 
