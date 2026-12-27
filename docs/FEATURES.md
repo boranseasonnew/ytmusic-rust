@@ -83,6 +83,8 @@ Sign in from YouTube Music or use **Google · YouTube Music** in the tray. The a
 
 Choose Patches → Desktop → Check for updates. Checking is manual. The app compares the latest stable GitHub release to the running version. On Windows x64, choose Download and install to download a signed setup package, check its Ed25519 signature and launch the installer. Playback stops during installation. Linux and macOS can check versions only. Version 1.0.0 has no built-in updater, so upgrading it requires a manual installation.
 
+The Windows updater uses the detached signature `ytmusic-rust_1.1.0_x64-setup.exe.sig` for the 1.1.0 installer. The signature covers the exact filename, a newline and the installer bytes. Manual installation requires only the EXE. The project signature does not provide a Windows publisher certificate.
+
 ## Platform setup
 
 Install Rust stable, Node.js 24 with npm, and the [Tauri prerequisites](https://v2.tauri.app/start/prerequisites/) for your platform. On Windows, use the MSVC Rust toolchain, Visual Studio C++ Build Tools, the Windows SDK, and WebView2. On macOS, install the Xcode command-line tools. On Ubuntu 22.04, install the development and packaging dependencies below.
