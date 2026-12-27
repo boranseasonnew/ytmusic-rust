@@ -52,3 +52,13 @@ The optional per-track lyric timing setting stores up to 200 video IDs and offse
 On Windows, open `%LOCALAPPDATA%\app.ytmusicrust.desktop\navigation.log` for elapsed time, event type and site category. One prior session is kept as `navigation.previous.log`. The logger excludes full links, form data, cookies and account names.
 
 The app writes up to 300 event rows per run. Check the log before sharing it. A navigation event can reveal when you opened the app or tried to sign in, even without account names.
+
+## Türkçe gizlilik ve güvenlik uyarıları
+
+YouTube Music, kendi alanındaki yerel tercihleri ve kayıtlı sırayı okuyabilir. **Aynı profilde hesap değiştirirsen yeni hesap önceki sırayı görebilir.** Otomatik söz araması ve SponsorBlock varsayılan olarak kapalıdır. LRCLIB şarkı ve sanatçı adını, SponsorBlock video kimliğinin SHA-256 özetinin ilk dört onaltılık karakterini ve kategori seçimini alır. İki hizmet de IP adresini görebilir. 1.0.0 sürümünde Discord paylaşımı için YTMUSIC_DISCORD_ID gerekir. 1.1.0 sürümünde uygulama kimliği hazırdır. İlk oynatmada izin verirsen şarkı, sanatçı, oynatma süresi ve video kimliğini içerebilen kapak adresi Discord’a iletilir. Seçim aynı profildeki tüm hesaplarda geçerlidir. Yamalar → Discord Rich Presence veya sistem tepsisi üzerinden kapatabilirsin.
+
+Sıra yedeği parça kimliklerini, başlıkları, sanatçıları ve seçili parçayı içerir. Dosyayı gizli tut. Return YouTube Dislike açıksa video kimliğinin tamamı hizmete gider. Last.fm ve ListenBrainz sistem tepsisinden ayrı ayrı açılır. Parça adı, sanatçı ve tahmini başlangıç zamanı gönderilir. Bu hizmetler IP adresini görebilir, dinleme geçmişin herkese açık olabilir. Ortam değişkenlerindeki anahtarları paylaşma. Paylaşım açıkken müzik sayfasındaki kod hesabın adına kayıt isteyebilir. Hesap değiştirmeden önce paylaşımı kapat. [Kurulum](FEATURES.md) · [Gizlilik](PRIVACY.md)
+
+Giriş penceresini kapatmak oynatmayı keser. Windows’ta gezinme olayları `%LOCALAPPDATA%\app.ytmusicrust.desktop\navigation.log` dosyasına yazılır. Parola, doğrulama kodu veya çerez paylaşma. YouTube Music değişiklikleri yamaları bozabilir ve bazı reklamlar oynayabilir.
+
+Güncelleme kontrolünde GitHub IP adresini ve güncelleyici bilgisini görür. Kurulum dosyaları yerel uygulama verilerinde kalabilir. Şarkıya özel zamanlama açıksa en fazla 200 video kimliği ve zaman kayması aynı profilde saklanır. Ayarı kapatınca bu kayıtlar silinir.

@@ -1,50 +1,76 @@
 # ytmusic-rust
 
-Rust ve Tauri ile geliştirilen bu bağımsız masaüstü istemcisi, YouTube Music’i sistemin web görünümünde açar. Müzik dinlemek için internet bağlantısı gerekir.
+Senkronize şarkı sözleri, mini oynatıcı ve reklam filtreleme ile YouTube Music masaüstünde.
 
-[English](README.md) · [Özellikler](docs/FEATURES.md) · [Gizlilik ve güvenlik](docs/PRIVACY.md)
+![Örnek verilerle yüzen oynatıcı önizlemesini ve görünüm ayarlarını gösteren Yamalar paneli](docs/patches.png)
 
-## Hızlı başlangıç
+## İndir
 
-1. [1.1.0 sürüm sayfasından](https://github.com/boranseasonnew/ytmusic-rust/releases/tag/v1.1.0) sistemine uygun paketi indir. Apple silicon için aarch64, Intel Mac için x64 seç.
-2. Windows’ta `.exe` kurulum dosyasını çalıştır. Linux’ta `.deb` paketini kur veya `.AppImage` dosyasına çalıştırma izni ver. macOS’ta işlemcine uygun `.dmg` dosyasını aç ve uygulamayı Applications klasörüne taşı.
-3. Üst çubukta profil ve yayın kontrollerinin yanındaki **Yamalar** simgesine tıkla veya `Ctrl` + `Alt` + `P` tuşlarına bas. `Esc` paneli kapatır. `Ctrl` + `Alt` + `M` mini oynatıcıyı açıp kapatır.
+[İngilizce rehber](README.md) · [Sürüm notları](https://github.com/boranseasonnew/ytmusic-rust/releases/tag/v1.1.0) · [SHA-256 sağlama toplamları](https://github.com/boranseasonnew/ytmusic-rust/releases/download/v1.1.0/SHA256SUMS.txt)
 
-**Güvenlik uyarısı.** Paketlerde dağıtım imzası ve Apple onayı yoktur. İşletim sistemin yayıncı uyarısı gösterebilir veya uygulamayı engelleyebilir. Linux’ta tepsi desteği masaüstü ortamına bağlıdır.
+| Platform | 1.1.0 sürümünü indir | Kurulum |
+| --- | --- | --- |
+| Windows x64 | [Kurulum EXE](https://github.com/boranseasonnew/ytmusic-rust/releases/download/v1.1.0/ytmusic-rust_1.1.0_x64-setup.exe) | Kurulum dosyasını çalıştır. |
+| Linux x64 | [DEB](https://github.com/boranseasonnew/ytmusic-rust/releases/download/v1.1.0/ytmusic-rust_1.1.0_amd64.deb) veya [AppImage](https://github.com/boranseasonnew/ytmusic-rust/releases/download/v1.1.0/ytmusic-rust_1.1.0_amd64.AppImage) | DEB paketini kur veya AppImage dosyasına çalıştırma izni ver. |
+| macOS Apple silicon | [Apple silicon DMG](https://github.com/boranseasonnew/ytmusic-rust/releases/download/v1.1.0/ytmusic-rust_1.1.0_aarch64.dmg) | Uygulamayı Applications klasörüne sürükle. |
+| macOS Intel | [Intel DMG](https://github.com/boranseasonnew/ytmusic-rust/releases/download/v1.1.0/ytmusic-rust_1.1.0_x64.dmg) | Uygulamayı Applications klasörüne sürükle. |
 
-## 1.1.0 ile gelenler
+**Bu paketlerde dağıtım imzalama sertifikası ve Apple onayı yoktur.** İşletim sistemin yayıncı uyarısı gösterebilir veya uygulamayı engelleyebilir. Müzik dinlemek için internet bağlantısı gerekir. Linux’ta sistem tepsisi desteği masaüstü ortamına göre değişir.
 
-- Kompakt oynatıcıda sesin yanındaki döngü düğmesi kapalı, tümünü tekrarla ve tek şarkıyı tekrarla modları arasında geçiş yapar. Çubukta fareyi gezdirerek hedef süreyi gör. **Yamalar → Görünüm → Kapağı döndür** seçeneği oynatma sırasında kapağı döndürür.
-- Yalnızca tekerlekle ses ayarlarken göstergenin arka planı kalkar. Klavye ve sessize alma düğmesi önceki görünümü korur.
-- **Yamalar → Discord Rich Presence** altında kapak ve süreyi ayrı ayrı gizleyebilir, başlığı sadeleştirebilirsin.
-- 1.0.0 kullanıyorsan bu sürümü elle kur. Sonraki sürümler için **Yamalar → Masaüstü → Güncellemeleri kontrol et** seçeneği GitHub’a bağlanır. GitHub IP adresini ve güncelleyici bilgisini görür. Windows x64’te onay verirsen indirme ilerlemesini görürsün. Uygulama paketin Ed25519 imzasını doğrulayıp kurulumu başlatır ve oynatma kesilir. Bu imza Windows yayıncı sertifikası yerine geçmez. Linux ve macOS’ta yalnızca sürüm kontrolü yapılır.
+1.0.0 sürümünden mi geçiyorsun? Yukarıdaki uygun paketi bir kez kur. Sonraki sürümler için **Yamalar → Masaüstü → Güncellemeleri kontrol et** yolunu izle. Windows x64’te onay verdiğinde uygulama kurulum dosyasını indirip çalıştırabilir. Linux ve macOS’ta yalnızca sürüm kontrolü yapılır.
 
-## Kullanım
+## Özellikler
 
-Google, gömülü giriş penceresini reddedebilir. Giriş veya hesap değişiminden sonra Google ekranı takılırsa yalnızca giriş penceresini kapat. Ana pencere yenilenir. **Yamalar → Şarkı sözleri** altında yerel LRC dosyası açabilir veya parça ve sanatçı adını LRCLIB ile paylaşan otomatik aramayı etkinleştirebilirsin.
+- **Oturumu geri yükleme.** Tekrar modunu, karışık çalma ayarını ve ses düzeyini hatırlar. İstersen çalma sırasını ve kaldığın konumu da geri yükleyebilirsin.
+- **Senkronize şarkı sözleri.** LRC, SRT veya WebVTT dosyası yükle ya da LRCLIB aramasını aç. İlgili ana gitmek için bir satıra tıkla. Zamanlama düzeltmelerini her şarkı için ayrı kaydedebilirsin. ≈ işareti zamanlamanın tahmini olduğunu gösterir.
+- **Mini oynatıcı.** Tekrar düğmesi ve süre önizlemesi olan kompakt oynatıcı.
+- **Ses kontrolleri.** Kapak üzerinde sesi ayarla, bir bölümü döngüye al veya uyumlu web görünümlerinde on bantlı ekolayzırı kullan.
+- **Reklam filtreleme.** Desteklenen oynatıcı yanıtlarını ve bilinen reklam sunucularını filtrele. SponsorBlock isteğe bağlıdır. Bazı reklamlar yine de oynatılabilir.
+- **Özelleştirilebilir arayüz.** Yamalar bölümünde 21 dilde arama yap ve Discord Rich Presence’ta hangi bilgilerin görüneceğini seç.
 
-Kapak veya video üzerinde tekerleği kaydırarak sesi değiştir. Shift ile %1 adımlarla ayarlayabilirsin. Orta tık veya Shift + M sesi kapatıp açar. **Yamalar → Ses düzeyi** bölümünden adımı, yönü, göstergeyi ve oynatıcı çubuğunda kaydırmayı ayarlayabilirsin.
+[Özellik rehberi](docs/FEATURES.md) · [Bilinen sınırlamalar](docs/FEATURES.md#limitations)
 
-Şarkı ekranında sağdaki **Şarkı Sözleri** sekmesini seç. Senkronize sözler bulunursa etkin satır otomatik ilerler. Bir satıra tıklayarak ilgili saniyeye gidebilirsin. Elle kaydırınca takip 4,5 saniyeliğine durur. Zaman bilgisi yoksa düz sözlerin zamanlaması tahmin edilebilir. ≈ işareti bu tahmini gösterir. Şarkıya özel zamanlamayı açarsan en fazla 200 parçanın kimliği ve zaman kayması aynı profilde saklanır. Kapatınca bu kayıtlar silinir. Kapak üzerindeki eski kutuyu istersen Yamalar’dan ayrıca açabilirsin.
+## Kısayollar
 
-Karaoke açıkken kelime ve hece zamanları varsa dolgu bu zamanları izler. Yalnızca satır zamanı varsa kelime süreleri tahmin edilir. LRC, SRT ve VTT dosyaları desteklenir. Ekolayzır açıkken çevrim içi parçaların başında ve sonunda sesi kademeli değiştirebilirsin. Sistem tepsisindeki **Yerel dosyalar** penceresi kendi dosyaların arasında çapraz geçiş yapar. YouTube Music’ten ses dosyası indirmez.
+Önce uygulama penceresine odaklan. **Yamalar** panelini üst araç çubuğundaki ayar simgesinden de açabilirsin.
 
-Sıra kaydı varsayılan olarak kapalıdır. Açarsan sıradaki parçalar ve isteğe bağlı oynatma konumu YouTube Music’in WebView içindeki yerel depolamasında tutulur. Kaydı kapattığında bu veriler silinir.
+| Kısayol | İşlev |
+| --- | --- |
+| `Ctrl + Alt + P` / `Esc` | Yamalar panelini aç veya kapat / paneli kapat |
+| `Ctrl + Alt + M` | Mini oynatıcıyı aç veya kapat |
+| `Shift + ←` / `Shift + →` | Geri / ileri sar |
+| `Shift + ↑` / `Shift + ↓` | Oynatıcının sesini artır / azalt |
+| `Shift + M` | Sesi kapat veya geri aç |
+| `Shift + R` / `Shift + S` | Tekrar modunu değiştir / karışık çalmayı aç veya kapat |
+| `Shift + A` / `Shift + B` / `Shift + X` | Döngünün başlangıcını / bitişini işaretle / döngüyü temizle |
 
-Kaynak koddan çalıştırmak için [gerekli araçları](https://v2.tauri.app/start/prerequisites/) kur, ardından proje kökünde `npm ci` ve `npm run tauri -- dev` komutlarını çalıştır.
+## Kaynaktan derleme
 
-## Performans ve gizlilik
+Rust’ın kararlı sürümünü, npm ile birlikte Node.js 24’ü ve [Tauri için gerekli araçları](https://v2.tauri.app/start/prerequisites/) kur. Windows, macOS ve Ubuntu bağımlılıkları için [platform kurulumuna](docs/FEATURES.md#platform-setup) bak.
 
-**Yamalar → Performans** bölümünde animasyonları Windows ayarından bağımsız yönetebilirsin. Performans modu animasyonları ve bulanıklığı kapatır.
+```sh
+git clone https://github.com/boranseasonnew/ytmusic-rust.git
+cd ytmusic-rust
+npm ci
+npm run tauri -- dev
+```
 
-YouTube Music, kendi alanındaki yerel tercihleri ve kayıtlı sırayı okuyabilir. **Aynı profilde hesap değiştirirsen yeni hesap önceki sırayı görebilir.** Otomatik söz araması ve SponsorBlock varsayılan olarak kapalıdır. LRCLIB şarkı ve sanatçı adını, SponsorBlock video kimliğinin SHA-256 özetinin ilk dört onaltılık karakterini ve kategori seçimini alır. İki hizmet de IP adresini görebilir. 1.0.0 sürümünde Discord paylaşımı için YTMUSIC_DISCORD_ID gerekir. 1.1.0 sürümünde uygulama kimliği hazırdır. İlk oynatmada izin verirsen şarkı, sanatçı, oynatma süresi ve video kimliğini içerebilen kapak adresi Discord’a iletilir. Seçim aynı profildeki tüm hesaplarda geçerlidir. Yamalar → Discord Rich Presence veya sistem tepsisi üzerinden kapatabilirsin.
+Testleri çalıştırmadan ve paket oluşturmadan önce geliştirme modunda çalışan uygulamayı durdur.
 
-Sıra yedeği parça kimliklerini, başlıkları, sanatçıları ve seçili parçayı içerir. Dosyayı gizli tut. Return YouTube Dislike açıksa video kimliğinin tamamı hizmete gider. Last.fm ve ListenBrainz sistem tepsisinden ayrı ayrı açılır. Parça adı, sanatçı ve tahmini başlangıç zamanı gönderilir. Bu hizmetler IP adresini görebilir, dinleme geçmişin herkese açık olabilir. Ortam değişkenlerindeki anahtarları paylaşma. Paylaşım açıkken müzik sayfasındaki kod hesabın adına kayıt isteyebilir. Hesap değiştirmeden önce paylaşımı kapat. [Kurulum](docs/FEATURES.md) · [Gizlilik](docs/PRIVACY.md)
+```sh
+npm test
+cargo test --locked
+npm run tauri -- build
+```
 
-Giriş penceresini kapatmak oynatmayı keser. Windows’ta gezinme olayları `%LOCALAPPDATA%\app.ytmusicrust.desktop\navigation.log` dosyasına yazılır. Parola, doğrulama kodu veya çerez paylaşma. YouTube Music değişiklikleri yamaları bozabilir ve bazı reklamlar oynayabilir.
+Yerel kurulum paketleri `target/release/bundle/` dizinine kaydedilir. Proje [GPL-3.0-only](LICENSE) lisansını kullanır.
 
-Otomatik Edge testinde aynı parça hem yamasız sitede hem yamalı oturumda yaklaşık 60. saniyede beklemeye geçti. Windows WebView2 test kopyasında oynatma 94. saniyeye kadar ilerledi.
+## Gizlilik
 
-**TODO** Gerçek hesapla giriş ve hesap geçişini, Linux ve iki Mac mimarisinde kurulu uygulamanın çalışmasını doğrula.
+- **Bu cihazda kalanlar.** Tercihler, kayıtlı çalma sıraları ve şarkıya özel söz zamanlamaları, YouTube Music’in okuyabildiği web görünümü depolamasında kalır. Sıra kaydı varsayılan olarak kapalıdır.
+- **Paylaşılan bilgiler.** Etkinleştirirsen LRCLIB, SponsorBlock, Return YouTube Dislike, Last.fm, ListenBrainz ve Discord parça bilgilerini veya kimliklerini alır. Dinleme geçmişin herkese açık olabilir. Elle güncelleme kontrolü GitHub’a bağlanır.
+- **Hesaplar ve giriş.** **Aynı profili kullanan hesaplar aynı kayıtlı çalma sırasını görebilir.** Discord paylaşım izni de o profildeki tüm hesaplar için geçerlidir. Giriş bilgilerini ve dışa aktardığın sıraları gizli tut. Google uygulama içinden girişi reddedebilir. Entegrasyonları açmadan önce [veri akışlarını, günlükleri ve güvenlik uyarılarını](docs/PRIVACY.md) incele.
 
-[Lisans](LICENSE) GPL-3.0-only. Bu projenin YouTube veya Google ile resmî bağlantısı yoktur.
+## Bağımsızlık beyanı
+
+ytmusic-rust’ın YouTube veya Google ile resmî bağlantısı yoktur. Bu şirketler projeyi onaylamaz ve projeye sponsor olmaz.
