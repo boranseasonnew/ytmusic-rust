@@ -23,12 +23,13 @@ function t(id){return languages[language][id]??languages.en[id]??id;}
 const defaults={
   glass:true, blur:28, radius:34, opacity:76, width:94, plain:false, lite:false, round:true, glow:false,dynamic:false,
   repeat:true, queue:false, position:true, shuffle:true, volume:true, speed:100, wheel:false, step:5, seek:10,
-  ads:true, filter:true, skipAds:true, sponsor:false, nonMusic:false, hideVideo:false,
+  ads:true, filter:true, skipAds:true, quietAds:true, sponsor:false, nonMusic:false, hideVideo:false,
+  onlineLyrics:false,karaoke:true,offset:0,nearby:true,
   compact:false, sidebar:false, noShorts:false, noPodcasts:false, focus:false, cleanLinks:false,
   chords:true, lyrics:false, lyricsSize:20, minimal:false, autoresume:false,
   dbl:false, endPause:false, accent:270,dock:false,mono:false,balance:0
 };
-const limits={blur:[0,48],radius:[0,48],opacity:[30,100],width:[80,100],speed:[50,200],step:[1,20],seek:[2,60],lyricsSize:[14,40],balance:[-100,100],accent:[0,360]};
+const limits={offset:[-5000,5000],blur:[0,48],radius:[0,48],opacity:[30,100],width:[80,100],speed:[50,200],step:[1,20],seek:[2,60],lyricsSize:[14,40],balance:[-100,100],accent:[0,360]};
 function settings(raw) {
   const out={...defaults};
   for(const k of Object.keys(defaults)){
@@ -46,6 +47,14 @@ const renderer=i=>i?.playlistPanelVideoRenderer ?? i?.playlistPanelVideoWrapperR
 const media=()=>document.querySelector('#movie_player video,ytmusic-player video,video,audio');
 const bar=()=>document.querySelector('ytmusic-player-bar');
 const current=()=>store?.getState()?.queue;
+function selection(q=current()){
+  const row=renderer(q?.items?.[q?.selectedItemIndex]);
+  if(row?.selected)return row;
+  for(const item of q?.items||[]){
+    const view=renderer(item);
+    if(view?.selected)return view;
+  }
+}
 const adActive=()=>!!(store?.getState()?.player?.adPlaying || document.querySelector('.ad-showing,.ad-interrupting'));
 const clamp=(v,min,max)=>Math.min(max,Math.max(min,v));
 let active=false,store,controller,previous,restored=false,ready=false,shuffleRestored=false;
@@ -88,6 +97,18 @@ function pointRestore(){
 }
 // Only queue identifiers and display metadata are persisted. Rebuild rows using the site's queue service.
 async function lookup(ids){
+  // The desktop queueAddEndpoint silently discards a multi-ID queueTarget.
+  // Ask for public renderers in batches, without sending the user's credentials.
+  const version=window.ytcfg?.get?.('INNERTUBE_CLIENT_VERSION');
+  if(ids.length>1 && typeof version==='string'){
+    const res=await fetch('/youtubei/v1/music/get_queue?prettyPrint=false',{
+      method:'POST',credentials:'omit',referrerPolicy:'no-referrer',
+      headers:{'Content-Type':'application/json'},
+      body:JSON.stringify({context:{client:{clientName:'WEB_REMIX',clientVersion:version}},videoIds:ids})
+    });
+    if(!res.ok)return [];
+    return ((await res.json()).queueDatas||[]).map(v=>v.content).filter(v=>validId(renderer(v)?.videoId));
+  }
   const app=document.querySelector('ytmusic-app');
   const replies=[];
   const target=ids.length===1?{videoId:ids[0]}:{videoIds:ids};
@@ -168,6 +189,8 @@ function resume(index){
 function sync(){
   const q=current();
   if(!q?.items?.length || (previous===q && !pending))return;
+  if(ready && (previous?.items!==q.items || previous?.selectedItemIndex!==q.selectedItemIndex))
+    queueMicrotask(syncTrack);
   if(prefs.repeat && modes.includes(q.repeatMode)){
     if(!restored){
       restored=true;

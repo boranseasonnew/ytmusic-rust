@@ -74,10 +74,20 @@ footer{font-size:11px}
 #sample button{padding:6px}
 #dock{position:fixed;bottom:17px;left:50%;transform:translateX(-50%);width:min(510px,94vw);padding:11px 17px;gap:10px;z-index:2147483644;box-shadow:0 10px 35px #0009,inset 0 1px #ffffff30;border:1px solid #ffffff29}
 #dock .art{cursor:pointer}
+#dock .meta,#mini .meta{touch-action:pan-y;user-select:none;cursor:grab}
+#dock .meta:active,#mini .meta:active{cursor:grabbing}
+#dock input[type=range]{appearance:none;position:absolute;bottom:2px;left:9%;width:82%;height:10px;margin:0;background:linear-gradient(to right,#e6dcff var(--played,0%),#ffffff26 var(--played,0%)) center/100% 2px no-repeat;cursor:pointer}
+#dock input::-webkit-slider-thumb{appearance:none;width:8px;height:8px;border-radius:50%;background:#f4edff;opacity:0}
+#dock input:hover::-webkit-slider-thumb,#dock input:focus-visible::-webkit-slider-thumb{opacity:1}
 #dock .play{background:#faf8ff;color:#171320;border-radius:50%;padding:12px}
 .rack{display:grid;grid-template-columns:repeat(10,minmax(0,1fr));padding:16px 3px;border-radius:15px;background:#ffffff08}
 .rack>div{display:flex;flex-direction:column;align-items:center;gap:8px}
 .rack input[type=range]{writing-mode:vertical-lr;direction:rtl;width:12px;height:128px}
 .rack small{font-variant-numeric:tabular-nums;font-size:11px}
 @media(max-height:280px){#dock{display:none}}
+#words{width:max-content;max-width:min(66vw,900px);padding:13px 24px;background:linear-gradient(125deg,#292633f0,#100f17e8);box-shadow:0 6px 30px #0006}
+#words .neighbor{color:#ddd8ed91;font-size:.72em;line-height:1.65}
+#words .sung{font-weight:650;line-height:1.5;white-space:pre-wrap}
+#words .sung span{background:linear-gradient(90deg,#f3eaff var(--fill),#a69ebcaa var(--fill));background-clip:text;-webkit-background-clip:text;color:transparent}
+#words .timeline{height:2px;transform-origin:left;background:#d3c3ff;border-radius:4px;margin-top:9px;transition:transform .18s linear}
 @media(max-width:730px){header select{max-width:108px}#sample .art{display:none}#sample{gap:3px}}

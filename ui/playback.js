@@ -15,12 +15,14 @@ if(window.fetch){
       filterCount++;
       return Promise.resolve(new Response(null,{status:204}));
     }
-    return Reflect.apply(send,this,[input,...args]);
+    const result=Reflect.apply(send,this,[input,...args]);
+    return prefs.filter && isPlayerRequest(input?.url??input)?result.then(playerResponse):result;
   };
 }
 if(window.XMLHttpRequest){
   const open=XMLHttpRequest.prototype.open;
   XMLHttpRequest.prototype.open=function(method,url,...opts){
+    observeXHR(this,isPlayerRequest(url));
     if(prefs.filter && isAdUrl(url)){
       filterCount++;
       return Reflect.apply(open,this,['GET','data:text/plain,',...opts]);
@@ -104,8 +106,17 @@ function command(action){
   }
   refresh();
 }
+// The live queue may arrive after both play and loadedmetadata.
+function syncTrack(){
+  const m=media(),id=selection()?.videoId;
+  if(!m || !validId(id) || m.readyState<1 || adActive() || id===loadedId)return;
+  loadedId=id;loopA=loopB=null;lastPosition=-1;
+  loadSegments(id);trackLyrics(id);pointRestore();
+  refresh();
+}
 function updateMedia(m){
   const isAd=adActive();
+  handleAdAudio(m,isAd);
   if(isAd){
     if(prefs.skipAds && Date.now()-lastAdSkip>900){
       const btn=document.querySelector('.ytp-skip-ad-button,.ytp-ad-skip-button,.ytp-ad-skip-button-modern');
@@ -115,6 +126,9 @@ function updateMedia(m){
     }
     return;
   }
+  const q=current();
+  const indexed=renderer(q?.items?.[q?.selectedItemIndex]);
+  if(!loadedId || (indexed?.selected && indexed.videoId!==loadedId))syncTrack();
   if(loopA!==null && loopB!==null && m.currentTime>=loopB)m.currentTime=loopA;
   if(prefs.sponsor && sponsorId===loadedId && Date.now()-lastSeek>1000){
     const hit=segments.find(([a,b])=>m.currentTime>=a && m.currentTime<b-.1 && b<=m.duration+.2);
@@ -123,6 +137,9 @@ function updateMedia(m){
   savePosition();refresh('progress');
 }
 function initPlayback(){
+  syncTrack();
+  watchAdState();
+  document.addEventListener('yt-navigate-finish',watchAdState);
   for(const action of ['play','next','previous'])window.addEventListener('ytmr-'+action,()=>command(action));
   document.addEventListener('wheel',e=>{
     if(!prefs.wheel || !e.deltaY || !e.target.closest?.('ytmusic-player-bar'))return;
@@ -153,11 +170,13 @@ function initPlayback(){
     document.addEventListener(name,e=>{
       const m=e.target;
       if(!(m instanceof HTMLMediaElement)||m!==media())return;
+      if(name==='loadedmetadata')watchAdState();
       if(name==='timeupdate'){updateMedia(m);return;}
-      if(adActive())return;
+      const ad=adActive();
+      handleAdAudio(m,ad);
+      if(ad)return;
       if(name==='loadedmetadata' || name==='play'){
-        const id=current()?.items?.map(renderer).find(v=>v?.selected)?.videoId;
-        if(id!==loadedId){loadedId=id;loopA=loopB=null;lastPosition=-1;loadSegments(id);}
+        syncTrack();
         if(prefs.volume && name==='loadedmetadata'){
           const v=read('volume',null);
           if(Number.isFinite(v) && v>=0 && v<=1)m.volume=v;

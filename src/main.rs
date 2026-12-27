@@ -2,6 +2,7 @@
 use tauri::{webview::NewWindowResponse, Url, WebviewUrl, WebviewWindowBuilder};
 mod desktop;
 mod locale;
+mod login;
 mod presence;
 
 fn allowed(url: &Url) -> bool {
@@ -16,6 +17,7 @@ fn allowed(url: &Url) -> bool {
                     | "consent.youtube.com"
                     | "consent.google.com"
                     | "www.youtube.com"
+                    | "youtube.com"
             )
         )
 }
@@ -24,6 +26,9 @@ fn main() {
     tauri::Builder::default()
         .invoke_handler(tauri::generate_handler![desktop::toggle_mini])
         .setup(|app| {
+            login::init(app);
+            let nav_app=app.handle().clone();
+            let popup_app=app.handle().clone();
             let presence = presence::Presence::new();
             let listener = presence.clone();
             let language = locale::device();
@@ -36,7 +41,20 @@ fn main() {
             .title("ytmusic-rust")
             .inner_size(1240., 820.)
             .min_inner_size(720., 520.)
-            .on_navigation(allowed)
+            .on_navigation(move |url|{
+                if login::is_sign_in(url){
+                    login::open(nav_app.clone(),url.clone());
+                    return false;
+                }
+                let ok=allowed(url);
+                login::trace(if ok{"main.navigate"}else{"main.blocked"},login::site(url));
+                ok
+            })
+            .on_page_load(|_,payload|{
+                if matches!(payload.event(),tauri::webview::PageLoadEvent::Finished){
+                    login::trace("main.loaded",login::site(payload.url()));
+                }
+            })
             .on_document_title_changed(move |win, title| {
                 if listener.configured {
                     let watch = win.url().is_ok_and(|u| {
@@ -45,7 +63,11 @@ fn main() {
                     listener.update(if watch { &title } else { "" });
                 }
             })
-            .on_new_window(|_, _| NewWindowResponse::Deny)
+            .on_new_window(move |url, _| {
+                if login::is_sign_in(&url){login::open(popup_app.clone(),url);}
+                else{login::trace("main.popup-blocked",login::site(&url));}
+                NewWindowResponse::Deny
+            })
             .initialization_script(
                 concat!(
                     "(()=>{'use strict';if (window !== top || location.origin !== 'https://music.youtube.com') return;\n",
@@ -53,6 +75,8 @@ fn main() {
                     include_str!("../ui/locales.json"),
                     ";\n",
                     include_str!("../ui/core.js"),
+                    "\n",include_str!("../ui/ads.js"),
+                    "\n",include_str!("../ui/lyrics.js"),
                     "\n",
                     include_str!("../ui/playback.js"),
                     "\n",include_str!("../ui/audio.js"),
@@ -65,12 +89,15 @@ fn main() {
                 .replace("__DEVICE_LANGUAGE__", &language),
             )
             .build()?;
-            #[cfg(windows)]
-            let handle=_main_window.clone();
-            #[cfg(windows)]
+            let handle=app.handle().clone();
             _main_window.on_window_event(move |e|{
+                use tauri::Manager;
+                if matches!(e,tauri::WindowEvent::Destroyed){
+                    if let Some(login)=handle.get_webview_window("login"){let _=login.close();}
+                }
+                #[cfg(windows)]
                 if let tauri::WindowEvent::Focused(focused)=e{
-                    desktop::memory_target(&handle,!focused);
+                    if let Some(main)=handle.get_webview_window("music"){desktop::memory_target(&main,!focused);}
                 }
             });
             desktop::install(app, presence, &localized)?;

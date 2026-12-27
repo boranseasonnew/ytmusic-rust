@@ -120,6 +120,7 @@ pub fn install(
         .text("next", t("next"))
         .separator()
         .text("patches", t("patches"))
+        .text("login", "Google · YouTube Music ↗")
         .text("home", format!("YouTube Music · {}", t("home")))
         .item(&discord)
         .text("reload", t("reload"))
@@ -153,6 +154,7 @@ pub fn install(
             "mini"=>mini(&win,&normal),
             "pin"=>win.is_always_on_top().and_then(|p|win.set_always_on_top(!p)),
             "reload"=>win.reload(),
+            "login"=>{crate::login::sign_in(app);Ok(())},
             "home"=>win.navigate(tauri::Url::parse("https://music.youtube.com/").expect("home URL")),
             "discord"=>{presence.enable(discord.is_checked().unwrap_or(false));Ok(())},
             "previous"|"next"|"play"|"patches"=>{

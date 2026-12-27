@@ -105,7 +105,13 @@
     "flat": "Flat",
     "bass": "Bass",
     "voice": "Vocals",
-    "soundHint": "Start a compatible track before enabling audio effects."
+    "soundHint": "Start a compatible track before enabling audio effects.",
+    "quietAds": "Mute remaining ads",
+    "onlineLyrics": "Find lyrics automatically",
+    "lrclibInfo": "Sends the track title and artist to LRCLIB. The service sees your IP.",
+    "karaoke": "Karaoke highlighting",
+    "offset": "Lyrics timing",
+    "nearby": "Show adjacent lines"
   },
   "tr": {
     "name": "Türkçe",
@@ -213,7 +219,13 @@
     "flat": "Düz",
     "bass": "Bas",
     "voice": "Vokal",
-    "soundHint": "Ses efektlerini açmadan önce uyumlu bir parça başlat."
+    "soundHint": "Ses efektlerini açmadan önce uyumlu bir parça başlat.",
+    "quietAds": "Kalan reklamları sessize al",
+    "onlineLyrics": "Şarkı sözlerini otomatik bul",
+    "lrclibInfo": "Şarkı adı ve sanatçıyı LRCLIB’e gönderir. Servis IP adresini görür.",
+    "karaoke": "Karaoke vurgusu",
+    "offset": "Söz zamanlaması",
+    "nearby": "Önceki ve sonraki satır"
   },
   "es": {
     "name": "Español",
@@ -321,7 +333,13 @@
     "flat": "Plano",
     "bass": "Graves",
     "voice": "Voces",
-    "soundHint": "Inicia una pista compatible antes de activar los efectos."
+    "soundHint": "Inicia una pista compatible antes de activar los efectos.",
+    "quietAds": "Silenciar anuncios restantes",
+    "onlineLyrics": "Buscar letras automáticamente",
+    "lrclibInfo": "LRCLIB recibe título, artista y dirección IP.",
+    "karaoke": "Resaltado karaoke",
+    "offset": "Sincronización",
+    "nearby": "Mostrar líneas cercanas"
   },
   "de": {
     "name": "Deutsch",
@@ -429,7 +447,13 @@
     "flat": "Neutral",
     "bass": "Bass",
     "voice": "Gesang",
-    "soundHint": "Starte zuerst einen kompatiblen Titel."
+    "soundHint": "Starte zuerst einen kompatiblen Titel.",
+    "quietAds": "Übrige Werbung stummschalten",
+    "onlineLyrics": "Songtexte automatisch suchen",
+    "lrclibInfo": "LRCLIB erhält Titel, Interpret und IP-Adresse.",
+    "karaoke": "Karaoke-Hervorhebung",
+    "offset": "Zeitversatz",
+    "nearby": "Nachbarzeilen zeigen"
   },
   "fr": {
     "name": "Français",
@@ -537,7 +561,13 @@
     "flat": "Neutre",
     "bass": "Graves",
     "voice": "Voix",
-    "soundHint": "Lancez un titre compatible avant d’activer les effets."
+    "soundHint": "Lancez un titre compatible avant d’activer les effets.",
+    "quietAds": "Couper le son des pubs restantes",
+    "onlineLyrics": "Chercher les paroles automatiquement",
+    "lrclibInfo": "LRCLIB reçoit le titre, l’artiste et votre adresse IP.",
+    "karaoke": "Surlignage karaoké",
+    "offset": "Décalage des paroles",
+    "nearby": "Afficher les lignes voisines"
   },
   "it": {
     "name": "Italiano",
@@ -645,7 +675,13 @@
     "flat": "Neutro",
     "bass": "Bassi",
     "voice": "Voce",
-    "soundHint": "Avvia un brano compatibile prima di attivare gli effetti."
+    "soundHint": "Avvia un brano compatibile prima di attivare gli effetti.",
+    "quietAds": "Silenzia annunci rimanenti",
+    "onlineLyrics": "Cerca testi automaticamente",
+    "lrclibInfo": "LRCLIB riceve titolo, artista e indirizzo IP.",
+    "karaoke": "Evidenziazione karaoke",
+    "offset": "Sincronizzazione",
+    "nearby": "Mostra righe vicine"
   },
   "pt": {
     "name": "Português",
@@ -753,7 +789,13 @@
     "flat": "Neutro",
     "bass": "Graves",
     "voice": "Voz",
-    "soundHint": "Inicie uma faixa compatível antes de ativar os efeitos."
+    "soundHint": "Inicie uma faixa compatível antes de ativar os efeitos.",
+    "quietAds": "Silenciar anúncios restantes",
+    "onlineLyrics": "Buscar letras automaticamente",
+    "lrclibInfo": "LRCLIB recebe título, artista e seu IP.",
+    "karaoke": "Destaque de karaokê",
+    "offset": "Ajuste de tempo",
+    "nearby": "Mostrar linhas próximas"
   },
   "nl": {
     "name": "Nederlands",
@@ -861,7 +903,13 @@
     "flat": "Vlak",
     "bass": "Bas",
     "voice": "Zang",
-    "soundHint": "Start een geschikt nummer voordat je effecten inschakelt."
+    "soundHint": "Start een geschikt nummer voordat je effecten inschakelt.",
+    "quietAds": "Overige advertenties dempen",
+    "onlineLyrics": "Automatisch songteksten zoeken",
+    "lrclibInfo": "LRCLIB ontvangt titel, artiest en IP-adres.",
+    "karaoke": "Karaokemarkering",
+    "offset": "Tijdverschuiving",
+    "nearby": "Omliggende regels tonen"
   },
   "pl": {
     "name": "Polski",
@@ -969,7 +1017,13 @@
     "flat": "Płasko",
     "bass": "Bas",
     "voice": "Wokal",
-    "soundHint": "Uruchom zgodny utwór przed włączeniem efektów."
+    "soundHint": "Uruchom zgodny utwór przed włączeniem efektów.",
+    "quietAds": "Wycisz pozostałe reklamy",
+    "onlineLyrics": "Szukaj tekstów automatycznie",
+    "lrclibInfo": "LRCLIB otrzymuje tytuł, wykonawcę i adres IP.",
+    "karaoke": "Podświetlanie karaoke",
+    "offset": "Przesunięcie tekstu",
+    "nearby": "Pokaż sąsiednie wersy"
   },
   "ru": {
     "name": "Русский",
@@ -1077,7 +1131,13 @@
     "flat": "Ровно",
     "bass": "Бас",
     "voice": "Вокал",
-    "soundHint": "Запустите совместимый трек перед включением эффектов."
+    "soundHint": "Запустите совместимый трек перед включением эффектов.",
+    "quietAds": "Отключить звук оставшейся рекламы",
+    "onlineLyrics": "Автопоиск текстов",
+    "lrclibInfo": "LRCLIB получит название, исполнителя и ваш IP.",
+    "karaoke": "Подсветка караоке",
+    "offset": "Сдвиг текста",
+    "nearby": "Показать соседние строки"
   },
   "uk": {
     "name": "Українська",
@@ -1185,7 +1245,13 @@
     "flat": "Рівно",
     "bass": "Бас",
     "voice": "Вокал",
-    "soundHint": "Запустіть сумісний трек перед увімкненням ефектів."
+    "soundHint": "Запустіть сумісний трек перед увімкненням ефектів.",
+    "quietAds": "Вимкнути звук решти реклами",
+    "onlineLyrics": "Автопошук текстів",
+    "lrclibInfo": "LRCLIB отримає назву, виконавця та IP.",
+    "karaoke": "Підсвічування караоке",
+    "offset": "Зсув тексту",
+    "nearby": "Показати сусідні рядки"
   },
   "ja": {
     "name": "日本語",
@@ -1293,7 +1359,13 @@
     "flat": "フラット",
     "bass": "低音",
     "voice": "ボーカル",
-    "soundHint": "対応する曲を再生してからエフェクトを有効にしてください。"
+    "soundHint": "対応する曲を再生してからエフェクトを有効にしてください。",
+    "quietAds": "残りの広告をミュート",
+    "onlineLyrics": "歌詞を自動検索",
+    "lrclibInfo": "LRCLIB に曲名、アーティスト、IP アドレスを送信します。",
+    "karaoke": "カラオケ表示",
+    "offset": "歌詞のタイミング",
+    "nearby": "前後の行を表示"
   },
   "ko": {
     "name": "한국어",
@@ -1401,7 +1473,13 @@
     "flat": "기본",
     "bass": "저음",
     "voice": "보컬",
-    "soundHint": "호환되는 곡을 재생한 후 효과를 켜세요."
+    "soundHint": "호환되는 곡을 재생한 후 효과를 켜세요.",
+    "quietAds": "남은 광고 음소거",
+    "onlineLyrics": "가사 자동 검색",
+    "lrclibInfo": "LRCLIB에 제목, 아티스트 및 IP가 전송됩니다.",
+    "karaoke": "노래방 강조",
+    "offset": "가사 시간 조절",
+    "nearby": "앞뒤 줄 표시"
   },
   "zh": {
     "name": "简体中文",
@@ -1509,7 +1587,13 @@
     "flat": "平直",
     "bass": "低音",
     "voice": "人声",
-    "soundHint": "请先播放兼容的歌曲再启用音效。"
+    "soundHint": "请先播放兼容的歌曲再启用音效。",
+    "quietAds": "将剩余广告静音",
+    "onlineLyrics": "自动查找歌词",
+    "lrclibInfo": "LRCLIB 会收到歌曲名称、歌手和你的 IP 地址。",
+    "karaoke": "卡拉 OK 高亮",
+    "offset": "歌词时间偏移",
+    "nearby": "显示相邻歌词"
   },
   "hi": {
     "name": "हिन्दी",
@@ -1617,7 +1701,13 @@
     "flat": "सपाट",
     "bass": "बास",
     "voice": "स्वर",
-    "soundHint": "ध्वनि प्रभाव चालू करने से पहले संगत गाना चलाएँ।"
+    "soundHint": "ध्वनि प्रभाव चालू करने से पहले संगत गाना चलाएँ।",
+    "quietAds": "बाकी विज्ञापन म्यूट करें",
+    "onlineLyrics": "बोल अपने आप खोजें",
+    "lrclibInfo": "LRCLIB को गाने का नाम, कलाकार और आपका IP मिलता है।",
+    "karaoke": "कराओके हाइलाइट",
+    "offset": "बोल का समय",
+    "nearby": "आगे और पीछे की पंक्तियाँ"
   },
   "id": {
     "name": "Bahasa Indonesia",
@@ -1725,7 +1815,13 @@
     "flat": "Datar",
     "bass": "Bas",
     "voice": "Vokal",
-    "soundHint": "Putar lagu yang kompatibel sebelum mengaktifkan efek."
+    "soundHint": "Putar lagu yang kompatibel sebelum mengaktifkan efek.",
+    "quietAds": "Bisukan iklan tersisa",
+    "onlineLyrics": "Cari lirik otomatis",
+    "lrclibInfo": "LRCLIB menerima judul, artis, dan alamat IP.",
+    "karaoke": "Sorotan karaoke",
+    "offset": "Waktu lirik",
+    "nearby": "Tampilkan baris sekitar"
   },
   "vi": {
     "name": "Tiếng Việt",
@@ -1833,7 +1929,13 @@
     "flat": "Phẳng",
     "bass": "Trầm",
     "voice": "Giọng hát",
-    "soundHint": "Phát bài hát tương thích trước khi bật hiệu ứng."
+    "soundHint": "Phát bài hát tương thích trước khi bật hiệu ứng.",
+    "quietAds": "Tắt tiếng quảng cáo còn lại",
+    "onlineLyrics": "Tự tìm lời bài hát",
+    "lrclibInfo": "LRCLIB nhận tên bài, nghệ sĩ và địa chỉ IP.",
+    "karaoke": "Tô sáng karaoke",
+    "offset": "Thời gian lời bài hát",
+    "nearby": "Hiện dòng trước và sau"
   },
   "th": {
     "name": "ไทย",
@@ -1941,7 +2043,13 @@
     "flat": "ปกติ",
     "bass": "เบส",
     "voice": "เสียงร้อง",
-    "soundHint": "เปิดเพลงที่รองรับก่อนเปิดใช้เอฟเฟกต์"
+    "soundHint": "เปิดเพลงที่รองรับก่อนเปิดใช้เอฟเฟกต์",
+    "quietAds": "ปิดเสียงโฆษณาที่เหลือ",
+    "onlineLyrics": "ค้นหาเนื้อเพลงอัตโนมัติ",
+    "lrclibInfo": "LRCLIB จะได้รับชื่อเพลง ศิลปิน และ IP ของคุณ",
+    "karaoke": "ไฮไลต์คาราโอเกะ",
+    "offset": "เวลาเนื้อเพลง",
+    "nearby": "แสดงบรรทัดก่อนและถัดไป"
   },
   "ro": {
     "name": "Română",
@@ -2049,7 +2157,13 @@
     "flat": "Neutru",
     "bass": "Bas",
     "voice": "Voce",
-    "soundHint": "Pornește o piesă compatibilă înainte de a activa efectele."
+    "soundHint": "Pornește o piesă compatibilă înainte de a activa efectele.",
+    "quietAds": "Dezactivează sunetul reclamelor rămase",
+    "onlineLyrics": "Caută automat versurile",
+    "lrclibInfo": "LRCLIB primește titlul, artistul și adresa IP.",
+    "karaoke": "Evidențiere karaoke",
+    "offset": "Decalaj versuri",
+    "nearby": "Arată rândurile alăturate"
   },
   "sv": {
     "name": "Svenska",
@@ -2157,7 +2271,13 @@
     "flat": "Platt",
     "bass": "Bas",
     "voice": "Sång",
-    "soundHint": "Starta en kompatibel låt innan du aktiverar effekter."
+    "soundHint": "Starta en kompatibel låt innan du aktiverar effekter.",
+    "quietAds": "Tysta återstående annonser",
+    "onlineLyrics": "Hitta låttexter automatiskt",
+    "lrclibInfo": "LRCLIB får titel, artist och IP-adress.",
+    "karaoke": "Karaokemarkering",
+    "offset": "Tidsförskjutning",
+    "nearby": "Visa närliggande rader"
   },
   "cs": {
     "name": "Čeština",
@@ -2265,6 +2385,12 @@
     "flat": "Rovný",
     "bass": "Basy",
     "voice": "Zpěv",
-    "soundHint": "Před zapnutím efektů spusťte kompatibilní skladbu."
+    "soundHint": "Před zapnutím efektů spusťte kompatibilní skladbu.",
+    "quietAds": "Ztlumit zbývající reklamy",
+    "onlineLyrics": "Hledat texty automaticky",
+    "lrclibInfo": "LRCLIB obdrží název, interpreta a IP adresu.",
+    "karaoke": "Zvýraznění karaoke",
+    "offset": "Posun textu",
+    "nearby": "Zobrazit okolní řádky"
   }
 }

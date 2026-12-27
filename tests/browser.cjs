@@ -6,8 +6,9 @@ const html=`<!doctype html><html><head><meta charset="utf-8"><title>Fixture</tit
 <style>body{color:#aaa;background:linear-gradient(135deg,#30203d,#0a0a10);min-height:100vh;margin:0}
 ytmusic-player-bar{display:block;padding:24px;height:86px}ytmusic-app{display:block}</style></head>
 <body><ytmusic-app><ytmusic-player-bar id="player-bar"><span class="title">Deneme</span></ytmusic-player-bar>
-<video></video><button class="ytp-skip-ad-button">Atla</button></ytmusic-app>
+<div id="movie_player"><video></video><button class="ytp-skip-ad-button">Atla</button></div></ytmusic-app>
 <script>
+window.ytInitialPlayerResponse={adSlots:[{}],streamingData:{ok:true}};
 const ids=['aaaaaaaaaaa','bbbbbbbbbbb','aaaaaaaaaaa'];
 function make(videoId,selected=false){
   return {playlistPanelVideoRenderer:{videoId,title:{runs:[{text:'Parça '+videoId[0]}]},shortBylineText:{runs:[{text:'Test'}]},selected}}
@@ -52,9 +53,17 @@ try{
  const page=await browser.newPage({viewport:{width:1280,height:800}});
  page.setDefaultTimeout(4000);
  const errors=[];page.on('pageerror',e=>errors.push(e.message));
- await page.route('**/*',r=>r.request().isNavigationRequest()?r.fulfill({contentType:'text/html',body:html}):r.fulfill({status:200,body:'[]'}));
+ const fixture={playerResponse:{adSlots:[1],playerAds:[1],adPlacements:[1],streamingData:{ok:true},videoDetails:{videoId:'aaaaaaaaaaa'}}};
+ await page.route('**/*',r=>{
+   const url=new URL(r.request().url());
+   if(r.request().isNavigationRequest())return r.fulfill({contentType:'text/html',body:html});
+   if(url.pathname.startsWith('/youtubei/'))return r.fulfill({json:fixture});
+   if(url.hostname==='lrclib.net')return r.fulfill({headers:{'access-control-allow-origin':'*'},json:[{trackName:'Parça b',artistName:'Test',duration:180,syncedLyrics:'[00:00.00]First line\n[00:45.00]<00:45.00>One <00:52.00>two\n[01:10.00]Last line'}]});
+   return r.fulfill({status:200,body:'[]'});
+ });
  await page.addInitScript({content:code});
  await page.goto('https://music.youtube.com/');
+ assert.deepEqual(await page.evaluate(()=>window.ytInitialPlayerResponse),{streamingData:{ok:true}});
  const btn=name=>page.getByRole('button',{name,exact:true});
  const box=name=>page.getByRole('checkbox',{name,exact:true});
  const click=async name=>btn(name).click();
@@ -129,13 +138,51 @@ try{
  await page.keyboard.press('Shift+X');
  assert.equal(await page.evaluate(async()=> (await fetch('https://ads.doubleclick.net/ad')).status),204);
  assert.equal(await page.evaluate(async()=> (await fetch('https://doubleclick.net.example.com/ad')).status),200);
- assert.equal(await page.evaluate(()=>{ad=true;m.dispatchEvent(new Event('timeupdate'));ad=false;return !!window.skipped}),true);
+ assert.equal(await page.evaluate(()=>{ad=true;m.dispatchEvent(new Event('timeupdate'));return !!window.skipped}),true);
+ assert.equal(await page.evaluate(()=>m.muted),true);
+ assert.equal(await page.evaluate(()=>{ad=false;m.dispatchEvent(new Event('timeupdate'));return m.muted}),false);
+ await page.evaluate(()=>{m.muted=true;m.parentNode.classList.add('ad-showing')});
+ assert.equal(await page.evaluate(()=>getComputedStyle(m).opacity),'0');
+ await page.evaluate(()=>m.parentNode.classList.remove('ad-showing'));
+ assert.equal(await page.evaluate(()=>m.muted),true);
+ assert.equal(await page.evaluate(()=>getComputedStyle(m).opacity),'1');
+ await page.evaluate(()=>{m.muted=false});
+ const check=await page.evaluate(async()=>{
+   const a=await fetch('/youtubei/v1/player?test=1'),b=a.clone();
+   const x=await a.json(),y=JSON.parse(await b.text()),z=await (await fetch('/youtubei/v1/browse')).json();
+   const xhr=await new Promise((resolve,reject)=>{
+      const req=new XMLHttpRequest();req.open('GET','/youtubei/v1/player');req.onload=()=>resolve(JSON.parse(req.responseText));req.onerror=reject;req.send();
+   });
+   return [x,y,xhr,z];
+ });
+ for(const obj of check.slice(0,3)){
+   assert.deepEqual(obj.playerResponse,{streamingData:{ok:true},videoDetails:{videoId:'aaaaaaaaaaa'}});
+ }
+ assert.deepEqual(check[3],fixture);
  await page.setViewportSize({width:480,height:126});
  await click('Sonraki');assert.equal(await page.evaluate(()=>window.moved),true);
+ const area=await page.locator('#mini .meta').boundingBox();
+ await page.mouse.move(area.x+5,area.y+8);
+ await page.mouse.down();await page.mouse.move(area.x+70,area.y+8);await page.mouse.up();
+ assert.equal(await page.evaluate(()=>window.moved),false);
+ await page.locator('#mini .meta').hover();
+ await page.mouse.wheel(0,-100);
+ await page.waitForFunction(()=>m.volume===1);
  if(process.env.MINI)await page.screenshot({path:process.env.MINI});
  await page.setViewportSize({width:860,height:540});
  await page.keyboard.press('Control+Alt+p');
  await click('Şarkı sözleri');
+ await box('Şarkı sözlerini otomatik bul').check();
+ await page.locator('#lyricsSource').filter({hasText:'LRCLIB'}).waitFor();
+ await click('Kapat');
+ assert.equal(await page.locator('#words .sung').textContent(),'One two');
+ assert.equal(await page.locator('#words .sung span').count(),2);
+ await page.evaluate(()=>{queue={...queue,items:[make('aaaaaaaaaaa',true)]};emit()});
+ await page.locator('#words').waitFor({state:'hidden'});
+ await page.evaluate(()=>loadQueue());
+ await page.locator('#words').waitFor({state:'visible'});
+ await click('Yamalar');
+ await box('Şarkı sözlerini otomatik bul').uncheck();
  const upload=async(label,name,text)=>{
    const waiting=page.waitForEvent('filechooser');
    await click(label);
@@ -146,7 +193,7 @@ try{
  await page.waitForFunction(()=>JSON.parse(localStorage.getItem('ytmrust.v1.prefs')).lyrics===true);
  await click('Kapat');
  await page.evaluate(()=>m.dispatchEvent(new Event('timeupdate')));
- assert.equal(await page.locator('#words').textContent(),'two');
+ assert.equal(await page.locator('#words .sung').textContent(),'two');
  await click('Yamalar');await click('Yedekleme');
  const exported=page.waitForEvent('download');await click('JSON olarak kaydet');
  const json=JSON.parse(require('node:fs').readFileSync(await (await exported).path(),'utf8'));

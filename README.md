@@ -20,14 +20,14 @@ These are development builds without a distribution signing certificate or Apple
 ## Features
 
 - Searchable Patches panel in 21 languages, with automatic device language detection and a manual selection.
-- Optional SponsorBlock, filtering for known advertising domains, and automatic clicks on available Skip buttons. Some ads may still play.
+- Filter ad metadata from supported player responses and block known ad hosts. Hide ad surfaces, mute detected ads and click available Skip buttons as fallbacks. SponsorBlock is optional. Ads embedded in a media stream may still play.
 - Floating glass player bar, appearance controls, and an always-on-top mini player.
 - Repeat, shuffle, volume, playback speed, A–B looping, configurable seeking, and sleep timer.
-- Optional queue and position restoration, local `.lrc` lyrics, and settings import and export.
+- Optional queue and position restoration, local `.lrc` lyrics, optional LRCLIB search, line and timed-word highlighting, adjustable lyric timing, and settings import and export.
 - Audio equalizer, stereo balance, and mono mode on compatible webviews.
 - System tray playback controls and optional Discord Rich Presence when a Discord application ID is supplied through `YTMUSIC_DISCORD_ID`.
 
-Click **Patches** in the lower-right corner or press `Ctrl` + `Alt` + `P`. Press `Esc` to close the panel. With the app focused, `Ctrl` + `Alt` + `M` toggles the mini player.
+Click **Patches** in the lower-right corner or press `Ctrl` + `Alt` + `P`. Press `Esc` to close the panel. With the app focused, `Ctrl` + `Alt` + `M` toggles the mini player. Swipe or drag the track title left or right for next or previous. The volume wheel setting also applies to the mini player and floating dock.
 
 The app follows your device language by default. Select a language next to the search field to override the panel language. Unsupported locales fall back to English. The tray follows the device language and the YouTube Music website has its own language preferences.
 
@@ -57,7 +57,15 @@ npm run tauri -- build
 
 Tauri writes the installers under `target/release/bundle/`. The GitHub Actions workflow runs the Windows, Linux, Apple silicon, and Intel Mac builds in parallel. Run it manually from the Actions tab or by pushing project changes to `main`.
 
+## Sign-in and account switching
+
+Sign in from YouTube Music or use **Google · YouTube Music** in the tray. The app opens a separate sign-in window without player patches, using the same webview profile. Returning to Music closes it and reloads the main window. If Google stalls after you complete sign-in, close just the sign-in window to refresh Music. This also interrupts current playback. Google may reject embedded sign-in.
+
+On Windows, open `%LOCALAPPDATA%\app.ytmusicrust.desktop\navigation.log` for elapsed time, event type and site category. One prior session is kept as `navigation.previous.log`. The logger excludes full links, form data, cookies and account names.
+
 ## Privacy and compatibility
+
+- Automatic lyrics are off by default. Enabling them sends the title and artist of the current track to [LRCLIB](https://lrclib.net/). Matches are checked against track duration when available. Local LRC files stay in memory. Word highlighting requires word timestamps.
 
 - App preferences and optional queue history are stored in the webview's `music.youtube.com` local storage. The site can read data in that origin, and changing YouTube accounts within the same webview profile can expose the same stored queue to the new session. Queue history is off by default. Turning it off clears saved queue and position data.
 - Enabling SponsorBlock sends the current video's hash prefix to the public SponsorBlock service. Enabling Discord Rich Presence shares listening activity with the running Discord client.
@@ -70,6 +78,8 @@ This project has no official affiliation with YouTube or Google.
 1. [Desktop packages](https://github.com/boranseasonnew/ytmusic-rust/actions/workflows/desktop.yml) sayfasındaki en son başarılı çalışmayı aç. **Artifacts** bölümünden işletim sistemine uygun arşivi indir ve çıkart.
 2. Windows’ta `.exe` kurulum dosyasını çalıştır. Linux’ta `.deb` paketini kur veya `.AppImage` dosyasına çalıştırma izni ver. macOS’ta işlemcine uygun `.dmg` dosyasını aç ve uygulamayı Applications klasörüne taşı.
 3. Sağ alttaki **Yamalar** düğmesine tıkla veya `Ctrl` + `Alt` + `P` tuşlarına bas. `Esc` paneli kapatır. `Ctrl` + `Alt` + `M` mini oynatıcıyı açıp kapatır.
+
+Giriş veya hesap değişiminden sonra Google ekranı takılırsa yalnızca giriş penceresini kapat. Ana pencere yenilenir. **Yamalar → Şarkı sözleri** altında yerel LRC dosyası açabilir veya parça ve sanatçı adını LRCLIB ile paylaşan otomatik aramayı etkinleştirebilirsin.
 
 Sıra kaydı varsayılan olarak kapalıdır. Açarsan sıradaki parçalar ve isteğe bağlı oynatma konumu YouTube Music’in WebView içindeki yerel depolamasında tutulur. Kaydı kapattığında bu veriler silinir.
 
