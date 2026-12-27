@@ -116,11 +116,11 @@ jobs:
 
       - name: Check macOS Intel webview startup
         if: matrix.platform == 'macos-x64'
-        run: target/release/bundle/macos/ytmusic-rust.app/Contents/MacOS/ytmusic-rust --smoke-test
+        run: target/release/ytmusic-rust --smoke-test
 
       - name: Check Apple silicon architecture
         if: matrix.platform == 'macos-arm64'
-        run: lipo -verify_arch arm64 target/aarch64-apple-darwin/release/ytmusic-rust
+        run: lipo -archs target/aarch64-apple-darwin/release/ytmusic-rust | grep -w arm64
 
       - uses: actions/upload-artifact@v4
         with:
