@@ -2,6 +2,7 @@
 name="ytmusic-rust"
 version="1.1.0"
 edition="2021"
+authors=["boranseason"]
 license="GPL-3.0-only"
 [features]
 custom-protocol= ["tauri/custom-protocol"]
