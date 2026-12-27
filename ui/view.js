@@ -1,4 +1,7 @@
 const icons={
+ speaker:'M3 9h4l5-4v14l-5-4H3zM16 8q4 4 0 8M19 5q7 7 0 14',
+ low:'M3 9h4l5-4v14l-5-4H3zM16 8q4 4 0 8',
+ silent:'M3 9h4l5-4v14l-5-4H3zM16 9l6 6m0-6-6 6',
  sliders:'M5 3v8m0 4v6M12 3v2m0 4v12m7-18v12m0 4v2 M2 11h6v4H2zM9 5h6v4H9zM16 15h6v4h-6z',
  music:'M9 17V5l12-2v12M9 17a3.5 3 0 1 1-7 0a3.5 3 0 1 1 7 0M21 15a3.5 3 0 1 1-7 0a3.5 3 0 1 1 7 0',
  shield:'M12 2l9 4v5q0 7-9 11-9-4-9-11V6zM8 12l3 3 5-6',
@@ -17,7 +20,7 @@ const icons={
 const navigation=[
  ['content','adsTab','shield',['ads','filter','skipAds','quietAds']],
  ['content','home','feed',['noShorts','noPodcasts','sidebar','compact','focus']],
- ['playback','player','play',['repeat','shuffle','volume','endPause','speed','wheel','step','seek','dbl','hideVideo']],
+ ['playback','player','play',['repeat','shuffle','endPause','speed','seek','dbl','hideVideo']],
  ['playback','session','list',['queue','position','autoresume']],
  ['playback','timer','clock',[]],
  ['playback','lyricsTab','lyrics',['lyrics','onlineLyrics','karaoke','nearby','offset','lyricsSize']],
@@ -25,7 +28,8 @@ const navigation=[
  ['app','appearance','eye',['glass','dock','blur','radius','opacity','width','glow','accent','dynamic','round','plain','lite']],
  ['app','desktop','screen',['chords','minimal','cleanLinks']],
  ['app','backup','cloud',[]],
- ['playback','eq','music',['mono','balance']]
+ ['playback','eq','music',['mono','balance']],
+ ['playback','volTitle','speaker',['coverWheel','wheel','volumeHud','step','reverseWheel','middleMute','volume']]
 ];
 function translatedCategories(){
   const units={offset:' ms',balance:'%',speed:'%',step:'%',seek:' s',lyricsSize:' px',blur:' px',radius:' px',opacity:'%',width:'%',accent:'°'};
@@ -84,12 +88,12 @@ function start(){
   const main=element(body,'main');
   const footer=element(frame,'footer');
   const status=element(footer,'span','',{id:'status'});
-  element(footer,'span','ytmusic-rust   /   0.2.2');
+  element(footer,'span','ytmusic-rust   /   0.2.3');
   const mini=element(root,'div','',{id:'mini'});
   let section=7;
   const tabs=[];
   let prevGroup;
-  for(const idx of [0,1,2,3,4,5,10,6,7,8,9]){
+  for(const idx of [0,1,2,11,3,4,5,10,6,7,8,9]){
     const [group,title,id]=categories[idx];
     if(prevGroup!==group)element(aside,'h2',group);
     prevGroup=group;
@@ -116,8 +120,8 @@ function start(){
     const headings=[...new Set(categories.map(c=>c[0]))];
     aside.querySelectorAll('h2').forEach((h,i)=>h.textContent=headings[i]);
     tabs.forEach((b,i)=>labelButton(b,categories[i][1]));
-    mini.querySelectorAll('button').forEach((b,i)=>labelButton(b,t(['prev','toggle','next','mini'][i])));
-    floating.row.querySelectorAll('button').forEach((b,i)=>labelButton(b,t(['prev','toggle','next'][i])));
+    mini.querySelectorAll('button').forEach((b,i)=>labelButton(b,t(['prev','toggle','next','mini','mute'][i])));
+    floating.row.querySelectorAll('button').forEach((b,i)=>labelButton(b,t(['prev','toggle','next','mute'][i])));
     progress.setAttribute('aria-label',t('positionLabel'));
     dockProgress.setAttribute('aria-label',t('positionLabel'));
     if(!prefs.sponsor)sponsorStatus=t('off');
@@ -158,11 +162,8 @@ function start(){
   const floating=player(root);
   floating.row.id='dock';
   floating.row.hidden=true;
+  installVolume(root,dialog,[mini,floating.row]);
   for(const surface of [mini,floating.row]){
-    surface.addEventListener('wheel',e=>{
-      if(!prefs.wheel || !e.deltaY)return;
-      e.preventDefault();volumeBy(-Math.sign(e.deltaY)*prefs.step);
-    },{passive:false});
     const meta=surface.querySelector('.meta');
     let gesture;
     meta.onpointerdown=e=>{
@@ -275,6 +276,7 @@ function start(){
   };
   function change(id,value){
     prefs[id]=value;
+    if(id==='volumeHud')paintVolume(false);
     if(id==='quietAds'&&!value)restoreAdVolume();
     if(id==='onlineLyrics' || id==='lyrics'){
       if(id==='onlineLyrics' && value)prefs.lyrics=true;
@@ -428,6 +430,16 @@ function start(){
     }else{
       const [,title,,entries]=categories[section];
       element(main,'h1',title);
+      if(section===11){
+        const row=element(main,'div','',{class:'between',id:'volumeCard'});
+        const mute=button(row,t('mute'),()=>toggleMute(),'speaker',true);
+        mute.id='muteControl';
+        const slider=element(row,'input','',{type:'range',id:'levelControl',min:0,max:100,step:1,'aria-label':t('volTitle')});
+        element(row,'b','',{id:'levelLabel'});
+        slider.oninput=()=>setLevel(Number(slider.value));
+        paintVolume(false);
+        p('Shift + ↕  ·  1%       /       Shift + M  ·  '+t('mute'));
+      }
       if(section===7){sample=player(element(main,'div','',{class:'preview'}));sample.row.id='sample';style();sample.update();}
       entries.forEach(entry);extras();
     }

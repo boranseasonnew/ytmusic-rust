@@ -21,6 +21,7 @@ if(!Object.hasOwn(languages,choice)) choice='auto';
 let language=pickLocale(choice==='auto'?deviceLanguage:choice);
 function t(id){return languages[language][id]??languages.en[id]??id;}
 const defaults={
+  coverWheel:true,volumeHud:true,middleMute:true,reverseWheel:false,
   glass:true, blur:28, radius:34, opacity:76, width:94, plain:false, lite:false, round:true, glow:false,dynamic:false,
   repeat:true, queue:false, position:true, shuffle:true, volume:true, speed:100, wheel:false, step:5, seek:10,
   ads:true, filter:true, skipAds:true, quietAds:true, sponsor:false, nonMusic:false, hideVideo:false,

@@ -59,14 +59,6 @@ function sleepTimer(minutes){
   }
   refresh();
 }
-function volumeBy(amount){
-  const m=media();if(!m)return;
-  const v=clamp(Math.round(m.volume*100)+amount,0,100);
-  if(controller?.playerApi?.setVolume)controller.playerApi.setVolume(v);
-  else m.volume=v/100;
-  if(v && m.muted)m.muted=false;
-  notice(v+'%');
-}
 function seekBy(delta){
   const m=media();
   if(m && Number.isFinite(m.duration) && !adActive())m.currentTime=clamp(m.currentTime+delta,0,m.duration);
@@ -141,10 +133,6 @@ function initPlayback(){
   watchAdState();
   document.addEventListener('yt-navigate-finish',watchAdState);
   for(const action of ['play','next','previous'])window.addEventListener('ytmr-'+action,()=>command(action));
-  document.addEventListener('wheel',e=>{
-    if(!prefs.wheel || !e.deltaY || !e.target.closest?.('ytmusic-player-bar'))return;
-    e.preventDefault();e.stopPropagation();volumeBy(-Math.sign(e.deltaY)*prefs.step);
-  },{capture:true,passive:false});
   document.addEventListener('dblclick',e=>{
     if(!prefs.dbl || !e.target.closest?.('ytmusic-player-bar .image'))return;
     e.preventDefault();command('play');
@@ -152,7 +140,7 @@ function initPlayback(){
   document.addEventListener('keydown',e=>{
     if(!prefs.chords || e.altKey || e.ctrlKey || e.metaKey || e.target?.isContentEditable ||
       e.target?.matches?.('input,textarea,select,[role=textbox]') || !e.shiftKey)return;
-    const keys={ArrowRight:()=>seekBy(prefs.seek),ArrowLeft:()=>seekBy(-prefs.seek),
+    const keys={KeyM:()=>{if(!e.repeat)toggleMute()},ArrowRight:()=>seekBy(prefs.seek),ArrowLeft:()=>seekBy(-prefs.seek),
       ArrowUp:()=>volumeBy(prefs.step),ArrowDown:()=>volumeBy(-prefs.step),
       KeyR:()=>command('repeat'),KeyS:()=>command('shuffle'),KeyA:()=>command('a'),KeyB:()=>command('b'),KeyX:()=>command('clear')};
     const run=keys[e.code];if(run){e.preventDefault();e.stopPropagation();run();}

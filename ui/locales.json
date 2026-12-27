@@ -111,7 +111,13 @@
     "lrclibInfo": "Sends the track title and artist to LRCLIB. The service sees your IP.",
     "karaoke": "Karaoke highlighting",
     "offset": "Lyrics timing",
-    "nearby": "Show adjacent lines"
+    "nearby": "Show adjacent lines",
+    "volTitle": "Volume",
+    "coverWheel": "Scroll on artwork or video",
+    "volumeHud": "Show volume indicator",
+    "reverseWheel": "Reverse scroll direction",
+    "middleMute": "Middle-click to mute",
+    "mute": "Mute / unmute"
   },
   "tr": {
     "name": "Türkçe",
@@ -225,7 +231,13 @@
     "lrclibInfo": "Şarkı adı ve sanatçıyı LRCLIB’e gönderir. Servis IP adresini görür.",
     "karaoke": "Karaoke vurgusu",
     "offset": "Söz zamanlaması",
-    "nearby": "Önceki ve sonraki satır"
+    "nearby": "Önceki ve sonraki satır",
+    "volTitle": "Ses düzeyi",
+    "coverWheel": "Kapak veya video üzerinde tekerlekle ses ayarı",
+    "volumeHud": "Ses göstergesini göster",
+    "reverseWheel": "Kaydırma yönünü ters çevir",
+    "middleMute": "Orta tıkla sessize al",
+    "mute": "Sesi kapat / aç"
   },
   "es": {
     "name": "Español",
@@ -339,7 +351,13 @@
     "lrclibInfo": "LRCLIB recibe título, artista y dirección IP.",
     "karaoke": "Resaltado karaoke",
     "offset": "Sincronización",
-    "nearby": "Mostrar líneas cercanas"
+    "nearby": "Mostrar líneas cercanas",
+    "volTitle": "Volumen",
+    "coverWheel": "Rueda sobre portada o vídeo",
+    "volumeHud": "Mostrar indicador de volumen",
+    "reverseWheel": "Invertir desplazamiento",
+    "middleMute": "Silenciar con clic central",
+    "mute": "Silenciar / activar"
   },
   "de": {
     "name": "Deutsch",
@@ -453,7 +471,13 @@
     "lrclibInfo": "LRCLIB erhält Titel, Interpret und IP-Adresse.",
     "karaoke": "Karaoke-Hervorhebung",
     "offset": "Zeitversatz",
-    "nearby": "Nachbarzeilen zeigen"
+    "nearby": "Nachbarzeilen zeigen",
+    "volTitle": "Lautstärke",
+    "coverWheel": "Mausrad auf Cover oder Video",
+    "volumeHud": "Lautstärke anzeigen",
+    "reverseWheel": "Scrollrichtung umkehren",
+    "middleMute": "Mit Mittelklick stummschalten",
+    "mute": "Ton aus / ein"
   },
   "fr": {
     "name": "Français",
@@ -567,7 +591,13 @@
     "lrclibInfo": "LRCLIB reçoit le titre, l’artiste et votre adresse IP.",
     "karaoke": "Surlignage karaoké",
     "offset": "Décalage des paroles",
-    "nearby": "Afficher les lignes voisines"
+    "nearby": "Afficher les lignes voisines",
+    "volTitle": "Volume",
+    "coverWheel": "Molette sur la pochette ou la vidéo",
+    "volumeHud": "Afficher le volume",
+    "reverseWheel": "Inverser le défilement",
+    "middleMute": "Couper le son avec le clic central",
+    "mute": "Couper / rétablir le son"
   },
   "it": {
     "name": "Italiano",
@@ -681,7 +711,13 @@
     "lrclibInfo": "LRCLIB riceve titolo, artista e indirizzo IP.",
     "karaoke": "Evidenziazione karaoke",
     "offset": "Sincronizzazione",
-    "nearby": "Mostra righe vicine"
+    "nearby": "Mostra righe vicine",
+    "volTitle": "Volume",
+    "coverWheel": "Rotella su copertina o video",
+    "volumeHud": "Mostra indicatore del volume",
+    "reverseWheel": "Inverti scorrimento",
+    "middleMute": "Silenzia con il clic centrale",
+    "mute": "Disattiva / attiva audio"
   },
   "pt": {
     "name": "Português",
@@ -795,7 +831,13 @@
     "lrclibInfo": "LRCLIB recebe título, artista e seu IP.",
     "karaoke": "Destaque de karaokê",
     "offset": "Ajuste de tempo",
-    "nearby": "Mostrar linhas próximas"
+    "nearby": "Mostrar linhas próximas",
+    "volTitle": "Volume",
+    "coverWheel": "Roda do mouse na capa ou vídeo",
+    "volumeHud": "Mostrar indicador de volume",
+    "reverseWheel": "Inverter rolagem",
+    "middleMute": "Silenciar com o clique do meio",
+    "mute": "Silenciar / ativar"
   },
   "nl": {
     "name": "Nederlands",
@@ -909,7 +951,13 @@
     "lrclibInfo": "LRCLIB ontvangt titel, artiest en IP-adres.",
     "karaoke": "Karaokemarkering",
     "offset": "Tijdverschuiving",
-    "nearby": "Omliggende regels tonen"
+    "nearby": "Omliggende regels tonen",
+    "volTitle": "Volume",
+    "coverWheel": "Scrollen op hoes of video",
+    "volumeHud": "Volume-indicator tonen",
+    "reverseWheel": "Scrollrichting omkeren",
+    "middleMute": "Dempen met middelste muisknop",
+    "mute": "Geluid uit / aan"
   },
   "pl": {
     "name": "Polski",
@@ -1023,7 +1071,13 @@
     "lrclibInfo": "LRCLIB otrzymuje tytuł, wykonawcę i adres IP.",
     "karaoke": "Podświetlanie karaoke",
     "offset": "Przesunięcie tekstu",
-    "nearby": "Pokaż sąsiednie wersy"
+    "nearby": "Pokaż sąsiednie wersy",
+    "volTitle": "Głośność",
+    "coverWheel": "Kółko na okładce lub filmie",
+    "volumeHud": "Pokaż wskaźnik głośności",
+    "reverseWheel": "Odwróć przewijanie",
+    "middleMute": "Wycisz środkowym przyciskiem",
+    "mute": "Wycisz / włącz dźwięk"
   },
   "ru": {
     "name": "Русский",
@@ -1137,7 +1191,13 @@
     "lrclibInfo": "LRCLIB получит название, исполнителя и ваш IP.",
     "karaoke": "Подсветка караоке",
     "offset": "Сдвиг текста",
-    "nearby": "Показать соседние строки"
+    "nearby": "Показать соседние строки",
+    "volTitle": "Громкость",
+    "coverWheel": "Колёсико на обложке или видео",
+    "volumeHud": "Показать индикатор громкости",
+    "reverseWheel": "Обратить прокрутку",
+    "middleMute": "Отключать звук средней кнопкой",
+    "mute": "Выкл. / вкл. звук"
   },
   "uk": {
     "name": "Українська",
@@ -1251,7 +1311,13 @@
     "lrclibInfo": "LRCLIB отримає назву, виконавця та IP.",
     "karaoke": "Підсвічування караоке",
     "offset": "Зсув тексту",
-    "nearby": "Показати сусідні рядки"
+    "nearby": "Показати сусідні рядки",
+    "volTitle": "Гучність",
+    "coverWheel": "Коліщатко на обкладинці або відео",
+    "volumeHud": "Показувати індикатор гучності",
+    "reverseWheel": "Змінити напрям прокручування",
+    "middleMute": "Вимикати звук середньою кнопкою",
+    "mute": "Вимкнути / увімкнути звук"
   },
   "ja": {
     "name": "日本語",
@@ -1365,7 +1431,13 @@
     "lrclibInfo": "LRCLIB に曲名、アーティスト、IP アドレスを送信します。",
     "karaoke": "カラオケ表示",
     "offset": "歌詞のタイミング",
-    "nearby": "前後の行を表示"
+    "nearby": "前後の行を表示",
+    "volTitle": "音量",
+    "coverWheel": "カバーや動画上でホイール操作",
+    "volumeHud": "音量表示を有効にする",
+    "reverseWheel": "スクロール方向を反転",
+    "middleMute": "中クリックでミュート",
+    "mute": "ミュート切替"
   },
   "ko": {
     "name": "한국어",
@@ -1479,7 +1551,13 @@
     "lrclibInfo": "LRCLIB에 제목, 아티스트 및 IP가 전송됩니다.",
     "karaoke": "노래방 강조",
     "offset": "가사 시간 조절",
-    "nearby": "앞뒤 줄 표시"
+    "nearby": "앞뒤 줄 표시",
+    "volTitle": "음량",
+    "coverWheel": "표지나 동영상 위에서 휠 조절",
+    "volumeHud": "음량 표시기 보기",
+    "reverseWheel": "스크롤 방향 반전",
+    "middleMute": "가운데 클릭으로 음소거",
+    "mute": "음소거 전환"
   },
   "zh": {
     "name": "简体中文",
@@ -1593,7 +1671,13 @@
     "lrclibInfo": "LRCLIB 会收到歌曲名称、歌手和你的 IP 地址。",
     "karaoke": "卡拉 OK 高亮",
     "offset": "歌词时间偏移",
-    "nearby": "显示相邻歌词"
+    "nearby": "显示相邻歌词",
+    "volTitle": "音量",
+    "coverWheel": "在封面或视频上滚动调节音量",
+    "volumeHud": "显示音量指示器",
+    "reverseWheel": "反转滚动方向",
+    "middleMute": "中键静音",
+    "mute": "切换静音"
   },
   "hi": {
     "name": "हिन्दी",
@@ -1707,7 +1791,13 @@
     "lrclibInfo": "LRCLIB को गाने का नाम, कलाकार और आपका IP मिलता है।",
     "karaoke": "कराओके हाइलाइट",
     "offset": "बोल का समय",
-    "nearby": "आगे और पीछे की पंक्तियाँ"
+    "nearby": "आगे और पीछे की पंक्तियाँ",
+    "volTitle": "आवाज़",
+    "coverWheel": "कवर या वीडियो पर स्क्रॉल करें",
+    "volumeHud": "आवाज़ का स्तर दिखाएँ",
+    "reverseWheel": "स्क्रॉल की दिशा बदलें",
+    "middleMute": "बीच के बटन से म्यूट करें",
+    "mute": "म्यूट / अनम्यूट"
   },
   "id": {
     "name": "Bahasa Indonesia",
@@ -1821,7 +1911,13 @@
     "lrclibInfo": "LRCLIB menerima judul, artis, dan alamat IP.",
     "karaoke": "Sorotan karaoke",
     "offset": "Waktu lirik",
-    "nearby": "Tampilkan baris sekitar"
+    "nearby": "Tampilkan baris sekitar",
+    "volTitle": "Volume",
+    "coverWheel": "Gulir di sampul atau video",
+    "volumeHud": "Tampilkan indikator volume",
+    "reverseWheel": "Balik arah gulir",
+    "middleMute": "Klik tengah untuk membisukan",
+    "mute": "Bisukan / bunyikan"
   },
   "vi": {
     "name": "Tiếng Việt",
@@ -1935,7 +2031,13 @@
     "lrclibInfo": "LRCLIB nhận tên bài, nghệ sĩ và địa chỉ IP.",
     "karaoke": "Tô sáng karaoke",
     "offset": "Thời gian lời bài hát",
-    "nearby": "Hiện dòng trước và sau"
+    "nearby": "Hiện dòng trước và sau",
+    "volTitle": "Âm lượng",
+    "coverWheel": "Cuộn trên ảnh bìa hoặc video",
+    "volumeHud": "Hiện mức âm lượng",
+    "reverseWheel": "Đảo hướng cuộn",
+    "middleMute": "Nhấp chuột giữa để tắt tiếng",
+    "mute": "Bật / tắt tiếng"
   },
   "th": {
     "name": "ไทย",
@@ -2049,7 +2151,13 @@
     "lrclibInfo": "LRCLIB จะได้รับชื่อเพลง ศิลปิน และ IP ของคุณ",
     "karaoke": "ไฮไลต์คาราโอเกะ",
     "offset": "เวลาเนื้อเพลง",
-    "nearby": "แสดงบรรทัดก่อนและถัดไป"
+    "nearby": "แสดงบรรทัดก่อนและถัดไป",
+    "volTitle": "ระดับเสียง",
+    "coverWheel": "เลื่อนล้อเมาส์บนปกหรือวิดีโอ",
+    "volumeHud": "แสดงระดับเสียง",
+    "reverseWheel": "กลับทิศทางการเลื่อน",
+    "middleMute": "คลิกกลางเพื่อปิดเสียง",
+    "mute": "ปิด / เปิดเสียง"
   },
   "ro": {
     "name": "Română",
@@ -2163,7 +2271,13 @@
     "lrclibInfo": "LRCLIB primește titlul, artistul și adresa IP.",
     "karaoke": "Evidențiere karaoke",
     "offset": "Decalaj versuri",
-    "nearby": "Arată rândurile alăturate"
+    "nearby": "Arată rândurile alăturate",
+    "volTitle": "Volum",
+    "coverWheel": "Derulează pe copertă sau videoclip",
+    "volumeHud": "Arată indicatorul de volum",
+    "reverseWheel": "Inversează derularea",
+    "middleMute": "Dezactivează sunetul cu clic mijloc",
+    "mute": "Sunet oprit / pornit"
   },
   "sv": {
     "name": "Svenska",
@@ -2277,7 +2391,13 @@
     "lrclibInfo": "LRCLIB får titel, artist och IP-adress.",
     "karaoke": "Karaokemarkering",
     "offset": "Tidsförskjutning",
-    "nearby": "Visa närliggande rader"
+    "nearby": "Visa närliggande rader",
+    "volTitle": "Volym",
+    "coverWheel": "Rulla på omslag eller video",
+    "volumeHud": "Visa volymindikator",
+    "reverseWheel": "Vänd rullningsriktning",
+    "middleMute": "Stäng av ljud med mittenklick",
+    "mute": "Ljud av / på"
   },
   "cs": {
     "name": "Čeština",
@@ -2391,6 +2511,12 @@
     "lrclibInfo": "LRCLIB obdrží název, interpreta a IP adresu.",
     "karaoke": "Zvýraznění karaoke",
     "offset": "Posun textu",
-    "nearby": "Zobrazit okolní řádky"
+    "nearby": "Zobrazit okolní řádky",
+    "volTitle": "Hlasitost",
+    "coverWheel": "Kolečko nad obalem nebo videem",
+    "volumeHud": "Zobrazit ukazatel hlasitosti",
+    "reverseWheel": "Obrátit posouvání",
+    "middleMute": "Ztlumit prostředním tlačítkem",
+    "mute": "Vypnout / zapnout zvuk"
   }
 }

@@ -27,7 +27,7 @@ These are development builds without a distribution signing certificate or Apple
 - Audio equalizer, stereo balance, and mono mode on compatible webviews.
 - System tray playback controls and optional Discord Rich Presence when a Discord application ID is supplied through `YTMUSIC_DISCORD_ID`.
 
-Click **Patches** in the lower-right corner or press `Ctrl` + `Alt` + `P`. Press `Esc` to close the panel. With the app focused, `Ctrl` + `Alt` + `M` toggles the mini player. Swipe or drag the track title left or right for next or previous. The volume wheel setting also applies to the mini player and floating dock.
+Click **Patches** in the lower-right corner or press `Ctrl` + `Alt` + `P`. Press `Esc` to close the panel. With the app focused, `Ctrl` + `Alt` + `M` toggles the mini player. Swipe or drag the track title left or right for next or previous. Scroll on the artwork or video to adjust the player by 5 percentage points. Hold Shift to adjust by 1 point, or middle-click to mute and restore. The **Volume** tab lets you customize the step, direction, indicator and wheel target. **Shift + M** and the speaker icon on the floating or mini player toggle mute. These controls do not change system volume.
 
 The app follows your device language by default. Select a language next to the search field to override the panel language. Unsupported locales fall back to English. The tray follows the device language and the YouTube Music website has its own language preferences.
 
@@ -80,6 +80,8 @@ This project has no official affiliation with YouTube or Google.
 3. Sağ alttaki **Yamalar** düğmesine tıkla veya `Ctrl` + `Alt` + `P` tuşlarına bas. `Esc` paneli kapatır. `Ctrl` + `Alt` + `M` mini oynatıcıyı açıp kapatır.
 
 Giriş veya hesap değişiminden sonra Google ekranı takılırsa yalnızca giriş penceresini kapat. Ana pencere yenilenir. **Yamalar → Şarkı sözleri** altında yerel LRC dosyası açabilir veya parça ve sanatçı adını LRCLIB ile paylaşan otomatik aramayı etkinleştirebilirsin.
+
+Kapak veya video üzerinde tekerleği kaydırarak sesi değiştir. Shift ile %1 adımlarla ayarlayabilirsin. Orta tık veya Shift + M sesi kapatıp açar. **Yamalar → Ses düzeyi** bölümünden adımı, yönü, göstergeyi ve oynatıcı çubuğunda kaydırmayı ayarlayabilirsin.
 
 Sıra kaydı varsayılan olarak kapalıdır. Açarsan sıradaki parçalar ve isteğe bağlı oynatma konumu YouTube Music’in WebView içindeki yerel depolamasında tutulur. Kaydı kapattığında bu veriler silinir.
 

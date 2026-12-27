@@ -6,7 +6,8 @@ const html=`<!doctype html><html><head><meta charset="utf-8"><title>Fixture</tit
 <style>body{color:#aaa;background:linear-gradient(135deg,#30203d,#0a0a10);min-height:100vh;margin:0}
 ytmusic-player-bar{display:block;padding:24px;height:86px}ytmusic-app{display:block}</style></head>
 <body><ytmusic-app><ytmusic-player-bar id="player-bar"><span class="title">Deneme</span></ytmusic-player-bar>
-<div id="movie_player"><video></video><button class="ytp-skip-ad-button">Atla</button></div></ytmusic-app>
+<ytmusic-player style="display:block;width:420px;height:340px"><div id="song-image">Cover</div>
+<div id="movie_player"><video></video><button class="ytp-skip-ad-button">Atla</button></div></ytmusic-player></ytmusic-app>
 <script>
 window.ytInitialPlayerResponse={adSlots:[{}],streamingData:{ok:true}};
 const ids=['aaaaaaaaaaa','bbbbbbbbbbb','aaaaaaaaaaa'];
@@ -97,9 +98,32 @@ try{
  await click('Oturum ve sıra');
  await box('Sırayı kaydet').check();
  await box('Açılışta sırayı oynat').check();
- await click('Oynatıcı');
+ await click('Ses düzeyi');
+ assert(await box('Kapak veya video üzerinde tekerlekle ses ayarı').isChecked());
+ if(process.env.SCREEN)await page.screenshot({path:process.env.SCREEN.replace('panel','volume')});
  await box('Tekerlekle ses ayarı').check();
  await click('Kapat');
+ const wheel=async(selector,delta,opts={})=>page.evaluate(({selector,delta,opts})=>{
+   const e=new WheelEvent('wheel',{deltaY:delta,bubbles:true,cancelable:true,...opts});
+   document.querySelector(selector).dispatchEvent(e);
+   return [e.defaultPrevented,Math.round(m.volume*100)];
+ },{selector,delta,opts});
+ assert.deepEqual(await wheel('#song-image',100),[true,95]);
+ assert.equal(await page.locator('#volumeMeter b').textContent(),'95%');
+ assert.deepEqual(await wheel('video',100,{shiftKey:true}),[true,94]);
+ assert.deepEqual(await wheel('body',100),[false,94]);
+ assert.deepEqual(await wheel('video',100,{ctrlKey:true}),[false,94]);
+ await page.locator('#song-image').click({button:'middle'});
+ assert.equal(await page.evaluate(()=>m.muted),true);
+ await page.keyboard.press('Shift+M');
+ assert.equal(await page.evaluate(()=>m.muted),false);
+ assert.deepEqual(await wheel('video',-100),[true,99]);
+ assert.deepEqual(await wheel('video',-100),[true,100]);
+ await click('Yamalar');await box('Kaydırma yönünü ters çevir').check();await click('Kapat');
+ assert.deepEqual(await wheel('#song-image',-100),[true,95]);
+ assert.deepEqual(await wheel('#song-image',100),[true,100]);
+ await click('Yamalar');await box('Kaydırma yönünü ters çevir').uncheck();await click('Kapat');
+ await page.locator('#volumeMeter').waitFor({state:'hidden'});
  await page.evaluate(()=>{window.loadQueue();m.currentTime=47;m.dispatchEvent(new Event('timeupdate'));});
  await page.keyboard.press('Shift+R');
  await page.keyboard.press('Shift+R');
@@ -128,7 +152,7 @@ try{
  assert(await page.locator('#dock').isVisible());
  await page.locator('#dock .art').click();
  assert(!await page.locator('#dock').isVisible());
- await page.evaluate(()=>{document.querySelector('ytmusic-player-bar').dispatchEvent(new WheelEvent('wheel',{deltaY:1,bubbles:true,cancelable:true}))});
+ await page.evaluate(()=>{document.querySelector('ytmusic-player-bar').dispatchEvent(new WheelEvent('wheel',{deltaY:1,deltaMode:1,bubbles:true,cancelable:true}))});
  assert.equal((await page.evaluate(()=>snapshot())).volume,.95);
  await page.keyboard.press('Shift+A');
  await page.evaluate(()=>m.currentTime=55);
@@ -161,6 +185,8 @@ try{
  assert.deepEqual(check[3],fixture);
  await page.setViewportSize({width:480,height:126});
  await click('Sonraki');assert.equal(await page.evaluate(()=>window.moved),true);
+ await click('Sesi kapat / aç');assert(await page.evaluate(()=>m.muted));
+ await click('Sesi kapat / aç');assert(!await page.evaluate(()=>m.muted));
  const area=await page.locator('#mini .meta').boundingBox();
  await page.mouse.move(area.x+5,area.y+8);
  await page.mouse.down();await page.mouse.move(area.x+70,area.y+8);await page.mouse.up();
