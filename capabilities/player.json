@@ -1,0 +1,8 @@
+{
+  "identifier":"player-sizing",
+  "description":"Allow the music view to switch only its own window size.",
+  "windows":["music"],
+  "local":false,
+  "remote":{"urls":["https://music.youtube.com/*"]},
+  "permissions":["allow-toggle-mini"]
+}

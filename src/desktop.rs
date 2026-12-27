@@ -1,0 +1,168 @@
+use std::sync::Mutex;
+#[cfg(windows)]
+use webview2_com::Microsoft::Web::WebView2::Win32::{
+    ICoreWebView2_19, COREWEBVIEW2_MEMORY_USAGE_TARGET_LEVEL_LOW,
+    COREWEBVIEW2_MEMORY_USAGE_TARGET_LEVEL_NORMAL,
+};
+#[cfg(windows)]
+use windows_core::Interface;
+
+#[cfg(windows)]
+pub fn memory_target(window: &WebviewWindow, background: bool) {
+    let _ = window.with_webview(move |view| {
+        // SAFETY: Tauri invokes this on the owning UI thread. Older runtimes may lack v19.
+        unsafe {
+            if let Ok(v) = view
+                .controller()
+                .CoreWebView2()
+                .and_then(|w| w.cast::<ICoreWebView2_19>())
+            {
+                let target = if background {
+                    COREWEBVIEW2_MEMORY_USAGE_TARGET_LEVEL_LOW
+                } else {
+                    COREWEBVIEW2_MEMORY_USAGE_TARGET_LEVEL_NORMAL
+                };
+                let _ = v.SetMemoryUsageTargetLevel(target);
+            }
+        }
+    });
+}
+use tauri::{
+    menu::MenuBuilder,
+    tray::{MouseButton, MouseButtonState, TrayIconBuilder, TrayIconEvent},
+    App, LogicalSize, Manager, PhysicalPosition, PhysicalSize, WebviewWindow,
+};
+
+pub struct Normal {
+    size: PhysicalSize<u32>,
+    position: PhysicalPosition<i32>,
+    maximized: bool,
+    pinned: bool,
+}
+type Layout = std::sync::Arc<Mutex<Option<Normal>>>;
+
+#[tauri::command]
+pub async fn toggle_mini(
+    window: WebviewWindow,
+    layout: tauri::State<'_, Layout>,
+) -> Result<(), String> {
+    let url = window.url().map_err(|e| e.to_string())?;
+    if window.label() != "music"
+        || !crate::allowed(&url)
+        || url.host_str() != Some("music.youtube.com")
+    {
+        return Err("Invalid origin".into());
+    }
+    mini(&window, layout.inner()).map_err(|err| err.to_string())
+}
+
+fn show(window: &WebviewWindow) -> tauri::Result<()> {
+    window.show()?;
+    window.unminimize()?;
+    window.set_focus()
+}
+
+fn mini(window: &WebviewWindow, cache: &Mutex<Option<Normal>>) -> tauri::Result<()> {
+    show(window)?;
+    let mut slot = cache.lock().unwrap();
+    if let Some(normal) = slot.as_ref() {
+        window.set_always_on_top(normal.pinned)?;
+        window.set_min_size(Some(LogicalSize::new(720., 520.)))?;
+        window.set_size(normal.size)?;
+        window.set_position(normal.position)?;
+        if normal.maximized {
+            window.maximize()?;
+        }
+        *slot = None;
+    } else {
+        let maximized = window.is_maximized()?;
+        if maximized {
+            window.unmaximize()?;
+        }
+        *slot = Some(Normal {
+            size: window.inner_size()?,
+            position: window.outer_position()?,
+            maximized,
+            pinned: window.is_always_on_top()?,
+        });
+        window.set_min_size(Some(LogicalSize::new(360., 110.)))?;
+        window.set_size(LogicalSize::new(480., 126.))?;
+        window.set_always_on_top(true)?;
+    }
+    Ok(())
+}
+
+pub fn install(
+    app: &App,
+    presence: crate::presence::Presence,
+    dict: &serde_json::Value,
+) -> tauri::Result<()> {
+    let t = |key: &str| dict[key].as_str().expect("locale label");
+    let discord = tauri::menu::CheckMenuItemBuilder::with_id(
+        "discord",
+        if presence.configured {
+            t("share")
+        } else {
+            t("needId")
+        },
+    )
+    .enabled(presence.configured)
+    .checked(false)
+    .build(app)?;
+    let menu = MenuBuilder::new(app)
+        .text("show", t("show"))
+        .text("mini", t("mini"))
+        .text("pin", t("pin"))
+        .text("hide", t("hide"))
+        .separator()
+        .text("previous", t("prev"))
+        .text("play", t("toggle"))
+        .text("next", t("next"))
+        .separator()
+        .text("patches", t("patches"))
+        .item(&discord)
+        .text("reload", t("reload"))
+        .text("quit", t("quit"))
+        .build()?;
+    let normal: Layout = Default::default();
+    app.manage(normal.clone());
+    if std::env::args().any(|arg| arg == "--mini") {
+        if let Some(win) = app.get_webview_window("music") {
+            mini(&win, &normal)?;
+        }
+    }
+    let mut builder = TrayIconBuilder::new()
+        .tooltip("ytmusic-rust")
+        .menu(&menu)
+        .show_menu_on_left_click(false);
+    if let Some(icon) = app.default_window_icon() {
+        builder = builder.icon(icon.clone());
+    }
+    builder.on_tray_icon_event(|tray,event|{
+        if let TrayIconEvent::Click{button:MouseButton::Left, button_state:MouseButtonState::Up,..}=event {
+            if let Some(win) = tray.app_handle().get_webview_window("music") { let _=show(&win); }
+        }
+    }).on_menu_event(move |app,event|{
+        let Some(win) = app.get_webview_window("music") else {return};
+        let command = event.id().as_ref();
+        let result = match command {
+            "quit"=>{app.exit(0);return},
+            "show"=>show(&win),
+            "hide"=>win.hide(),
+            "mini"=>mini(&win,&normal),
+            "pin"=>win.is_always_on_top().and_then(|p|win.set_always_on_top(!p)),
+            "reload"=>win.reload(),
+            "discord"=>{presence.enable(discord.is_checked().unwrap_or(false));Ok(())},
+            "previous"|"next"|"play"|"patches"=>{
+                if command=="patches" {
+                    if normal.lock().unwrap().is_some(){let _=mini(&win,&normal);}
+                    let _=show(&win);
+                }
+                win.eval(format!("if(location.origin==='https://music.youtube.com')window.dispatchEvent(new Event('ytmr-{command}'))"))
+            },
+            _=>return,
+        };
+        if let Err(err)=result { eprintln!("Tray {command}: {err}"); }
+    }).build(app)?;
+    Ok(())
+}

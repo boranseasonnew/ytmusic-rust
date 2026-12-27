@@ -1,0 +1,186 @@
+// Offline WebView behavior test. Every request is intercepted and fulfilled locally.
+const assert=require('node:assert/strict');
+const {chromium}=require('playwright-core');
+const code=require('./source.cjs').replace("mode:'closed'","mode:'open'");
+const html=`<!doctype html><html><head><meta charset="utf-8"><title>Fixture</title>
+<style>body{color:#aaa;background:linear-gradient(135deg,#30203d,#0a0a10);min-height:100vh;margin:0}
+ytmusic-player-bar{display:block;padding:24px;height:86px}ytmusic-app{display:block}</style></head>
+<body><ytmusic-app><ytmusic-player-bar id="player-bar"><span class="title">Deneme</span></ytmusic-player-bar>
+<video></video><button class="ytp-skip-ad-button">Atla</button></ytmusic-app>
+<script>
+const ids=['aaaaaaaaaaa','bbbbbbbbbbb','aaaaaaaaaaa'];
+function make(videoId,selected=false){
+  return {playlistPanelVideoRenderer:{videoId,title:{runs:[{text:'Parça '+videoId[0]}]},shortBylineText:{runs:[{text:'Test'}]},selected}}
+}
+let queue={items:[],repeatMode:'NONE',shuffleEnabled:false,nextQueueItemId:1},listeners=[],ad=false;
+function emit(){listeners.forEach(f=>f())}
+const store={subscribe:fn=>listeners.push(fn),getState:()=>({queue,player:{adPlaying:ad}}),
+dispatch({type,payload}){
+  const items=queue.items.slice();
+  if(type==='SET_REPEAT')queue={...queue,repeatMode:payload};
+  if(type==='ADD_ITEMS'){items.splice(payload.index,0,...payload.items);queue={...queue,items}}
+  if(type==='REMOVE_ITEM'){items.splice(payload,1);queue={...queue,items}}
+  emit();
+}};
+const state={useFactory:()=>({store})},ctrl={useClass:class{constructor(){
+  this.queue={shuffle:()=>{queue={...queue,shuffleEnabled:!queue.shuffleEnabled};emit()}};
+  this.playerApi={nextVideo:()=>window.moved=true,previousVideo:()=>window.moved=false};
+}}};
+new Map().set({name:'PLAYER_CONTROLLER_TOKEN'},ctrl);
+new Map().set({name:'STATE_STORE_TOKEN'},state);
+new ctrl.useClass();state.useFactory();
+const m=document.querySelector('video');
+Object.defineProperties(m,{duration:{value:180},readyState:{value:4},currentTime:{value:0,writable:true}});
+window.loadQueue=()=>{queue={...queue,items:ids.map((id,i)=>make(id,i===1))};emit()};
+window.snapshot=()=>({ids:queue.items.map(i=>i.playlistPanelVideoRenderer.videoId),
+ index:queue.items.findIndex(i=>i.playlistPanelVideoRenderer.selected),repeat:queue.repeatMode,
+ shuffle:queue.shuffleEnabled,pos:m.currentTime,volume:m.volume});
+document.addEventListener('yt-navigate',e=>{
+ queue={...queue,items:[make(e.detail.endpoint.watchEndpoint.videoId,true),make('zzzzzzzzzzz')]};emit();
+ m.dispatchEvent(new Event('loadedmetadata'));
+});
+document.addEventListener('yt-action',e=>{
+ const t=e.detail.args[1].queueAddEndpoint.queueTarget;
+ const rows=window.failLookup?[]:(t.videoIds||[t.videoId]).map(id=>({content:make(id)}));
+ e.detail.returnValue.push({ajaxPromise:Promise.resolve({data:{queueDatas:rows}})});
+});
+document.querySelector('.ytp-skip-ad-button').onclick=()=>window.skipped=true;
+</script></body></html>`;
+(async()=>{
+const browser=await chromium.launch({channel:'msedge',headless:true});
+try{
+ const page=await browser.newPage({viewport:{width:1280,height:800}});
+ page.setDefaultTimeout(4000);
+ const errors=[];page.on('pageerror',e=>errors.push(e.message));
+ await page.route('**/*',r=>r.request().isNavigationRequest()?r.fulfill({contentType:'text/html',body:html}):r.fulfill({status:200,body:'[]'}));
+ await page.addInitScript({content:code});
+ await page.goto('https://music.youtube.com/');
+ const btn=name=>page.getByRole('button',{name,exact:true});
+ const box=name=>page.getByRole('checkbox',{name,exact:true});
+ const click=async name=>btn(name).click();
+ await click('Yamalar');
+ await page.getByText('Oynatıcı bağlı').waitFor();
+ const locales=require('../ui/locales.json');
+ const choice=page.getByRole('combobox');
+ assert.equal(Object.keys(locales).length,21);
+ assert(!Object.hasOwn(locales,'ar'));
+ for(const [id,d] of Object.entries(locales)){
+   assert.deepEqual(Object.keys(d).sort(),Object.keys(locales.en).sort());
+   assert(Object.values(d).every(v=>v.trim().length>0));
+   await choice.selectOption(id);
+   assert(await page.getByRole('heading',{name:d.appearance,exact:true}).isVisible(),id);
+   assert(await box(d.glass).isChecked(),id);
+   assert.equal(await page.getByRole('searchbox').getAttribute('placeholder'),d.search);
+   assert.equal(await page.locator('dialog main').evaluate(e=>e.scrollWidth-e.clientWidth),0,id);
+   if(id==='en' && process.env.SCREEN)await page.screenshot({path:process.env.SCREEN.replace('panel','english')});
+ }
+ await choice.selectOption('auto');
+ console.log('Language switch and layout passed for all 21 locales.');
+ if(process.env.SCREEN)await page.screenshot({path:process.env.SCREEN});
+ const search=page.getByRole('searchbox');
+ await search.fill('bulaniklik');
+ assert.equal(await page.getByRole('slider',{name:'Bulanıklık'}).count(),1);
+ await search.fill('');
+ await box('Yüzen cam oynatıcı').uncheck();
+ assert.equal(await page.locator('ytmusic-player-bar').evaluate(e=>getComputedStyle(e).position),'static');
+ await box('Yüzen cam oynatıcı').check();
+ assert.equal(await page.locator('ytmusic-player-bar').evaluate(e=>getComputedStyle(e).position),'fixed');
+ await click('Oturum ve sıra');
+ await box('Sırayı kaydet').check();
+ await box('Açılışta sırayı oynat').check();
+ await click('Oynatıcı');
+ await box('Tekerlekle ses ayarı').check();
+ await click('Kapat');
+ await page.evaluate(()=>{window.loadQueue();m.currentTime=47;m.dispatchEvent(new Event('timeupdate'));});
+ await page.keyboard.press('Shift+R');
+ await page.keyboard.press('Shift+R');
+ await page.keyboard.press('Shift+S');
+ const data=await page.evaluate(()=>snapshot());
+ assert.deepEqual(data.ids,['aaaaaaaaaaa','bbbbbbbbbbb','aaaaaaaaaaa']);
+ assert.equal(data.repeat,'ONE');assert.equal(data.shuffle,true);
+ await page.reload();
+ await page.waitForFunction(()=>snapshot().ids.length===3,null,{timeout:5500});
+ const restored=await page.evaluate(()=>snapshot());
+ console.log('restored',restored);
+ assert.deepEqual(restored,data);
+ await click('Yamalar');await click('Ekolayzır');
+ assert.equal(await page.getByRole('slider').count(),11);
+ await click('Bas');
+ assert.equal(await page.getByRole('slider',{name:'32 Hz',exact:true}).inputValue(),'5');
+ await page.evaluate(()=>Object.defineProperty(m,'currentSrc',{value:'blob:https://music.youtube.com/fixture'}));
+ await box('Bu oturumda etkinleştir').check();
+ await page.waitForTimeout(300);
+ assert(await box('Bu oturumda etkinleştir').isChecked());
+ await box('Mono ses').check();
+ await box('Bu oturumda etkinleştir').uncheck();
+ await click('Görünüm');
+ await box('Kompakt yüzen oynatıcı').check();
+ await click('Kapat');
+ assert(await page.locator('#dock').isVisible());
+ await page.locator('#dock .art').click();
+ assert(!await page.locator('#dock').isVisible());
+ await page.evaluate(()=>{document.querySelector('ytmusic-player-bar').dispatchEvent(new WheelEvent('wheel',{deltaY:1,bubbles:true,cancelable:true}))});
+ assert.equal((await page.evaluate(()=>snapshot())).volume,.95);
+ await page.keyboard.press('Shift+A');
+ await page.evaluate(()=>m.currentTime=55);
+ await page.keyboard.press('Shift+B');
+ await page.evaluate(()=>{m.currentTime=56;m.dispatchEvent(new Event('timeupdate'));});
+ assert.equal((await page.evaluate(()=>snapshot())).pos,47);
+ await page.keyboard.press('Shift+X');
+ assert.equal(await page.evaluate(async()=> (await fetch('https://ads.doubleclick.net/ad')).status),204);
+ assert.equal(await page.evaluate(async()=> (await fetch('https://doubleclick.net.example.com/ad')).status),200);
+ assert.equal(await page.evaluate(()=>{ad=true;m.dispatchEvent(new Event('timeupdate'));ad=false;return !!window.skipped}),true);
+ await page.setViewportSize({width:480,height:126});
+ await click('Sonraki');assert.equal(await page.evaluate(()=>window.moved),true);
+ if(process.env.MINI)await page.screenshot({path:process.env.MINI});
+ await page.setViewportSize({width:860,height:540});
+ await page.keyboard.press('Control+Alt+p');
+ await click('Şarkı sözleri');
+ const upload=async(label,name,text)=>{
+   const waiting=page.waitForEvent('filechooser');
+   await click(label);
+   await (await waiting).setFiles({name,mimeType:'text/plain',buffer:Buffer.from(text)});
+ };
+ await upload('LRC aç','demo.lrc','[00:00.00]one\n[00:45.00]two');
+ await box('Sözleri oynatıcı üzerinde göster').waitFor();
+ await page.waitForFunction(()=>JSON.parse(localStorage.getItem('ytmrust.v1.prefs')).lyrics===true);
+ await click('Kapat');
+ await page.evaluate(()=>m.dispatchEvent(new Event('timeupdate')));
+ assert.equal(await page.locator('#words').textContent(),'two');
+ await click('Yamalar');await click('Yedekleme');
+ const exported=page.waitForEvent('download');await click('JSON olarak kaydet');
+ const json=JSON.parse(require('node:fs').readFileSync(await (await exported).path(),'utf8'));
+ assert.equal(json.version,2);
+ assert(!JSON.stringify(json).includes('aaaaaaaaaaa'));
+ await upload('Yedek yükle','prefs.json',JSON.stringify({version:2,prefs:{...json.prefs,queue:false,sponsor:true,autoresume:false,blur:9999}}));
+ await page.waitForTimeout(200);
+ const preferences=await page.evaluate(()=>JSON.parse(localStorage.getItem('ytmrust.v1.prefs')));
+ assert.equal(preferences.sponsor,false);assert.equal(preferences.queue,true);assert.equal(preferences.autoresume,true);
+ assert.equal(preferences.blur,28);
+ await click('Kapat');
+ await page.reload();
+ await page.evaluate(()=>window.failLookup=true);
+ await page.waitForFunction(()=>snapshot().ids.length===2,null,{timeout:5500});
+ await page.waitForTimeout(200);
+ assert.deepEqual(await page.evaluate(()=>JSON.parse(localStorage.getItem('ytmrust.v1.queue')).map(t=>t.id)),data.ids);
+ await click('Yamalar');await click('Oturum ve sıra');
+ await box('Sırayı kaydet').uncheck();
+ assert.equal(await page.evaluate(()=>localStorage.getItem('ytmrust.v1.queue')),null);
+ await page.keyboard.press('Escape');
+ await click('Yamalar');
+ await choice.selectOption('en');
+ await page.reload();
+ await click('Patches');await click('Player');
+ assert(await box('Remember repeat mode').isChecked());
+ await click('Close');
+ await page.evaluate(()=>localStorage.clear());
+ const fallback=await browser.newPage();
+ await fallback.route('**/*',r=>r.fulfill({contentType:'text/html',body:html}));
+ await fallback.addInitScript({content:code.replace('"tr-TR"','"ar-EG"')});
+ await fallback.goto('https://music.youtube.com/');
+ assert(await fallback.getByRole('button',{name:'Patches'}).isVisible());
+ await fallback.close();
+ assert.deepEqual(errors,[]);
+ console.log('Browser suite passed.');
+}finally{await browser.close()}
+})().catch(e=>{console.error(e);process.exitCode=1});

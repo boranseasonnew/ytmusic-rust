@@ -1,0 +1,179 @@
+let filterCount=0,skippedCount=0;
+const adHosts=['doubleclick.net','googlesyndication.com','googleadservices.com','googletagservices.com'];
+function isAdUrl(value){
+  try{
+    const u=new URL(value,location.origin);
+    return adHosts.some(h=>u.hostname===h||u.hostname.endsWith('.'+h)) ||
+      ((u.hostname==='youtube.com'||u.hostname.endsWith('.youtube.com')) &&
+       /^\/(?:pagead|api\/stats\/ads|ptracking\/ads)(?:\/|$)/.test(u.pathname));
+  }catch{return false}
+}
+if(window.fetch){
+  const send=window.fetch;
+  window.fetch=function(input,...args){
+    if(prefs.filter && isAdUrl(input?.url??input)){
+      filterCount++;
+      return Promise.resolve(new Response(null,{status:204}));
+    }
+    return Reflect.apply(send,this,[input,...args]);
+  };
+}
+if(window.XMLHttpRequest){
+  const open=XMLHttpRequest.prototype.open;
+  XMLHttpRequest.prototype.open=function(method,url,...opts){
+    if(prefs.filter && isAdUrl(url)){
+      filterCount++;
+      return Reflect.apply(open,this,['GET','data:text/plain,',...opts]);
+    }
+    return Reflect.apply(open,this,[method,url,...opts]);
+  };
+}
+let sponsorStatus=t('off'),sponsorId='',segments=[],request,lastAdSkip=0;
+async function loadSegments(id){
+  request?.abort();segments=[];sponsorId=id;
+  if(!prefs.sponsor || !validId(id)){sponsorStatus=prefs.sponsor?t('waiting'):t('off');return;}
+  const run=new AbortController();request=run;
+  sponsorStatus=t('loading');
+  try{
+    const digest=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(id));
+    const prefix=[...new Uint8Array(digest).slice(0,2)].map(x=>x.toString(16).padStart(2,'0')).join('');
+    const categories=prefs.nonMusic?['sponsor','music_offtopic']:['sponsor'];
+    const url='https://sponsor.ajay.app/api/skipSegments/'+prefix+'?categories='+encodeURIComponent(JSON.stringify(categories));
+    const res=await fetch(url,{credentials:'omit',referrerPolicy:'no-referrer',signal:run.signal});
+    if(!res.ok && res.status!==404)throw Error();
+    const data=res.status===404?[]:await res.json();
+    if(run.signal.aborted)return;
+    segments=(data.find(v=>v.videoID===id)?.segments||[]).filter(v=>categories.includes(v.category)&&v.actionType==='skip')
+      .map(v=>v.segment).filter(p=>Array.isArray(p)&&p.length===2&&p.every(Number.isFinite)&&p[0]>=0&&p[1]>p[0]);
+    sponsorStatus=String(segments.length);
+  }catch{if(!run.signal.aborted)sponsorStatus=t('unavailable');}
+}
+let timerEnd=0,timerHandle=0,loopA=null,loopB=null,stopOnEnd=false,lastSeek=0;
+function sleepTimer(minutes){
+  clearTimeout(timerHandle);timerEnd=0;stopOnEnd=minutes===-1;
+  if(minutes>0){
+    timerEnd=Date.now()+minutes*60000;
+    timerHandle=setTimeout(()=>{timerEnd=0;media()?.pause();notice(t('timer')+' ✓');refresh();},minutes*60000);
+  }
+  refresh();
+}
+function volumeBy(amount){
+  const m=media();if(!m)return;
+  const v=clamp(Math.round(m.volume*100)+amount,0,100);
+  if(controller?.playerApi?.setVolume)controller.playerApi.setVolume(v);
+  else m.volume=v/100;
+  if(v && m.muted)m.muted=false;
+  notice(v+'%');
+}
+function seekBy(delta){
+  const m=media();
+  if(m && Number.isFinite(m.duration) && !adActive())m.currentTime=clamp(m.currentTime+delta,0,m.duration);
+}
+function command(action){
+  const m=media();
+  const api=controller?.playerApi;
+  switch(action){
+    case 'play':
+      if(!current()?.items?.length && startup.length){resume(Math.max(0,startup.findIndex(t=>t.selected)));return;}
+      if(m && !m.paused)m.pause();
+      else if(api?.playVideo)api.playVideo();
+      else bar()?.querySelector('#play-pause-button')?.click();
+      break;
+    case 'previous':
+    case 'next':{
+      const name=action==='next'?'nextVideo':'previousVideo';
+      if(api?.[name])api[name]();
+      else bar()?.querySelector(action==='next'?'.next-button':'.previous-button')?.click();
+      break;
+    }
+    case 'shuffle':
+      if(controller?.queue?.shuffle)controller.queue.shuffle();
+      else bar()?.querySelector('.shuffle')?.click();
+      break;
+    case 'repeat':
+      if(current())store.dispatch({type:'SET_REPEAT',payload:modes[(modes.indexOf(current().repeatMode)+1)%3]});
+      break;
+    case 'a':
+      if(m){loopA=m.currentTime;loopB=null;notice('A ✓');}
+      break;
+    case 'b':
+      if(m && loopA!==null && m.currentTime>loopA+.3){loopB=m.currentTime;notice('A–B ✓');}
+      else notice('A → B');
+      break;
+    case 'clear':loopA=loopB=null;notice('A–B · '+t('off'));break;
+  }
+  refresh();
+}
+function updateMedia(m){
+  const isAd=adActive();
+  if(isAd){
+    if(prefs.skipAds && Date.now()-lastAdSkip>900){
+      const btn=document.querySelector('.ytp-skip-ad-button,.ytp-ad-skip-button,.ytp-ad-skip-button-modern');
+      if(btn && btn.getClientRects().length && !btn.disabled){
+        lastAdSkip=Date.now();btn.click();skippedCount++;
+      }
+    }
+    return;
+  }
+  if(loopA!==null && loopB!==null && m.currentTime>=loopB)m.currentTime=loopA;
+  if(prefs.sponsor && sponsorId===loadedId && Date.now()-lastSeek>1000){
+    const hit=segments.find(([a,b])=>m.currentTime>=a && m.currentTime<b-.1 && b<=m.duration+.2);
+    if(hit){lastSeek=Date.now();m.currentTime=hit[1];notice('SponsorBlock · '+t('skip'));}
+  }
+  savePosition();refresh('progress');
+}
+function initPlayback(){
+  for(const action of ['play','next','previous'])window.addEventListener('ytmr-'+action,()=>command(action));
+  document.addEventListener('wheel',e=>{
+    if(!prefs.wheel || !e.deltaY || !e.target.closest?.('ytmusic-player-bar'))return;
+    e.preventDefault();e.stopPropagation();volumeBy(-Math.sign(e.deltaY)*prefs.step);
+  },{capture:true,passive:false});
+  document.addEventListener('dblclick',e=>{
+    if(!prefs.dbl || !e.target.closest?.('ytmusic-player-bar .image'))return;
+    e.preventDefault();command('play');
+  },true);
+  document.addEventListener('keydown',e=>{
+    if(!prefs.chords || e.altKey || e.ctrlKey || e.metaKey || e.target?.isContentEditable ||
+      e.target?.matches?.('input,textarea,select,[role=textbox]') || !e.shiftKey)return;
+    const keys={ArrowRight:()=>seekBy(prefs.seek),ArrowLeft:()=>seekBy(-prefs.seek),
+      ArrowUp:()=>volumeBy(prefs.step),ArrowDown:()=>volumeBy(-prefs.step),
+      KeyR:()=>command('repeat'),KeyS:()=>command('shuffle'),KeyA:()=>command('a'),KeyB:()=>command('b'),KeyX:()=>command('clear')};
+    const run=keys[e.code];if(run){e.preventDefault();e.stopPropagation();run();}
+  },true);
+  document.addEventListener('copy',e=>{
+    if(!prefs.cleanLinks)return;
+    const str=window.getSelection()?.toString().trim();
+    if(!str || !/^https:\/\/(music\.|www\.)?youtube\.com\/watch\?/.test(str))return;
+    const url=new URL(str);if(!validId(url.searchParams.get('v')))return;
+    for(const k of ['si','feature','pp','utm_source','utm_campaign','utm_medium'])url.searchParams.delete(k);
+    e.clipboardData?.setData('text/plain',url.href);e.preventDefault();
+  });
+  window.addEventListener('pagehide',()=>savePosition(true));
+  for(const name of ['timeupdate','loadedmetadata','play','pause','ended','volumechange','durationchange']){
+    document.addEventListener(name,e=>{
+      const m=e.target;
+      if(!(m instanceof HTMLMediaElement)||m!==media())return;
+      if(name==='timeupdate'){updateMedia(m);return;}
+      if(adActive())return;
+      if(name==='loadedmetadata' || name==='play'){
+        const id=current()?.items?.map(renderer).find(v=>v?.selected)?.videoId;
+        if(id!==loadedId){loadedId=id;loopA=loopB=null;lastPosition=-1;loadSegments(id);}
+        if(prefs.volume && name==='loadedmetadata'){
+          const v=read('volume',null);
+          if(Number.isFinite(v) && v>=0 && v<=1)m.volume=v;
+        }
+        if(prefs.speed!==100)m.playbackRate=prefs.speed/100;
+        pointRestore();
+      }
+      if(name==='volumechange' && prefs.volume && !m.muted)write('volume',m.volume);
+      if(name==='pause')savePosition(true);
+      if(name==='ended' && (stopOnEnd||prefs.endPause)){
+        stopOnEnd=false;
+        const pause=()=>{media()?.pause();document.removeEventListener('play',pause,true)};
+        document.addEventListener('play',pause,true);
+        setTimeout(()=>document.removeEventListener('play',pause,true),4000);
+      }
+      refresh();
+    },true);
+  }
+}

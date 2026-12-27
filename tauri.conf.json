@@ -1,0 +1,18 @@
+{
+  "productName":"ytmusic-rust",
+  "version":"0.2.0",
+  "identifier":"app.ytmusicrust.desktop",
+  "build":{"frontendDist":"ui"},
+  "app":{"windows":[]},
+  "bundle":{
+    "active":true,
+    "category":"Music",
+    "shortDescription":"Independent YouTube Music desktop player with customizable playback controls.",
+    "icon":["icons/32x32.png","icons/128x128.png","icons/128x128@2x.png","icons/icon.icns","icons/icon.ico"],
+    "linux":{
+      "appimage":{"bundleMediaFramework":true},
+      "deb":{"recommends":["gstreamer1.0-plugins-good","gstreamer1.0-plugins-bad","gstreamer1.0-libav"]}
+    },
+    "macOS":{"minimumSystemVersion":"12.0"}
+  }
+}
