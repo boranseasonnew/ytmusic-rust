@@ -8,7 +8,7 @@ ytmusic-rust is an independent YouTube Music desktop client that uses Rust, Taur
 
 [Turkish guide](README.tr.md) · [Desktop packages](https://github.com/boranseasonnew/ytmusic-rust/actions/workflows/desktop.yml)
 
-Open a successful workflow run, download the matching artifact and extract the ZIP.
+Sign in to GitHub, open a successful workflow run, download the matching artifact and extract the ZIP. Artifacts expire after seven days.
 
 | Platform | Artifact | Installation |
 | --- | --- | --- |

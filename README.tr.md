@@ -6,7 +6,7 @@ Rust ve Tauri ile geliştirilen bu bağımsız masaüstü istemcisi, YouTube Mus
 
 ## Hızlı başlangıç
 
-1. [Desktop packages](https://github.com/boranseasonnew/ytmusic-rust/actions/workflows/desktop.yml) sayfasındaki en son başarılı çalışmayı aç. **Artifacts** bölümünden işletim sistemine uygun arşivi indir ve çıkart.
+1. GitHub’a giriş yapıp [Desktop packages](https://github.com/boranseasonnew/ytmusic-rust/actions/workflows/desktop.yml) sayfasındaki en son başarılı çalışmayı aç. **Artifacts** bölümünden sistemine uygun arşivi indir ve çıkart. Arşivler yedi gün saklanır.
 2. Windows’ta `.exe` kurulum dosyasını çalıştır. Linux’ta `.deb` paketini kur veya `.AppImage` dosyasına çalıştırma izni ver. macOS’ta işlemcine uygun `.dmg` dosyasını aç ve uygulamayı Applications klasörüne taşı.
 3. Üst çubukta profil ve yayın kontrollerinin yanındaki **Yamalar** simgesine tıkla veya `Ctrl` + `Alt` + `P` tuşlarına bas. `Esc` paneli kapatır. `Ctrl` + `Alt` + `M` mini oynatıcıyı açıp kapatır.
 
@@ -30,6 +30,8 @@ YouTube Music, kendi alanındaki yerel tercihleri ve kayıtlı sırayı okuyabil
 
 Giriş penceresini kapatmak oynatmayı keser. Windows’ta gezinme olayları `%LOCALAPPDATA%\app.ytmusicrust.desktop\navigation.log` dosyasına yazılır. Parola, doğrulama kodu veya çerez paylaşma. YouTube Music değişiklikleri yamaları bozabilir ve bazı reklamlar oynayabilir.
 
-**TODO** Misafir oturumunda yaklaşık 60. saniyedeki arabelleğe alma sorunu, gerçek hesapla geçiş ve Mac/Linux üzerinde çalışma testleri henüz tamamlanmadı.
+Otomatik Edge testinde aynı parça hem yamasız sitede hem yamalı oturumda yaklaşık 60. saniyede beklemeye geçti. Windows WebView2 test kopyasında oynatma 94. saniyeye kadar ilerledi.
+
+**TODO** Gerçek hesapla giriş ve hesap geçişini, Linux ve iki Mac mimarisinde kurulu uygulamanın çalışmasını doğrula.
 
 [Lisans](LICENSE) GPL-3.0-only. Bu projenin YouTube veya Google ile resmî bağlantısı yoktur.

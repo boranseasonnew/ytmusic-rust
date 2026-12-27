@@ -52,7 +52,7 @@ Sign in from YouTube Music or use **Google · YouTube Music** in the tray. The a
 - Queue restoration depends on available tracks and the site's queue service. Google may reject embedded sign-in. Linux tray behavior depends on the desktop environment.
 - Streaming requires a connection. This build does not export music files or provide offline downloads.
 - TODO: Verify interactive sign-in and account switching with a real account, and test installed builds on Linux and both Mac architectures.
-- TODO: Investigate buffering near 60 seconds in signed-out playback tests before recommending this build for regular use.
+- In signed-out headless Edge tests, the same 186-second track stalled near 60 seconds with and without patches. A separate Windows WebView2 test build played through 94 seconds and buffered the full track. The cause of the headless stall is unknown.
 
 ## Platform setup
 
