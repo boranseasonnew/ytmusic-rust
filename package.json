@@ -1,6 +1,7 @@
 {
  "name": "ytmusic-rust",
  "private": true,
+ "license": "GPL-3.0-only",
  "version": "0.2.4",
  "scripts": {
   "tauri": "tauri",
