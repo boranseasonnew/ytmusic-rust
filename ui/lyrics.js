@@ -35,14 +35,14 @@ function lyricsMatch(results,title,artist,duration){
 }
 let lrc=[],lrcId,lyricsSource='',lyricsRequest,localTrack='',lyricsRefresh=()=>{};
 const lyricsCache=new Map();
-function useLocalLyrics(rows){
+function useLocalLyrics(rows,format){
   lyricsRequest?.abort();
-  lrc=rows;lrcId=loadedId;localTrack=loadedId;lyricsSource='LRC';
+  lrc=rows;lrcId=loadedId;localTrack=loadedId;lyricsSource=format;
   lyricsRefresh();
 }
 async function trackLyrics(id){
   if(id && localTrack===id && lrcId===id && lrc.length)return;
-  lyricsRequest?.abort();
+  lyricsRequest?.abort();lyricsRequest=null;
   lrc=[];lrcId=id;lyricsSource='';localTrack='';
   lyricsRefresh();
   if(!validId(id)||!prefs.onlineLyrics||!prefs.lyrics)return;

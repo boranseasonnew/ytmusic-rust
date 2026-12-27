@@ -11,6 +11,7 @@ let graph=null,effects=false;
 function configureAudio(){
   if(!graph)return;
   const {ctx,filters,preamp,pan,mix}=graph;
+  adjustFade(graph.media);
   const at=ctx.currentTime;
   filters.forEach((filter,i)=>filter.gain.setTargetAtTime(effects?levels[i]:0,at,.018));
   const headroom=effects?Math.max(0,...levels):0;
@@ -34,7 +35,8 @@ async function toggleAudio(enable){
       if(ctx.state!=='running'){await ctx.close();return false;}
       const preamp=ctx.createGain(),mix=ctx.createGain(),pan=ctx.createStereoPanner();
       mix.channelCountMode='explicit';mix.channelCount=2;
-      let link=preamp;
+      const envelope=ctx.createGain();preamp.connect(envelope);
+      let link=envelope;
       const filters=bands.map(hz=>{
         const node=ctx.createBiquadFilter();
         node.type='peaking';node.frequency.value=hz;node.Q.value=1.35;
@@ -43,7 +45,7 @@ async function toggleAudio(enable){
       link.connect(mix);mix.connect(pan);pan.connect(ctx.destination);
       const input=ctx.createMediaElementSource(m);
       input.connect(preamp);
-      graph={media:m,ctx,preamp,mix,pan,filters,input};
+      graph={media:m,ctx,preamp,mix,pan,filters,input,envelope};
     }
     await graph.ctx.resume();
     effects=true;configureAudio();return true;
@@ -51,4 +53,13 @@ async function toggleAudio(enable){
     if(ctx && !graph)await ctx.close().catch(()=>{});
     effects=false;configureAudio();return false;
   }
+}
+
+function adjustFade(m){
+  if(!graph||graph.media!==m)return;
+  const width=effects && !adActive() && Number.isFinite(m.duration)?Math.min(prefs.fade,m.duration/3):0;
+  const gain=width>0?clamp(Math.min(m.currentTime,m.duration-m.currentTime)/width,0,1):1;
+  if(graph.lastGain===gain)return;
+  graph.lastGain=gain;
+  graph.envelope.gain.setTargetAtTime(gain,graph.ctx.currentTime,.07);
 }

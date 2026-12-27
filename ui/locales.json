@@ -139,7 +139,12 @@
     "performanceTab": "Performance",
     "motion": "App animations",
     "menuBlur": "Glass menus · Blur",
-    "menuOpacity": "Glass menus · Opacity"
+    "menuOpacity": "Glass menus · Opacity",
+    "ryd": "Estimated dislikes",
+    "ratio": "Show dislike percentage",
+    "fade": "Fade in and out",
+    "noGradient": "Black player background",
+    "hideRatings": "Hide rating buttons"
   },
   "tr": {
     "name": "Türkçe",
@@ -281,7 +286,12 @@
     "performanceTab": "Performans",
     "motion": "Uygulama animasyonları",
     "menuBlur": "Cam menüler · Bulanıklık",
-    "menuOpacity": "Cam menüler · Opaklık"
+    "menuOpacity": "Cam menüler · Opaklık",
+    "ryd": "Tahmini beğenmeme sayısı",
+    "ratio": "Beğenmeme yüzdesini göster",
+    "fade": "Sesi kademeli aç ve kıs",
+    "noGradient": "Siyah oynatıcı arka planı",
+    "hideRatings": "Beğeni düğmelerini gizle"
   },
   "es": {
     "name": "Español",
@@ -423,7 +433,12 @@
     "performanceTab": "Rendimiento",
     "motion": "Animaciones de la aplicación",
     "menuBlur": "Menús de cristal · Desenfoque",
-    "menuOpacity": "Menús de cristal · Opacidad"
+    "menuOpacity": "Menús de cristal · Opacidad",
+    "ryd": "No me gusta estimados",
+    "ratio": "Mostrar porcentaje negativo",
+    "fade": "Fundido de entrada y salida",
+    "noGradient": "Fondo negro del reproductor",
+    "hideRatings": "Ocultar botones de valoración"
   },
   "de": {
     "name": "Deutsch",
@@ -565,7 +580,12 @@
     "performanceTab": "Leistung",
     "motion": "App-Animationen",
     "menuBlur": "Glasmenüs · Unschärfe",
-    "menuOpacity": "Glasmenüs · Deckkraft"
+    "menuOpacity": "Glasmenüs · Deckkraft",
+    "ryd": "Geschätzte Dislikes",
+    "ratio": "Dislikes in Prozent",
+    "fade": "Ein- und ausblenden",
+    "noGradient": "Schwarzer Playerhintergrund",
+    "hideRatings": "Bewertung ausblenden"
   },
   "fr": {
     "name": "Français",
@@ -707,7 +727,12 @@
     "performanceTab": "Performances",
     "motion": "Animations de l’application",
     "menuBlur": "Menus en verre · Flou",
-    "menuOpacity": "Menus en verre · Opacité"
+    "menuOpacity": "Menus en verre · Opacité",
+    "ryd": "Avis négatifs estimés",
+    "ratio": "Afficher le pourcentage négatif",
+    "fade": "Fondu en entrée et sortie",
+    "noGradient": "Fond noir du lecteur",
+    "hideRatings": "Masquer les votes"
   },
   "it": {
     "name": "Italiano",
@@ -849,7 +874,12 @@
     "performanceTab": "Prestazioni",
     "motion": "Animazioni dell’app",
     "menuBlur": "Menu in vetro · Sfocatura",
-    "menuOpacity": "Menu in vetro · Opacità"
+    "menuOpacity": "Menu in vetro · Opacità",
+    "ryd": "Non mi piace stimati",
+    "ratio": "Mostra percentuale negativa",
+    "fade": "Dissolvenza audio",
+    "noGradient": "Sfondo nero del lettore",
+    "hideRatings": "Nascondi voti"
   },
   "pt": {
     "name": "Português",
@@ -991,7 +1021,12 @@
     "performanceTab": "Desempenho",
     "motion": "Animações do aplicativo",
     "menuBlur": "Menus de vidro · Desfoque",
-    "menuOpacity": "Menus de vidro · Opacidade"
+    "menuOpacity": "Menus de vidro · Opacidade",
+    "ryd": "Descurtidas estimadas",
+    "ratio": "Mostrar porcentagem negativa",
+    "fade": "Aumentar e diminuir suavemente",
+    "noGradient": "Fundo preto do player",
+    "hideRatings": "Ocultar avaliações"
   },
   "nl": {
     "name": "Nederlands",
@@ -1133,7 +1168,12 @@
     "performanceTab": "Prestaties",
     "motion": "App-animaties",
     "menuBlur": "Glazen menu’s · Vervaging",
-    "menuOpacity": "Glazen menu’s · Dekking"
+    "menuOpacity": "Glazen menu’s · Dekking",
+    "ryd": "Geschatte dislikes",
+    "ratio": "Toon percentage dislikes",
+    "fade": "In- en uitfaden",
+    "noGradient": "Zwarte spelerachtergrond",
+    "hideRatings": "Stemknoppen verbergen"
   },
   "pl": {
     "name": "Polski",
@@ -1275,7 +1315,12 @@
     "performanceTab": "Wydajność",
     "motion": "Animacje aplikacji",
     "menuBlur": "Szklane menu · Rozmycie",
-    "menuOpacity": "Szklane menu · Krycie"
+    "menuOpacity": "Szklane menu · Krycie",
+    "ryd": "Szacowane oceny negatywne",
+    "ratio": "Procent ocen negatywnych",
+    "fade": "Narastanie i wyciszanie",
+    "noGradient": "Czarne tło odtwarzacza",
+    "hideRatings": "Ukryj przyciski ocen"
   },
   "ru": {
     "name": "Русский",
@@ -1417,7 +1462,12 @@
     "performanceTab": "Производительность",
     "motion": "Анимации приложения",
     "menuBlur": "Стеклянные меню · Размытие",
-    "menuOpacity": "Стеклянные меню · Непрозрачность"
+    "menuOpacity": "Стеклянные меню · Непрозрачность",
+    "ryd": "Оценка числа дизлайков",
+    "ratio": "Процент дизлайков",
+    "fade": "Плавное начало и конец",
+    "noGradient": "Чёрный фон плеера",
+    "hideRatings": "Скрыть кнопки оценок"
   },
   "uk": {
     "name": "Українська",
@@ -1559,7 +1609,12 @@
     "performanceTab": "Продуктивність",
     "motion": "Анімації застосунку",
     "menuBlur": "Скляні меню · Розмиття",
-    "menuOpacity": "Скляні меню · Непрозорість"
+    "menuOpacity": "Скляні меню · Непрозорість",
+    "ryd": "Орієнтовна кількість дизлайків",
+    "ratio": "Відсоток дизлайків",
+    "fade": "Плавний початок і кінець",
+    "noGradient": "Чорне тло плеєра",
+    "hideRatings": "Сховати кнопки оцінки"
   },
   "ja": {
     "name": "日本語",
@@ -1701,7 +1756,12 @@
     "performanceTab": "パフォーマンス",
     "motion": "アプリのアニメーション",
     "menuBlur": "ガラスメニュー · ぼかし",
-    "menuOpacity": "ガラスメニュー · 不透明度"
+    "menuOpacity": "ガラスメニュー · 不透明度",
+    "ryd": "低評価の推定数",
+    "ratio": "低評価の割合を表示",
+    "fade": "フェードイン・アウト",
+    "noGradient": "プレーヤーの背景を黒にする",
+    "hideRatings": "評価ボタンを隠す"
   },
   "ko": {
     "name": "한국어",
@@ -1843,7 +1903,12 @@
     "performanceTab": "성능",
     "motion": "앱 애니메이션",
     "menuBlur": "유리 메뉴 · 흐림",
-    "menuOpacity": "유리 메뉴 · 불투명도"
+    "menuOpacity": "유리 메뉴 · 불투명도",
+    "ryd": "예상 싫어요 수",
+    "ratio": "싫어요 비율 표시",
+    "fade": "페이드 인 및 아웃",
+    "noGradient": "검은색 플레이어 배경",
+    "hideRatings": "평가 버튼 숨기기"
   },
   "zh": {
     "name": "简体中文",
@@ -1985,7 +2050,12 @@
     "performanceTab": "性能",
     "motion": "应用动画",
     "menuBlur": "玻璃菜单 · 模糊",
-    "menuOpacity": "玻璃菜单 · 不透明度"
+    "menuOpacity": "玻璃菜单 · 不透明度",
+    "ryd": "估算点踩数",
+    "ratio": "显示点踩比例",
+    "fade": "淡入淡出",
+    "noGradient": "播放器黑色背景",
+    "hideRatings": "隐藏评分按钮"
   },
   "hi": {
     "name": "हिन्दी",
@@ -2127,7 +2197,12 @@
     "performanceTab": "प्रदर्शन",
     "motion": "ऐप एनिमेशन",
     "menuBlur": "ग्लास मेन्यू · धुंधलापन",
-    "menuOpacity": "ग्लास मेन्यू · अपारदर्शिता"
+    "menuOpacity": "ग्लास मेन्यू · अपारदर्शिता",
+    "ryd": "अनुमानित नापसंद",
+    "ratio": "नापसंद का प्रतिशत दिखाएँ",
+    "fade": "आवाज़ धीरे बढ़ाएँ और घटाएँ",
+    "noGradient": "प्लेयर की काली पृष्ठभूमि",
+    "hideRatings": "रेटिंग बटन छिपाएँ"
   },
   "id": {
     "name": "Bahasa Indonesia",
@@ -2269,7 +2344,12 @@
     "performanceTab": "Performa",
     "motion": "Animasi aplikasi",
     "menuBlur": "Menu kaca · Buram",
-    "menuOpacity": "Menu kaca · Opasitas"
+    "menuOpacity": "Menu kaca · Opasitas",
+    "ryd": "Perkiraan tidak suka",
+    "ratio": "Tampilkan persentase tidak suka",
+    "fade": "Audio masuk dan keluar perlahan",
+    "noGradient": "Latar pemutar hitam",
+    "hideRatings": "Sembunyikan tombol penilaian"
   },
   "vi": {
     "name": "Tiếng Việt",
@@ -2411,7 +2491,12 @@
     "performanceTab": "Hiệu suất",
     "motion": "Hiệu ứng chuyển động",
     "menuBlur": "Menu kính · Độ mờ",
-    "menuOpacity": "Menu kính · Độ đục"
+    "menuOpacity": "Menu kính · Độ đục",
+    "ryd": "Ước tính lượt không thích",
+    "ratio": "Hiện tỷ lệ không thích",
+    "fade": "Tăng giảm âm dần",
+    "noGradient": "Nền trình phát màu đen",
+    "hideRatings": "Ẩn nút đánh giá"
   },
   "th": {
     "name": "ไทย",
@@ -2553,7 +2638,12 @@
     "performanceTab": "ประสิทธิภาพ",
     "motion": "ภาพเคลื่อนไหวในแอป",
     "menuBlur": "เมนูกระจก · ความเบลอ",
-    "menuOpacity": "เมนูกระจก · ความทึบ"
+    "menuOpacity": "เมนูกระจก · ความทึบ",
+    "ryd": "ยอดไม่ชอบโดยประมาณ",
+    "ratio": "แสดงเปอร์เซ็นต์ไม่ชอบ",
+    "fade": "ค่อย ๆ เพิ่มและลดเสียง",
+    "noGradient": "พื้นหลังเครื่องเล่นสีดำ",
+    "hideRatings": "ซ่อนปุ่มให้คะแนน"
   },
   "ro": {
     "name": "Română",
@@ -2695,7 +2785,12 @@
     "performanceTab": "Performanță",
     "motion": "Animațiile aplicației",
     "menuBlur": "Meniuri din sticlă · Estompare",
-    "menuOpacity": "Meniuri din sticlă · Opacitate"
+    "menuOpacity": "Meniuri din sticlă · Opacitate",
+    "ryd": "Estimare aprecieri negative",
+    "ratio": "Procent de voturi negative",
+    "fade": "Estompare la început și sfârșit",
+    "noGradient": "Fundal negru al playerului",
+    "hideRatings": "Ascunde butoanele de vot"
   },
   "sv": {
     "name": "Svenska",
@@ -2837,7 +2932,12 @@
     "performanceTab": "Prestanda",
     "motion": "Appanimationer",
     "menuBlur": "Glasmenyer · Oskärpa",
-    "menuOpacity": "Glasmenyer · Opacitet"
+    "menuOpacity": "Glasmenyer · Opacitet",
+    "ryd": "Uppskattade ogillanden",
+    "ratio": "Andel ogillanden",
+    "fade": "Tona in och ut",
+    "noGradient": "Svart spelarbakgrund",
+    "hideRatings": "Dölj betygsknappar"
   },
   "cs": {
     "name": "Čeština",
@@ -2979,6 +3079,11 @@
     "performanceTab": "Výkon",
     "motion": "Animace aplikace",
     "menuBlur": "Skleněné nabídky · Rozostření",
-    "menuOpacity": "Skleněné nabídky · Krytí"
+    "menuOpacity": "Skleněné nabídky · Krytí",
+    "ryd": "Odhad počtu nesouhlasů",
+    "ratio": "Zobrazit procento nesouhlasů",
+    "fade": "Postupný náběh a ztišení",
+    "noGradient": "Černé pozadí přehrávače",
+    "hideRatings": "Skrýt tlačítka hodnocení"
   }
 }

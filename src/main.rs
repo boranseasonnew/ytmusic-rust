@@ -1,6 +1,7 @@
 #![cfg_attr(not(debug_assertions), windows_subsystem = "windows")]
 use tauri::{webview::NewWindowResponse, Url, WebviewUrl, WebviewWindowBuilder};
 mod desktop;
+mod listens;
 mod locale;
 mod login;
 mod presence;
@@ -24,8 +25,28 @@ fn allowed(url: &Url) -> bool {
 
 fn main() {
     tauri::Builder::default()
-        .invoke_handler(tauri::generate_handler![desktop::toggle_mini])
+        .invoke_handler(tauri::generate_handler![desktop::toggle_mini, listens::record_listen, listens::sharing])
+        .manage(std::sync::Mutex::new(listens::Sharing::default()))
         .setup(|app| {
+            if std::env::args().any(|a|a=="--smoke-test"){
+                let handle=app.handle().clone();
+                std::thread::spawn(||{
+                    std::thread::sleep(std::time::Duration::from_secs(30));
+                    std::process::exit(2);
+                });
+                WebviewWindowBuilder::new(app,"check",WebviewUrl::App("index.html".into()))
+                    .visible(false)
+                    .on_document_title_changed(move |_,title|{
+                        if title=="ytmr-ready"{handle.exit(0);}
+                    })
+                    .on_page_load(|win,event|{
+                        if matches!(event.event(),tauri::webview::PageLoadEvent::Finished){
+                            let _=win.eval("if(document.body?.textContent.trim()==='ytmusic-rust') document.title='ytmr-ready'");
+                        }
+                    })
+                    .build()?;
+                return Ok(());
+            }
             login::init(app);
             let nav_app=app.handle().clone();
             let popup_app=app.handle().clone();
@@ -83,6 +104,7 @@ fn main() {
                     "\n",
                     include_str!("../ui/playback.js"),
                     "\n",include_str!("../ui/audio.js"),
+                    "\n",include_str!("../ui/extras.js"),
                     "\nconst theme=\x60",
                     include_str!("../ui/theme.css"),
                     "\x60;\n",

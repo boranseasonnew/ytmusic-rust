@@ -52,7 +52,7 @@ jobs:
         if: runner.os == 'Linux'
         run: |
           sudo apt-get update
-          sudo apt-get install -y libwebkit2gtk-4.1-dev libayatana-appindicator3-dev librsvg2-dev libxdo-dev libfuse2 patchelf xdg-utils gstreamer1.0-tools gstreamer1.0-plugins-good gstreamer1.0-plugins-bad gstreamer1.0-libav
+          sudo apt-get install -y xvfb xauth libwebkit2gtk-4.1-dev libayatana-appindicator3-dev librsvg2-dev libxdo-dev libfuse2 patchelf xdg-utils gstreamer1.0-tools gstreamer1.0-plugins-good gstreamer1.0-plugins-bad gstreamer1.0-libav
 
       - uses: actions/setup-node@v6
         with:
@@ -100,6 +100,27 @@ jobs:
             fi
             sleep "$((attempt * 8))"
           done
+
+      - name: Check Linux webview startup from Debian package
+        if: runner.os == 'Linux'
+        run: |
+          dpkg-deb -x target/release/bundle/deb/*.deb "$RUNNER_TEMP/check"
+          xvfb-run -a "$RUNNER_TEMP/check/usr/bin/ytmusic-rust" --smoke-test
+
+      - name: Check Windows webview startup
+        if: runner.os == 'Windows'
+        shell: pwsh
+        run: |
+          $check = Start-Process -FilePath target/release/ytmusic-rust.exe -ArgumentList '--smoke-test' -WindowStyle Hidden -PassThru -Wait
+          if ($check.ExitCode -ne 0) { throw "Startup failed" }
+
+      - name: Check macOS Intel webview startup
+        if: matrix.platform == 'macos-x64'
+        run: target/release/bundle/macos/ytmusic-rust.app/Contents/MacOS/ytmusic-rust --smoke-test
+
+      - name: Check Apple silicon architecture
+        if: matrix.platform == 'macos-arm64'
+        run: lipo -verify_arch arm64 target/aarch64-apple-darwin/release/ytmusic-rust
 
       - uses: actions/upload-artifact@v4
         with:

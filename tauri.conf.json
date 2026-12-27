@@ -1,6 +1,6 @@
 {
   "productName":"ytmusic-rust",
-  "version":"0.2.4",
+  "version":"1.0.0",
   "identifier":"app.ytmusicrust.desktop",
   "build":{"frontendDist":"ui"},
   "app":{"windows":[]},

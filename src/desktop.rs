@@ -109,6 +109,16 @@ pub fn install(
     .enabled(presence.configured)
     .checked(false)
     .build(app)?;
+    let create = |i| {
+        tauri::menu::CheckMenuItemBuilder::with_id(
+            crate::listens::SERVICES[i],
+            format!("{} · Scrobble", crate::listens::SERVICES[i]),
+        )
+        .enabled(crate::listens::configured(i))
+        .checked(false)
+        .build(app)
+    };
+    let services = [create(0)?, create(1)?];
     let menu = MenuBuilder::new(app)
         .text("show", t("show"))
         .text("mini", t("mini"))
@@ -123,6 +133,8 @@ pub fn install(
         .text("login", "Google · YouTube Music ↗")
         .text("home", format!("YouTube Music · {}", t("home")))
         .item(&discord)
+        .item(&services[0])
+        .item(&services[1])
         .text("reload", t("reload"))
         .text("quit", t("quit"))
         .build()?;
@@ -147,6 +159,14 @@ pub fn install(
     }).on_menu_event(move |app,event|{
         let Some(win) = app.get_webview_window("music") else {return};
         let command = event.id().as_ref();
+        if let Some(i)=crate::listens::SERVICES.iter().position(|&n|n==command){
+            let state=app.state::<Mutex<crate::listens::Sharing>>();
+            if let Ok(mut s)=state.lock(){
+                s.enabled[i]=services[i].is_checked().unwrap_or(false) && crate::listens::configured(i);
+            }
+            let _=win.eval("if(location.origin==='https://music.youtube.com')window.dispatchEvent(new Event('ytmr-sharing'))");
+            return;
+        }
         let result = match command {
             "quit"=>{app.exit(0);return},
             "show"=>show(&win),

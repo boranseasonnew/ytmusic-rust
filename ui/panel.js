@@ -103,7 +103,7 @@ function lyricsPanel(){
     const tab=side?.querySelectorAll('tp-yt-paper-tab')[1];
     const box=side?.querySelector('ytmusic-tab-renderer');
     const selected=tab?.getAttribute('aria-selected')==='true' || tab?.classList.contains('iron-selected');
-    if(!selected || !box || !box.querySelector('ytmusic-description-shelf-renderer') || innerHeight<=280){
+    if(!selected || !box || innerHeight<=280){
       reset();return false;
     }
     if(container!==box || !host?.isConnected || source!==lrc || lastSize!==prefs.lyricsSize || lastMode!==prefs.karaoke)mount(box);

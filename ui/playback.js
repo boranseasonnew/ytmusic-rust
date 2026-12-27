@@ -103,10 +103,12 @@ function syncTrack(){
   const m=media(),id=selection()?.videoId;
   if(!m || !validId(id) || m.readyState<1 || adActive() || id===loadedId)return;
   loadedId=id;loopA=loopB=null;lastPosition=-1;
-  loadSegments(id);trackLyrics(id);pointRestore();
+  lookupVotes(id);loadSegments(id);trackLyrics(id);pointRestore();
   refresh();
 }
 function updateMedia(m){
+  countListen(m);
+  adjustFade(m);
   const isAd=adActive();
   handleAdAudio(m,isAd);
   if(isAd){
@@ -129,6 +131,7 @@ function updateMedia(m){
   savePosition();refresh('progress');
 }
 function initPlayback(){
+  readSharing();window.addEventListener("ytmr-sharing",readSharing);
   syncTrack();
   watchAdState();
   document.addEventListener('yt-navigate-finish',watchAdState);
@@ -158,7 +161,9 @@ function initPlayback(){
     document.addEventListener(name,e=>{
       const m=e.target;
       if(!(m instanceof HTMLMediaElement)||m!==media())return;
-      if(name==='loadedmetadata')watchAdState();
+      if(name==='loadedmetadata'){watchAdState();adjustFade(m);}
+      if(name==='ended'&&!adActive())listen=null;
+      if(name==='pause'&&listen)listen.at=null;
       if(name==='timeupdate'){updateMedia(m);return;}
       const ad=adActive();
       handleAdAudio(m,ad);
