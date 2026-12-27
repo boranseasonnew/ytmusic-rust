@@ -5,6 +5,7 @@ button{border:0;background:none;display:inline-flex;align-items:center;justify-c
 button:hover{background:#ffffff15}button:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid var(--purple);outline-offset:2px}
 [hidden]{display:none!important}
 #volumeMeter{position:fixed;z-index:2147483647;transform:translate(-50%,-50%);display:flex;align-items:center;gap:13px;padding:12px 16px;color:#faf9ff;background:linear-gradient(130deg,#393540ee,#131216ed);backdrop-filter:blur(22px);border:1px solid #ffffff29;border-radius:30px;box-shadow:0 6px 22px #0006,inset 0 1px #fff1;pointer-events:none;font-variant-numeric:tabular-nums}
+#volumeMeter.wheel{background:none;backdrop-filter:none;border:none;box-shadow:none;filter:drop-shadow(0 1px 2px #000) drop-shadow(0 0 1px #000)}
 #volumeMeter svg{display:block;color:#e1d5ff;width:21px;height:21px}
 .volumeRail{width:105px;height:5px;border-radius:6px;background:#ffffff33;overflow:hidden}
 .volumeRail div{height:100%;transform-origin:left;background:linear-gradient(90deg,#b9a0ff,#f4eaff);transition:transform 75ms ease-out}
@@ -86,17 +87,25 @@ aside button{text-align:left;overflow-wrap:anywhere}
 footer{font-size:11px}
 #sample .meta{flex:1;min-width:20px}
 #sample button{padding:6px}
-#dock{position:fixed;bottom:17px;left:50%;transform:translateX(-50%);width:min(510px,94vw);padding:11px 17px;gap:10px;z-index:2147483644;box-shadow:0 10px 35px #0009,inset 0 1px #ffffff30;border:1px solid #ffffff29}
+#dock{position:fixed;bottom:17px;left:50%;transform:translateX(-50%);width:min(550px,94vw);padding:9px 20px 17px;gap:7px;z-index:2147483644;box-shadow:0 10px 35px #0009,inset 0 1px #ffffff30;border:1px solid #ffffff29}
 #dock .art{cursor:pointer}
+@keyframes turnCover{to{transform:rotate(360deg)}}
+#dock .art.spin,#mini .art.spin,#sample .art.spin{border-radius:50%;animation:turnCover 18s linear infinite}
 .volumeButton{padding:7px;color:#e5dcff}
 .volumeButton[aria-pressed=true]{color:#ffa9bd}
-#mini .volumeButton{order:1}
-@media(max-width:425px){#mini .volumeButton{display:none}}
+.loopButton{position:relative;padding:7px;color:#eee9ffb0}
+.loopButton[aria-pressed=true]{color:var(--purple);background:#ffffff14}
+.loopButton[data-mode=ONE]:after{content:"1";position:absolute;font:bold 9px/1 system-ui}
+@media(max-width:480px){#mini .between,#dock{gap:3px}#mini button,#dock button{padding:5px}#mini .art{width:36px;height:36px}#mini{padding:8px}}
+@media(max-width:360px){#mini .art{display:none}}
 #dock .meta,#mini .meta{touch-action:pan-y;user-select:none;cursor:grab}
 #dock .meta:active,#mini .meta:active{cursor:grabbing}
-#dock input[type=range]{appearance:none;position:absolute;bottom:2px;left:9%;width:82%;height:10px;margin:0;background:linear-gradient(to right,#e6dcff var(--played,0%),#ffffff26 var(--played,0%)) center/100% 2px no-repeat;cursor:pointer}
-#dock input::-webkit-slider-thumb{appearance:none;width:8px;height:8px;border-radius:50%;background:#f4edff;opacity:0}
-#dock input:hover::-webkit-slider-thumb,#dock input:focus-visible::-webkit-slider-thumb{opacity:1}
+#dock .seekBar{position:absolute;bottom:0;left:8%;width:84%}
+#mini .seekBar,#dock .seekBar{appearance:none;height:18px;margin:0;background:transparent;cursor:pointer}
+.seekBar::-webkit-slider-runnable-track{height:4px;border-radius:9px;background:linear-gradient(to right,var(--purple),#fff var(--played,0%),#ffffff66 var(--played,0%),#ffffff66 var(--buffered,0%),#ffffff26 var(--buffered,0%))}
+.seekBar::-webkit-slider-thumb{appearance:none;width:12px;height:12px;margin-top:-4px;border-radius:50%;background:white;box-shadow:0 1px 6px #0009;transform:scale(.55);transition:transform .14s}
+.seekBar:is(:hover,:focus-visible,:active)::-webkit-slider-thumb{transform:scale(1)}
+.seekHint{position:absolute;pointer-events:none;transform:translateX(-50%);background:#16151bf2;color:white;font:600 12px/1.5 system-ui;font-variant-numeric:tabular-nums;padding:4px 9px;border-radius:9px}
 #dock .play{background:#faf8ff;color:#171320;border-radius:50%;padding:12px}
 .rack{display:grid;grid-template-columns:repeat(10,minmax(0,1fr));padding:16px 3px;border-radius:15px;background:#ffffff08}
 .rack>div{display:flex;flex-direction:column;align-items:center;gap:8px}

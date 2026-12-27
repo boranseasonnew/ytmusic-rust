@@ -3,7 +3,57 @@ function lyricsPanel(){
   let container,host,scroller,observer,watch,resize,rows=[],current=-2,source;
   let followTimer,manual=false,lastSize,lastMode,waiting=false,following=false;
   let frame;
+  // YouTube disables Lyrics when its own catalog has no entry. Keep the
+  // native tab state intact and expose a separate control only for synced data.
+  let fallback;
+  function removeFallback(){
+    if(!fallback)return;
+    const {side,tab,trigger,box,layout,leave}=fallback;
+    layout.disconnect();
+    for(const type of ['click','keydown','pointerdown'])side.removeEventListener(type,leave,true);
+    side.removeAttribute('data-ytmr-position');
+    side.removeAttribute('data-ytmr-local');
+    tab.removeAttribute('data-ytmr-covered');
+    trigger.remove();box.remove();fallback=null;
+  }
   function reset(){
+    removeFallback();
+    observer?.disconnect();watch=null;
+    unmount();
+  }
+  function disabledPanel(side,tab){
+    if(fallback?.tab===tab && fallback.trigger.isConnected && fallback.box.isConnected)return fallback;
+    removeFallback();
+    if(getComputedStyle(side).position==='static')side.setAttribute('data-ytmr-position','');
+    const trigger=element(side,'button','',{id:'ytmr-lyrics-tab',type:'button','aria-controls':'ytmr-lyrics-body','aria-expanded':'false'});
+    const box=element(side,'div','',{id:'ytmr-lyrics-body',hidden:''});
+    function position(){
+      const base=side.getBoundingClientRect(),rect=tab.getBoundingClientRect();
+      const x=rect.left-base.left+side.scrollLeft,y=rect.top-base.top+side.scrollTop;
+      Object.assign(trigger.style,{left:x+'px',top:y+'px',width:rect.width+'px',height:rect.height+'px'});
+      box.style.top=(y+rect.height)+'px';
+    }
+    const layout=new ResizeObserver(position);
+    layout.observe(tab);layout.observe(side);
+    function show(open){
+      box.hidden=!open;
+      trigger.setAttribute('aria-expanded',String(open));
+      side.toggleAttribute('data-ytmr-local',open);
+      schedule();
+    }
+    function leave(e){
+      if(e.type==='keydown' && !['Enter',' '].includes(e.key))return;
+      const target=e.target.closest?.('tp-yt-paper-tab');
+      if(target && target!==tab && !box.hidden)show(false);
+    }
+    for(const type of ['click','keydown','pointerdown'])side.addEventListener(type,leave,true);
+    trigger.onclick=e=>{e.stopPropagation();fallback.automatic=false;show(true);};
+    tab.setAttribute('data-ytmr-covered','');
+    position();
+    fallback={side,tab,trigger,box,layout,leave};
+    return fallback;
+  }
+  function unmount(){
     if(!host)return;
     clearTimeout(followTimer);resize?.disconnect();cancelAnimationFrame(frame);
     container.removeAttribute('data-ytmr-synced');
@@ -37,12 +87,12 @@ function lyricsPanel(){
     requestAnimationFrame(()=>{waiting=false;lyricsRefresh();});
   }
   function mount(box){
-    reset();container=box;source=lrc;
+    unmount();container=box;source=lrc;
     lastSize=prefs.lyricsSize;lastMode=prefs.karaoke;
     host=element(box,'div','',{id:'ytmr-synced'});
     const shadow=host.attachShadow({mode:'closed'});
     element(shadow,'style',`
-      :host{display:block;width:100%;height:100%;min-height:0;color:white;font-family:system-ui,"Segoe UI",sans-serif}
+      :host{position:relative;display:block;width:100%;height:100%;min-height:0;color:white;font-family:system-ui,"Segoe UI",sans-serif}
       .scroll{position:relative;height:100%;overflow:auto;overscroll-behavior:contain;scrollbar-width:none;box-sizing:border-box;
         padding:0 5% 0 2%;mask-image:linear-gradient(transparent,#000 10%,#000 87%,transparent)}
       .scroll::-webkit-scrollbar{display:none}
@@ -54,6 +104,9 @@ function lyricsPanel(){
         transform-origin:left center;transition:color .28s,filter .32s,transform .35s;transform:scale(1)}
       .blur button:not(:hover,:focus-visible,.close,.active){filter:blur(1.25px)}
       .scroll:hover button{filter:none!important}
+      button.backing{font-size:calc(var(--size)*.82);padding-inline-start:1.1em;font-weight:600}
+      @keyframes pulse{from{opacity:.45}to{opacity:1}}
+      .scroll:not(.quiet) button.active.rest{animation:pulse 1s ease-in-out infinite alternate}
       button.close{color:#ffffff72}
       button.active,button:hover,button:focus-visible{color:white;filter:none;transform:scale(1)}
       button:focus-visible{outline:2px solid #cdbfff;outline-offset:-2px;border-radius:12px}
@@ -68,6 +121,8 @@ function lyricsPanel(){
     scroller.addEventListener('keydown',e=>e.stopPropagation());
     rows=source.map(([stamp,text,timed],index)=>{
       const line=element(scroller,'button','',{type:'button',dir:'auto','data-row':index});
+      if(!text.trim())line.classList.add('rest');
+      else if(/^\s*\(.+\)\s*$/.test(text))line.classList.add('backing');
       const pieces=lastMode?lyricPieces(line,source[index],source[index+1]?.[0]??media()?.duration):[];
       if(!pieces.length)line.textContent=text||'• • •';
       line.onclick=e=>{
@@ -75,12 +130,13 @@ function lyricsPanel(){
         const m=media();
         if(source!==lrc || !m || !Number.isFinite(m.duration) || adActive())return;
         manual=false;clearTimeout(followTimer);
-        m.currentTime=clamp(stamp-prefs.offset/1000+.01,0,m.duration);
+        m.currentTime=clamp(stamp-lyricOffset()/1000+.01,0,m.duration);
         lyricsRefresh();center(true);
       };
       return {line,pieces};
     });
     element(scroller,'small',lyricsSource);
+    if(lyricsSource.endsWith('≈'))element(shadow,'small','≈ '+t('estimate'),{style:'position:absolute;top:0;right:0;padding:4px 8px;background:#111e;border-radius:8px;pointer-events:none'});
     box.setAttribute('data-ytmr-synced','');
     resize=new ResizeObserver(()=>center(false));resize.observe(scroller);
   }
@@ -96,14 +152,28 @@ function lyricsPanel(){
               (n.matches('ytmusic-tab-renderer,ytmusic-description-shelf-renderer,ytmusic-section-list-renderer,tp-yt-paper-tab') ||
                n.querySelector('ytmusic-description-shelf-renderer')))))schedule();
         });
-        observer.observe(side,{subtree:true,childList:true,attributes:true,attributeFilter:['aria-selected']});
+        observer.observe(side,{subtree:true,childList:true,attributes:true,attributeFilter:['aria-selected','disabled','aria-disabled']});
       }
     }
     const tab=side?.querySelectorAll('tp-yt-paper-tab')[1];
-    const box=side?.querySelector('ytmusic-tab-renderer');
+    let box=side?.querySelector('ytmusic-tab-renderer');
     const selected=tab?.getAttribute('aria-selected')==='true' || tab?.classList.contains('iron-selected');
-    if(!selected || !box || innerHeight<=280){
-      reset();return false;
+    const disabled=tab && (tab.disabled || tab.hasAttribute('disabled') || tab.getAttribute('aria-disabled')==='true');
+    if(disabled && innerHeight>280){
+      const alt=disabledPanel(side,tab);
+      const label=tab.textContent.trim()||t('lyricsTab');
+      if(alt.trigger.textContent!==label)alt.trigger.textContent=label;
+      if(alt.box.hidden && selected && (!box || !box.getClientRects().length)){
+        box=alt.box;alt.box.hidden=false;alt.automatic=true;
+      }else if(alt.automatic && !selected){
+        alt.automatic=false;alt.box.hidden=true;
+      }
+      const expanded=String(selected||!alt.box.hidden);
+      if(alt.trigger.getAttribute('aria-expanded')!==expanded)alt.trigger.setAttribute('aria-expanded',expanded);
+      if(!alt.box.hidden)box=alt.box;
+    }else removeFallback();
+    if((!selected && (!fallback || fallback.box.hidden)) || !box || innerHeight<=280){
+      unmount();return false;
     }
     if(container!==box || !host?.isConnected || source!==lrc || lastSize!==prefs.lyricsSize || lastMode!==prefs.karaoke)mount(box);
     scroller.classList.toggle('blur',prefs.blurLines&&!prefs.lite);

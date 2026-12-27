@@ -131,6 +131,8 @@ function updateMedia(m){
   savePosition();refresh('progress');
 }
 function initPlayback(){
+  discordInfo();window.addEventListener('ytmr-discord',()=>{discordLast='';discordInfo();});
+  window.addEventListener('pagehide',()=>{if(discordOn)window.__TAURI_INTERNALS__.invoke('discord_activity',{title:'',artist:'',cover:'',duration:0,position:0}).catch(()=>{});});
   readSharing();window.addEventListener("ytmr-sharing",readSharing);
   syncTrack();
   watchAdState();
@@ -157,13 +159,14 @@ function initPlayback(){
     e.clipboardData.setData('text/plain',next);e.preventDefault();
   });
   window.addEventListener('pagehide',()=>savePosition(true));
-  for(const name of ['timeupdate','seeked','loadedmetadata','play','pause','ended','volumechange','durationchange']){
+  for(const name of ['timeupdate','ratechange','seeked','loadedmetadata','play','pause','ended','volumechange','durationchange']){
     document.addEventListener(name,e=>{
       const m=e.target;
       if(!(m instanceof HTMLMediaElement)||m!==media())return;
       if(name==='loadedmetadata'){watchAdState();adjustFade(m);}
       if(name==='ended'&&!adActive())listen=null;
       if(name==='pause'&&listen)listen.at=null;
+      if(name!=='timeupdate'||discordOn||askDiscord)sendDiscord(['seeked','ratechange','durationchange'].includes(name));
       if(name==='timeupdate'){updateMedia(m);return;}
       const ad=adActive();
       handleAdAudio(m,ad);

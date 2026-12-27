@@ -3,7 +3,7 @@ let paintVolume=()=>{},lastAudible=50;
 function volumeLevel(m=media()){
   return !m || m.muted ? 0 : clamp(Math.round(m.volume*100),0,100);
 }
-function setLevel(value,anchor){
+function setLevel(value,anchor,wheel=false){
   const m=media();
   if(!m || adActive() || !Number.isFinite(value))return;
   const api=controller?.playerApi;
@@ -16,10 +16,10 @@ function setLevel(value,anchor){
   if(m.muted && v)m.muted=false;
   if(Math.abs(m.volume-v/100)>.001)m.volume=v/100;
   if(v>0)lastAudible=v;
-  paintVolume(true,anchor);
+  paintVolume(true,anchor,wheel);
 }
 function volumeBy(amount,anchor){
-  setLevel(volumeLevel()+amount,anchor);
+  setLevel(volumeLevel()+amount,anchor,Boolean(anchor));
 }
 function toggleMute(anchor){
   const m=media();
@@ -44,7 +44,7 @@ function installVolume(root,dialog,surfaces){
     return b;
   });
   let timer,lastGlyph;
-  paintVolume=(show,anchor)=>{
+  paintVolume=(show,anchor,wheel=false)=>{
     const n=volumeLevel();
     const name=n===0?'silent':n<50?'low':'speaker';
     if(name!==lastGlyph){
@@ -66,6 +66,7 @@ function installVolume(root,dialog,surfaces){
     value.textContent=n+'%';
     fill.style.transform='scaleX('+n/100+')';
     if(!show)return;
+    meter.classList.toggle("wheel",wheel);
     const rect=anchor?.getBoundingClientRect?.();
     const overCover=rect && rect.width>=230 && rect.height>185;
     const x=overCover?rect.left+rect.width/2:innerWidth/2;

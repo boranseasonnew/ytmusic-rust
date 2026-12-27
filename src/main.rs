@@ -5,6 +5,7 @@ mod listens;
 mod locale;
 mod login;
 mod presence;
+mod updates;
 
 fn allowed(url: &Url) -> bool {
     url.scheme() == "https"
@@ -25,7 +26,7 @@ fn allowed(url: &Url) -> bool {
 
 fn main() {
     tauri::Builder::default()
-        .invoke_handler(tauri::generate_handler![desktop::toggle_mini, listens::record_listen, listens::sharing])
+        .invoke_handler(tauri::generate_handler![desktop::toggle_mini, listens::record_listen, listens::sharing,updates::show_updates,updates::check_release,updates::install_release,presence::discord_activity,presence::discord_status,presence::set_discord_sharing,updates::show_discord])
         .manage(std::sync::Mutex::new(listens::Sharing::default()))
         .setup(|app| {
             if std::env::args().any(|a|a=="--smoke-test"){
@@ -50,7 +51,8 @@ fn main() {
             login::init(app);
             let nav_app=app.handle().clone();
             let popup_app=app.handle().clone();
-            let presence = presence::Presence::new();
+            let presence = presence::Presence::new(app);
+            tauri::Manager::manage(app,presence.clone());
             let listener = presence.clone();
             let language = locale::device();
             let localized = locale::strings(&language);
@@ -63,6 +65,7 @@ fn main() {
             .inner_size(1240., 820.)
             .min_inner_size(720., 520.)
             .on_navigation(move |url|{
+                listener.clear();
                 if login::is_sign_in(url){
                     login::open(nav_app.clone(),url.clone());
                     return false;
@@ -76,14 +79,7 @@ fn main() {
                     login::trace("main.loaded",login::site(payload.url()));
                 }
             })
-            .on_document_title_changed(move |win, title| {
-                if listener.configured {
-                    let watch = win.url().is_ok_and(|u| {
-                        u.host_str() == Some("music.youtube.com") && u.path() == "/watch"
-                    });
-                    listener.update(if watch { &title } else { "" });
-                }
-            })
+
             .on_new_window(move |url, _| {
                 if login::is_sign_in(&url){login::open(popup_app.clone(),url);}
                 else{login::trace("main.popup-blocked",login::site(&url));}
@@ -118,6 +114,7 @@ fn main() {
             _main_window.on_window_event(move |e|{
                 use tauri::Manager;
                 if matches!(e,tauri::WindowEvent::Destroyed){
+                    for label in ["updates","registration"]{if let Some(w)=handle.get_webview_window(label){let _=w.close();}}
                     if let Some(local)=handle.get_webview_window("local"){let _=local.close();}
                     if let Some(login)=handle.get_webview_window("login"){let _=login.close();}
                 }

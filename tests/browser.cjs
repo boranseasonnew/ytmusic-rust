@@ -126,11 +126,14 @@ try{
  },{selector,delta,opts});
  assert.deepEqual(await wheel('#song-image',100),[true,95]);
  assert.equal(await page.locator('#volumeMeter b').textContent(),'95%');
+ const meter=page.locator('#volumeMeter');
+ assert.equal(await meter.evaluate(el=>getComputedStyle(el).backgroundImage),'none');
  assert.deepEqual(await wheel('video',100,{shiftKey:true}),[true,94]);
  assert.deepEqual(await wheel('body',100),[false,94]);
  assert.deepEqual(await wheel('video',100,{ctrlKey:true}),[false,94]);
  await page.locator('#song-image').click({button:'middle'});
  assert.equal(await page.evaluate(()=>m.muted),true);
+ assert.notEqual(await page.locator('#volumeMeter').evaluate(el=>getComputedStyle(el).backgroundImage),'none');
  await page.keyboard.press('Shift+M');
  assert.equal(await page.evaluate(()=>m.muted),false);
  assert.deepEqual(await wheel('video',-100),[true,99]);
@@ -184,6 +187,21 @@ try{
  await box('Kompakt yüzen oynatıcı').check();
  await click('Kapat');
  assert(await page.locator('#dock').isVisible());
+ const repeatButton=page.locator('#dock .volumeButton + .loopButton');
+ const modes=['NONE','ALL','ONE'];
+ const first=modes.indexOf(await repeatButton.getAttribute('data-mode'));
+ assert(first>=0);
+ for(let step=1;step<=3;step++){
+   await repeatButton.click();
+   assert.equal(await repeatButton.getAttribute('data-mode'),modes[(first+step)%3]);
+   assert.equal((await page.evaluate(()=>snapshot())).repeat,modes[(first+step)%3]);
+ }
+ const seekBar=page.locator('#dock .seekBar');
+ await seekBar.hover();
+ assert.equal(await page.locator('#dock .seekHint').textContent(),'1:30');
+ await seekBar.evaluate(el=>{el.value=500;el.dispatchEvent(new Event('input'));});
+ assert.equal(await page.evaluate(()=>m.currentTime),90);
+ await page.evaluate(()=>m.currentTime=47);
  await page.locator('#dock .art').click();
  assert(!await page.locator('#dock').isVisible());
  await page.evaluate(()=>{document.querySelector('ytmusic-player-bar').dispatchEvent(new WheelEvent('wheel',{deltaY:1,deltaMode:1,bubbles:true,cancelable:true}))});
@@ -271,6 +289,38 @@ try{
  await panel.waitFor({state:'detached'});
  assert(await page.locator('ytmusic-description-shelf-renderer').isVisible());
  assert(await page.locator('#words').isHidden());
+ // Start on Queue with no native lyric renderer. A later match must enable Lyrics.
+ await page.evaluate(()=>{
+   const side=document.querySelector('#side-panel');
+   side.style.height='340px';
+   side.querySelector('ytmusic-tab-renderer').remove();
+   const [queueTab,lyricsTab]=side.querySelectorAll('tp-yt-paper-tab');
+   queueTab.setAttribute('aria-selected','true');
+   lyricsTab.setAttribute('disabled','');
+   lyricsTab.setAttribute('aria-disabled','true');
+   lyricsTab.style.pointerEvents='none';
+   lyricsTab.style.display='inline-block';
+   lyricsTab.style.width='100px';
+   queue={...queue,items:[make('aaaaaaaaaaa',true)]};emit();
+ });
+ const alt=page.locator('#ytmr-lyrics-tab');
+ await page.waitForTimeout(100);
+ assert.equal(await alt.count(),0);
+ await page.evaluate(()=>loadQueue());
+ await alt.click();
+ await panel.waitFor();
+ assert.equal(await panel.locator('.active').textContent(),'One two');
+ await page.locator('tp-yt-paper-tab').first().click();
+ await panel.waitFor({state:'detached'});
+ await alt.focus();await page.keyboard.press('Enter');
+ await panel.waitFor();
+ await page.evaluate(()=>{
+   const tab=document.querySelectorAll('tp-yt-paper-tab')[1];
+   tab.removeAttribute('disabled');tab.removeAttribute('aria-disabled');
+ });
+ await alt.waitFor({state:'detached'});
+ await panel.waitFor({state:'detached'});
+ assert.equal(await page.locator('[data-ytmr-covered]').count(),0);
  await click('Yamalar');await box('Sözleri oynatıcı üzerinde göster').check();await click('Kapat');
  assert.equal(await page.locator('#words .sung').textContent(),'One two');
  assert.equal(await page.locator('#words .sung span').count(),2);

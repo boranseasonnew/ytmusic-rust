@@ -102,3 +102,54 @@ function parseQueueFile(text){
     return {id,title:title.slice(0,300),artist:artist.slice(0,200),selected:i===index};
   });
 }
+
+let askDiscord=false,askedDiscord=false,discordOn=false,discordLast='',discordStatus='off',renderDiscord=()=>{};
+async function discordInfo(){
+  if(!window.__TAURI_INTERNALS__)return;
+  try{
+    const result=await window.__TAURI_INTERNALS__.invoke('discord_status');
+    if(result.enabled!==discordOn)discordLast='';
+    askDiscord=result.ask;discordOn=result.enabled;discordStatus=result.status;
+    renderDiscord();
+    sendDiscord();
+  }catch{discordStatus='unavailable';renderDiscord();}
+}
+// Use the selected queue row, not the player bar, which may still show the last track.
+function discordCover(item){
+  const images=item?.thumbnail?.thumbnails;
+  let best='',width=-1;
+  if(Array.isArray(images))for(const img of images){
+    if(typeof img?.url!=='string'||img.url.length>1024)continue;
+    try{
+      const u=new URL(img.url);
+      if(u.protocol!=='https:'||u.username||u.password||u.port)continue;
+      if(!['lh3.googleusercontent.com','yt3.ggpht.com','i.ytimg.com','i1.ytimg.com','i2.ytimg.com','i3.ytimg.com','i4.ytimg.com'].includes(u.hostname))continue;
+      if(u.hostname.endsWith('.ytimg.com')&&!u.pathname.includes('/'+item.videoId+'/'))continue;
+      const w=Number(img.width)||0;
+      if(w<=width)continue;
+      u.search='';u.hash='';
+      best=u.href;width=w;
+    }catch{}
+  }
+  return best||'https://i.ytimg.com/vi/'+item.videoId+'/hqdefault.jpg';
+}
+function sendDiscord(force=false){
+  if(askDiscord&&!askedDiscord&&media()?.paused===false&&validId(loadedId)&&!adActive()){
+    askedDiscord=true;
+    window.__TAURI_INTERNALS__.invoke('show_discord',{lang:language}).catch(()=>{});
+  }
+  if(!discordOn)return;
+  const m=media(),item=selection();
+  const playing=validId(loadedId) && m && !m.paused && !m.ended && !adActive() && item?.videoId===loadedId;
+  const clean=s=>prefs.discordClean?s.replace(/\s*(?:[-–] Topic|[(\[](?:official (?:music )?(?:video|audio)|lyrics?|visualizer)[)\]])\s*$/i,'').trim()||s:s;
+  const title=playing?clean(item?.title?.runs?.[0]?.text||''):'';
+  const artist=title?clean(item?.shortBylineText?.runs?.[0]?.text||''):'';
+  const cover=title&&prefs.discordArt?discordCover(item):'';
+  const stamp=JSON.stringify([title,artist,loadedId,cover]);
+  if(!force && discordLast===stamp)return;
+  discordLast=stamp;
+  const rate=m?.playbackRate||1;
+  const duration=title&&prefs.discordTime&&Number.isFinite(m.duration)?Math.floor(m.duration/rate):0;
+  const position=duration?Math.floor(m.currentTime/rate):0;
+  window.__TAURI_INTERNALS__.invoke('discord_activity',{title,artist,position,duration,cover}).catch(()=>{discordLast='';});
+}

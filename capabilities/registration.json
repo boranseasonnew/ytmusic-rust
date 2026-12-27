@@ -1,0 +1,10 @@
+{
+  "identifier": "discord-registration",
+  "local": true,
+  "windows": [
+    "registration"
+  ],
+  "permissions": [
+    "allow-set-discord-sharing"
+  ]
+}

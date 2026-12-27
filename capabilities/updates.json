@@ -1,0 +1,11 @@
+{
+  "identifier": "local-updates",
+  "windows": [
+    "updates"
+  ],
+  "local": true,
+  "permissions": [
+    "allow-check-release",
+    "allow-install-release"
+  ]
+}

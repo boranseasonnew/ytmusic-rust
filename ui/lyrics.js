@@ -115,10 +115,52 @@ async function trackLyrics(id){
     if(lyricsCache.size>12)lyricsCache.delete(lyricsCache.keys().next().value);
     lrc=parsed;lyricsSource='LRCLIB';
   }catch{
-    if(lyricsRequest===task && localTrack!==id)lyricsSource=t('unavailable');
+    if(lyricsRequest===task && localTrack!==id && !lrc.length)lyricsSource=t('unavailable');
   }finally{clearTimeout(timer);lyricsRefresh();}
 }
+// Plain lyrics contain no vocal timestamps. Keep the approximation local and
+// invalidate it when the site reuses its side panel for a different track.
+function approximateLines(text,duration){
+  if(!Number.isFinite(duration)||duration<=0||!text||text.length>60000)return [];
+  const lines=text.split(/\r?\n/).map(s=>s.trim()).filter(Boolean);
+  if(lines.length<2||lines.length>600)return [];
+  const weights=lines.map(line=>Math.sqrt(Math.min(100,[...line].length)+8));
+  const unit=duration/weights.reduce((a,b)=>a+b,0);
+  let elapsed=0;
+  return lines.map((line,i)=>{
+    const at=elapsed;
+    elapsed+=weights[i]*unit;
+    return [at,line,[]];
+  });
+}
 function buildLyricsDisplay(words){
+  let nativeNode,nativeText='',nativeId='',nativeDuration=0,nativeWatch;
+  function nativeFallback(m){
+    const side=document.querySelector('ytmusic-player-page #side-panel');
+    const tab=side?.querySelectorAll('tp-yt-paper-tab')[1];
+    if(!tab || !(tab.getAttribute('aria-selected')==='true'||tab.classList.contains('iron-selected')))return false;
+    const shelf=side.querySelector('ytmusic-tab-renderer ytmusic-description-shelf-renderer');
+    const node=shelf?.querySelector('yt-formatted-string.description, #description, .description');
+    if(!node)return false;
+    if(node===nativeNode && nativeId===loadedId && nativeDuration===m.duration && lrc.length)return true;
+    const text=[...node.childNodes].map(n=>n.nodeName==='BR'?'\n':n.textContent).join('').trim();
+    if(nativeId!==loadedId && nativeNode===node && nativeText===text)return false;
+    const rows=approximateLines(text,m.duration);
+    if(!rows.length)return false;
+    nativeWatch?.disconnect();
+    nativeId=loadedId;nativeText=text;nativeNode=node;nativeDuration=m.duration;
+    nativeWatch=new MutationObserver(()=>{
+      if(lyricsSource!=='YouTube Music · ≈')return;
+      lrc=[];lyricsRefresh();
+    });
+    nativeWatch.observe(node,{subtree:true,childList:true,characterData:true});
+    lrc=rows;lrcId=loadedId;lyricsSource='YouTube Music · ≈';
+    return true;
+  }
+  document.addEventListener('click',e=>{
+    if(!prefs.lyrics || !e.target.closest?.('#side-panel tp-yt-paper-tab'))return;
+    for(const ms of [80,500,1600])setTimeout(lyricsRefresh,ms);
+  },true);
   const panel=lyricsPanel();
   let shown,painted=-2,wordsTimed=[];
   const before=element(words,'div','',{class:'neighbor'});
@@ -131,7 +173,7 @@ function buildLyricsDisplay(words){
     const tick=()=>{
       frame=0;
       if(!pieces[0][1].isConnected||document.hidden||m.paused||m.ended||prefs.lite||!prefs.motion)return;
-      const time=m.currentTime+prefs.offset/1000;
+      const time=m.currentTime+lyricOffset()/1000;
       if(activeRow(lrc,time)!==index){draw();return;}
       fillLyrics(pieces,time);
       if(time<pieces.at(-1)[2])frame=requestAnimationFrame(tick);
@@ -141,10 +183,15 @@ function buildLyricsDisplay(words){
   function draw(){
     if(frame){cancelAnimationFrame(frame);frame=0;}
     const m=media();
+    if(prefs.lyrics && prefs.estimate && m && validId(loadedId) && !adActive() &&
+      (!lrc.length || lyricsSource==='YouTube Music · ≈')){
+      if(!nativeFallback(m) && lyricsSource==='YouTube Music · ≈'){lrc=[];lyricsSource='';}
+    }
+    if(!prefs.estimate && lyricsSource==='YouTube Music · ≈'){lrc=[];lyricsSource='';nativeWatch?.disconnect();}
     if(!prefs.lyrics || !m || !lrc.length || lrcId!==loadedId || adActive()){
       words.hidden=true;panel.reset();return;
     }
-    const time=m.currentTime+prefs.offset/1000;
+    const time=m.currentTime+lyricOffset()/1000;
     const i=activeRow(lrc,time);
     const panelPieces=panel.update(i,time,m);
     if(panelPieces || !prefs.floatingLyrics){

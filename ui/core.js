@@ -21,6 +21,7 @@ if(!Object.hasOwn(languages,choice)) choice='auto';
 let language=pickLocale(choice==='auto'?deviceLanguage:choice);
 function t(id){return languages[language][id]??languages.en[id]??id;}
 const defaults={
+  spin:false,trackOffset:false,discordArt:true,discordTime:true,discordClean:false,
   motion:true,ryd:false,ratio:false,fade:0,noGradient:false,hideRatings:false,
   glassMenu:true,dim:55,menuBlur:22,menuOpacity:84,hideHome:false,hideExplore:false,hideLibrary:false,
   hideUpgrade:true,hideCast:false,noRows:false,noGrid:false,shareYT:false,startPage:0,
@@ -28,7 +29,7 @@ const defaults={
   glass:true, blur:28, radius:34, opacity:76, width:94, plain:false, lite:false, round:true, glow:false,dynamic:false,
   repeat:true, queue:false, position:true, shuffle:true, volume:true, speed:100, wheel:false, step:5, seek:10,
   ads:true, filter:true, skipAds:true, quietAds:true, sponsor:false, nonMusic:false, hideVideo:false,
-  onlineLyrics:false,karaoke:true,offset:0,nearby:true,floatingLyrics:false,followLine:true,blurLines:false,
+  estimate:true,onlineLyrics:false,karaoke:true,offset:0,nearby:true,floatingLyrics:false,followLine:true,blurLines:false,
   compact:false, sidebar:false, noShorts:false, noPodcasts:false, focus:false, cleanLinks:false,
   chords:true, lyrics:false, lyricsSize:20, minimal:false, autoresume:false,
   dbl:false, endPause:false, accent:270,dock:false,mono:false,balance:0
@@ -48,6 +49,12 @@ function settings(raw) {
 const prefs=settings(read('prefs',{}));
 const modes=['NONE','ALL','ONE'];
 const validId=id=>typeof id==='string' && /^[\w-]{11}$/.test(id);
+const offsets=new Map();
+const storedOffsets=read('offsets',[]);
+if(Array.isArray(storedOffsets))for(const pair of storedOffsets.slice(-200)){
+  if(Array.isArray(pair)&&validId(pair[0])&&Number.isInteger(pair[1])&&Math.abs(pair[1])<=5000)offsets.set(pair[0],pair[1]);
+}
+const lyricOffset=()=>prefs.trackOffset?(offsets.get(loadedId)??0):prefs.offset;
 const renderer=i=>i?.playlistPanelVideoRenderer ?? i?.playlistPanelVideoWrapperRenderer?.primaryRenderer?.playlistPanelVideoRenderer;
 const media=()=>document.querySelector('#movie_player video,ytmusic-player video,video,audio');
 const bar=()=>document.querySelector('ytmusic-player-bar');

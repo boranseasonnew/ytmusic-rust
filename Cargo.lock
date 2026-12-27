@@ -4699,9 +4699,11 @@ dependencies = [
 
 [[package]]
 name = "ytmusic-rust"
-version = "1.0.0"
+version = "1.1.0"
 dependencies = [
+ "aws-lc-rs",
  "md5",
+ "semver",
  "serde_json",
  "sys-locale",
  "tauri",

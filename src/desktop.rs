@@ -98,17 +98,10 @@ pub fn install(
     dict: &serde_json::Value,
 ) -> tauri::Result<()> {
     let t = |key: &str| dict[key].as_str().expect("locale label");
-    let discord = tauri::menu::CheckMenuItemBuilder::with_id(
-        "discord",
-        if presence.configured {
-            t("share")
-        } else {
-            t("needId")
-        },
-    )
-    .enabled(presence.configured)
-    .checked(false)
-    .build(app)?;
+    let discord = tauri::menu::CheckMenuItemBuilder::with_id("discord", t("share"))
+        .checked(presence.enabled())
+        .build(app)?;
+    app.manage(discord.clone());
     let create = |i| {
         tauri::menu::CheckMenuItemBuilder::with_id(
             crate::listens::SERVICES[i],
@@ -192,7 +185,7 @@ pub fn install(
             "reload"=>win.reload(),
             "login"=>{crate::login::sign_in(app);Ok(())},
             "home"=>win.navigate(tauri::Url::parse("https://music.youtube.com/").expect("home URL")),
-            "discord"=>{presence.enable(discord.is_checked().unwrap_or(false));Ok(())},
+            "discord"=>{if presence.enable(app,discord.is_checked().unwrap_or(false)).is_err(){let _=discord.set_checked(presence.enabled());}win.eval("window.dispatchEvent(new Event('ytmr-discord'))")},
             "previous"|"next"|"play"|"patches"=>{
                 if command=="patches" {
                     if normal.lock().unwrap().is_some(){let _=mini(&win,&normal);}
