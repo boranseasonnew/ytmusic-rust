@@ -118,6 +118,7 @@ fn main() {
             _main_window.on_window_event(move |e|{
                 use tauri::Manager;
                 if matches!(e,tauri::WindowEvent::Destroyed){
+                    if let Some(local)=handle.get_webview_window("local"){let _=local.close();}
                     if let Some(login)=handle.get_webview_window("login"){let _=login.close();}
                 }
                 #[cfg(windows)]

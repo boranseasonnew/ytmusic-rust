@@ -107,5 +107,6 @@ footer{font-size:11px}
 #words .neighbor{color:#ddd8ed91;font-size:.72em;line-height:1.65}
 #words .sung{font-weight:650;line-height:1.5;white-space:pre-wrap}
 #words .sung span{background:linear-gradient(90deg,#f3eaff var(--fill),#a69ebcaa var(--fill));background-clip:text;-webkit-background-clip:text;color:transparent}
+#words .sung .singing{text-shadow:0 0 .4em #ffffff45}
 #words .timeline{height:2px;transform-origin:left;background:#d3c3ff;border-radius:4px;margin-top:9px;transition:transform .18s linear}
 @media(max-width:730px){header select{max-width:108px}#sample .art{display:none}#sample{gap:3px}}

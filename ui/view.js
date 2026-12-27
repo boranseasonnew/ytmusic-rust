@@ -469,7 +469,7 @@ function start(){
       },'cloud');
       button(actions(),t('mini'),resizeWindow,'screen').className='primary';
       p('Ctrl + Alt + M');
-      h2(t('tray'));p(t('click')+' → '+t('mini'));p(t('share')+' · YTMUSIC_DISCORD_ID');
+      h2(t('tray'));p(t('local')+' · '+t('crossfade'));p(t('click')+' → '+t('mini'));p(t('share')+' · YTMUSIC_DISCORD_ID');
       h2(t('chords'));p('Ctrl + Alt + P  ·  '+t('patches'));p('Shift + ← / →  ·  '+t('seek'));p('Shift + ↑ / ↓  ·  '+t('step'));p('Shift + R / S  ·  '+t('repeat')+' / '+t('shuffle'));p('Shift + A / B / X  ·  A–B / '+t('clear'));
     }
     if(section===9){

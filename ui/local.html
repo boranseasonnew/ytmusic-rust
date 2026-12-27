@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; media-src blob:; script-src 'self'; style-src 'self'; base-uri 'none'; form-action 'none'">
+<title>ytmusic-rust</title>
+<link rel="stylesheet" href="local.css">
+<script defer src="local.js"></script>
+</head>
+<body>
+<header><h1 id="local"></h1><button id="add">＋</button><input id="files" hidden type="file" accept="audio/*" multiple></header>
+<main>
+<section>
+<div class="disc" aria-hidden="true"></div>
+<b id="title"></b>
+<div class="line"><output id="time">0:00</output><input id="seek" type="range" min="0" max="1000" value="0"><output id="length">0:00</output></div>
+<div class="line controls"><button id="prev">❮</button><button id="toggle">▶</button><button id="next">❯</button></div>
+<label><span id="volTitle"></span><input id="volume" type="range" min="0" max="100" value="75"><output id="level">75%</output></label>
+<label><span id="crossfade"></span><input id="fade" type="range" min="0" max="12" value="4"><output id="seconds">4 s</output></label>
+</section>
+<div id="tracks"></div>
+</main>
+<footer role="status"></footer>
+</body></html>

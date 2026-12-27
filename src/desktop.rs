@@ -129,6 +129,7 @@ pub fn install(
         .text("play", t("toggle"))
         .text("next", t("next"))
         .separator()
+        .text("local", t("local"))
         .text("patches", t("patches"))
         .text("login", "Google · YouTube Music ↗")
         .text("home", format!("YouTube Music · {}", t("home")))
@@ -168,6 +169,21 @@ pub fn install(
             return;
         }
         let result = match command {
+            "local"=>{
+                if let Some(w)=app.get_webview_window("local"){let _=show(&w);return;}
+                let app=app.clone();
+                std::thread::spawn(move ||{
+                    let lang=crate::locale::device();
+                    let mut dict=crate::locale::strings(&lang);
+                    dict["lang"]=lang.into();
+                    let _=tauri::WebviewWindowBuilder::new(&app,"local",tauri::WebviewUrl::App("local.html".into()))
+                        .title("ytmusic-rust").inner_size(820.,600.).min_inner_size(660.,550.)
+                        .initialization_script(format!("window.localLabels={dict};"))
+                        .on_new_window(|_,_|tauri::webview::NewWindowResponse::Deny)
+                        .build();
+                });
+                return;
+            }
             "quit"=>{app.exit(0);return},
             "show"=>show(&win),
             "hide"=>win.hide(),

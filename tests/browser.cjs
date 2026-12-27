@@ -246,6 +246,25 @@ try{
  assert.equal(await panel.locator('.active').textContent(),'One two');
  assert.equal(await panel.locator('.active span').count(),2);
  assert(await page.locator('ytmusic-description-shelf-renderer').isHidden());
+ const fill=()=>panel.locator('.active span').first().evaluate(s=>parseFloat(s.style.getPropertyValue('--fill')));
+ assert(Math.abs(await fill()-28.57)<.1);
+ await page.evaluate(()=>{m.currentTime=48.5;m.dispatchEvent(new Event('seeked'))});
+ assert.equal(await fill(),50);
+ await page.evaluate(()=>{
+   Object.defineProperty(m,'paused',{value:false,configurable:true});
+   m.dispatchEvent(new Event('play'));m.currentTime=49.2;
+ });
+ await page.waitForFunction(()=>parseFloat(document.querySelector('#ytmr-synced').shadowRoot.querySelector('.active span').style.getPropertyValue('--fill'))>59);
+ await page.evaluate(()=>{
+   Object.defineProperty(m,'paused',{value:true,configurable:true});
+   m.dispatchEvent(new Event('pause'));m.currentTime=51;
+ });
+ await page.waitForTimeout(100);
+ assert.equal(await fill(),60);
+ await page.evaluate(()=>{m.currentTime=12;m.dispatchEvent(new Event('seeked'))});
+ assert.equal(await panel.locator('.active span').count(),2);
+ await page.evaluate(()=>{m.currentTime=.3;m.dispatchEvent(new Event('seeked'))});
+ assert(await fill()>0&&await fill()<100);
  await panel.locator('button').last().click();
  assert.equal(await page.evaluate(()=>Math.floor(m.currentTime)),70);
  await page.evaluate(()=>{m.currentTime=47;m.dispatchEvent(new Event('timeupdate'));document.querySelectorAll('tp-yt-paper-tab')[1].setAttribute('aria-selected','false')});

@@ -28,7 +28,7 @@ const defaults={
   glass:true, blur:28, radius:34, opacity:76, width:94, plain:false, lite:false, round:true, glow:false,dynamic:false,
   repeat:true, queue:false, position:true, shuffle:true, volume:true, speed:100, wheel:false, step:5, seek:10,
   ads:true, filter:true, skipAds:true, quietAds:true, sponsor:false, nonMusic:false, hideVideo:false,
-  onlineLyrics:false,karaoke:true,offset:0,nearby:true,floatingLyrics:false,followLine:true,blurLines:true,
+  onlineLyrics:false,karaoke:true,offset:0,nearby:true,floatingLyrics:false,followLine:true,blurLines:false,
   compact:false, sidebar:false, noShorts:false, noPodcasts:false, focus:false, cleanLinks:false,
   chords:true, lyrics:false, lyricsSize:20, minimal:false, autoresume:false,
   dbl:false, endPause:false, accent:270,dock:false,mono:false,balance:0

@@ -144,7 +144,10 @@
     "ratio": "Show dislike percentage",
     "fade": "Fade in and out",
     "noGradient": "Black player background",
-    "hideRatings": "Hide rating buttons"
+    "hideRatings": "Hide rating buttons",
+    "local": "Local files",
+    "add": "Add audio",
+    "crossfade": "Crossfade"
   },
   "tr": {
     "name": "Türkçe",
@@ -291,7 +294,10 @@
     "ratio": "Beğenmeme yüzdesini göster",
     "fade": "Sesi kademeli aç ve kıs",
     "noGradient": "Siyah oynatıcı arka planı",
-    "hideRatings": "Beğeni düğmelerini gizle"
+    "hideRatings": "Beğeni düğmelerini gizle",
+    "local": "Yerel dosyalar",
+    "add": "Ses dosyası ekle",
+    "crossfade": "Çapraz geçiş"
   },
   "es": {
     "name": "Español",
@@ -438,7 +444,10 @@
     "ratio": "Mostrar porcentaje negativo",
     "fade": "Fundido de entrada y salida",
     "noGradient": "Fondo negro del reproductor",
-    "hideRatings": "Ocultar botones de valoración"
+    "hideRatings": "Ocultar botones de valoración",
+    "local": "Archivos locales",
+    "add": "Añadir audio",
+    "crossfade": "Fundido cruzado"
   },
   "de": {
     "name": "Deutsch",
@@ -585,7 +594,10 @@
     "ratio": "Dislikes in Prozent",
     "fade": "Ein- und ausblenden",
     "noGradient": "Schwarzer Playerhintergrund",
-    "hideRatings": "Bewertung ausblenden"
+    "hideRatings": "Bewertung ausblenden",
+    "local": "Lokale Dateien",
+    "add": "Audio hinzufügen",
+    "crossfade": "Überblenden"
   },
   "fr": {
     "name": "Français",
@@ -732,7 +744,10 @@
     "ratio": "Afficher le pourcentage négatif",
     "fade": "Fondu en entrée et sortie",
     "noGradient": "Fond noir du lecteur",
-    "hideRatings": "Masquer les votes"
+    "hideRatings": "Masquer les votes",
+    "local": "Fichiers locaux",
+    "add": "Ajouter un fichier audio",
+    "crossfade": "Fondu enchaîné"
   },
   "it": {
     "name": "Italiano",
@@ -879,7 +894,10 @@
     "ratio": "Mostra percentuale negativa",
     "fade": "Dissolvenza audio",
     "noGradient": "Sfondo nero del lettore",
-    "hideRatings": "Nascondi voti"
+    "hideRatings": "Nascondi voti",
+    "local": "File locali",
+    "add": "Aggiungi audio",
+    "crossfade": "Dissolvenza incrociata"
   },
   "pt": {
     "name": "Português",
@@ -1026,7 +1044,10 @@
     "ratio": "Mostrar porcentagem negativa",
     "fade": "Aumentar e diminuir suavemente",
     "noGradient": "Fundo preto do player",
-    "hideRatings": "Ocultar avaliações"
+    "hideRatings": "Ocultar avaliações",
+    "local": "Arquivos locais",
+    "add": "Adicionar áudio",
+    "crossfade": "Transição gradual"
   },
   "nl": {
     "name": "Nederlands",
@@ -1173,7 +1194,10 @@
     "ratio": "Toon percentage dislikes",
     "fade": "In- en uitfaden",
     "noGradient": "Zwarte spelerachtergrond",
-    "hideRatings": "Stemknoppen verbergen"
+    "hideRatings": "Stemknoppen verbergen",
+    "local": "Lokale bestanden",
+    "add": "Audio toevoegen",
+    "crossfade": "Overvloeien"
   },
   "pl": {
     "name": "Polski",
@@ -1320,7 +1344,10 @@
     "ratio": "Procent ocen negatywnych",
     "fade": "Narastanie i wyciszanie",
     "noGradient": "Czarne tło odtwarzacza",
-    "hideRatings": "Ukryj przyciski ocen"
+    "hideRatings": "Ukryj przyciski ocen",
+    "local": "Pliki lokalne",
+    "add": "Dodaj dźwięk",
+    "crossfade": "Przenikanie"
   },
   "ru": {
     "name": "Русский",
@@ -1467,7 +1494,10 @@
     "ratio": "Процент дизлайков",
     "fade": "Плавное начало и конец",
     "noGradient": "Чёрный фон плеера",
-    "hideRatings": "Скрыть кнопки оценок"
+    "hideRatings": "Скрыть кнопки оценок",
+    "local": "Локальные файлы",
+    "add": "Добавить аудио",
+    "crossfade": "Плавный переход"
   },
   "uk": {
     "name": "Українська",
@@ -1614,7 +1644,10 @@
     "ratio": "Відсоток дизлайків",
     "fade": "Плавний початок і кінець",
     "noGradient": "Чорне тло плеєра",
-    "hideRatings": "Сховати кнопки оцінки"
+    "hideRatings": "Сховати кнопки оцінки",
+    "local": "Локальні файли",
+    "add": "Додати аудіо",
+    "crossfade": "Плавний перехід"
   },
   "ja": {
     "name": "日本語",
@@ -1761,7 +1794,10 @@
     "ratio": "低評価の割合を表示",
     "fade": "フェードイン・アウト",
     "noGradient": "プレーヤーの背景を黒にする",
-    "hideRatings": "評価ボタンを隠す"
+    "hideRatings": "評価ボタンを隠す",
+    "local": "ローカルファイル",
+    "add": "音声を追加",
+    "crossfade": "クロスフェード"
   },
   "ko": {
     "name": "한국어",
@@ -1908,7 +1944,10 @@
     "ratio": "싫어요 비율 표시",
     "fade": "페이드 인 및 아웃",
     "noGradient": "검은색 플레이어 배경",
-    "hideRatings": "평가 버튼 숨기기"
+    "hideRatings": "평가 버튼 숨기기",
+    "local": "로컬 파일",
+    "add": "오디오 추가",
+    "crossfade": "크로스페이드"
   },
   "zh": {
     "name": "简体中文",
@@ -2055,7 +2094,10 @@
     "ratio": "显示点踩比例",
     "fade": "淡入淡出",
     "noGradient": "播放器黑色背景",
-    "hideRatings": "隐藏评分按钮"
+    "hideRatings": "隐藏评分按钮",
+    "local": "本地文件",
+    "add": "添加音频",
+    "crossfade": "交叉淡化"
   },
   "hi": {
     "name": "हिन्दी",
@@ -2202,7 +2244,10 @@
     "ratio": "नापसंद का प्रतिशत दिखाएँ",
     "fade": "आवाज़ धीरे बढ़ाएँ और घटाएँ",
     "noGradient": "प्लेयर की काली पृष्ठभूमि",
-    "hideRatings": "रेटिंग बटन छिपाएँ"
+    "hideRatings": "रेटिंग बटन छिपाएँ",
+    "local": "स्थानीय फ़ाइलें",
+    "add": "ऑडियो जोड़ें",
+    "crossfade": "क्रॉसफ़ेड"
   },
   "id": {
     "name": "Bahasa Indonesia",
@@ -2349,7 +2394,10 @@
     "ratio": "Tampilkan persentase tidak suka",
     "fade": "Audio masuk dan keluar perlahan",
     "noGradient": "Latar pemutar hitam",
-    "hideRatings": "Sembunyikan tombol penilaian"
+    "hideRatings": "Sembunyikan tombol penilaian",
+    "local": "Berkas lokal",
+    "add": "Tambah audio",
+    "crossfade": "Transisi silang"
   },
   "vi": {
     "name": "Tiếng Việt",
@@ -2496,7 +2544,10 @@
     "ratio": "Hiện tỷ lệ không thích",
     "fade": "Tăng giảm âm dần",
     "noGradient": "Nền trình phát màu đen",
-    "hideRatings": "Ẩn nút đánh giá"
+    "hideRatings": "Ẩn nút đánh giá",
+    "local": "Tệp cục bộ",
+    "add": "Thêm âm thanh",
+    "crossfade": "Chuyển tiếp"
   },
   "th": {
     "name": "ไทย",
@@ -2643,7 +2694,10 @@
     "ratio": "แสดงเปอร์เซ็นต์ไม่ชอบ",
     "fade": "ค่อย ๆ เพิ่มและลดเสียง",
     "noGradient": "พื้นหลังเครื่องเล่นสีดำ",
-    "hideRatings": "ซ่อนปุ่มให้คะแนน"
+    "hideRatings": "ซ่อนปุ่มให้คะแนน",
+    "local": "ไฟล์ในเครื่อง",
+    "add": "เพิ่มเสียง",
+    "crossfade": "ครอสเฟด"
   },
   "ro": {
     "name": "Română",
@@ -2790,7 +2844,10 @@
     "ratio": "Procent de voturi negative",
     "fade": "Estompare la început și sfârșit",
     "noGradient": "Fundal negru al playerului",
-    "hideRatings": "Ascunde butoanele de vot"
+    "hideRatings": "Ascunde butoanele de vot",
+    "local": "Fișiere locale",
+    "add": "Adaugă audio",
+    "crossfade": "Suprapunere"
   },
   "sv": {
     "name": "Svenska",
@@ -2937,7 +2994,10 @@
     "ratio": "Andel ogillanden",
     "fade": "Tona in och ut",
     "noGradient": "Svart spelarbakgrund",
-    "hideRatings": "Dölj betygsknappar"
+    "hideRatings": "Dölj betygsknappar",
+    "local": "Lokala filer",
+    "add": "Lägg till ljud",
+    "crossfade": "Övertoning"
   },
   "cs": {
     "name": "Čeština",
@@ -3084,6 +3144,9 @@
     "ratio": "Zobrazit procento nesouhlasů",
     "fade": "Postupný náběh a ztišení",
     "noGradient": "Černé pozadí přehrávače",
-    "hideRatings": "Skrýt tlačítka hodnocení"
+    "hideRatings": "Skrýt tlačítka hodnocení",
+    "local": "Místní soubory",
+    "add": "Přidat zvuk",
+    "crossfade": "Prolínání"
   }
 }

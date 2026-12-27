@@ -16,13 +16,13 @@ function lyricsPanel(){
     const line=rows[Math.max(0,current)]?.line;
     if(!line || !scroller.clientHeight)return;
     cancelAnimationFrame(frame);
-    const from=scroller.scrollTop,top=clamp(line.offsetTop+line.offsetHeight/2-scroller.clientHeight*.43,0,scroller.scrollHeight-scroller.clientHeight);
+    const from=scroller.scrollTop,top=clamp(line.offsetTop+line.offsetHeight/2-scroller.clientHeight*.36,0,scroller.scrollHeight-scroller.clientHeight);
     if(!smooth || !prefs.motion || prefs.lite || Math.abs(top-from)<2){scroller.scrollTop=top;return;}
     const start=performance.now();
     const tick=now=>{
       if(!scroller || manual || !prefs.followLine)return;
-      const p=prefs.lite||!prefs.motion?1:clamp((now-start)/390,0,1);
-      scroller.scrollTop=from+(top-from)*(1-(1-p)**3);
+      const p=prefs.lite||!prefs.motion?1:clamp((now-start)/610,0,1);
+      scroller.scrollTop=from+(top-from)*(1-(1+7*p)*Math.exp(-7*p)*(1-p));
       if(p<1)frame=requestAnimationFrame(tick);
     };
     frame=requestAnimationFrame(tick);
@@ -48,16 +48,17 @@ function lyricsPanel(){
       .scroll::-webkit-scrollbar{display:none}
       .scroll:before,.scroll:after{content:"";display:block;height:38%}
       .scroll:after{height:54%}
-      button{display:block;cursor:pointer;border:0;background:none;text-align:start;color:#ffffff75;
+      button{display:block;cursor:pointer;border:0;background:none;text-align:start;color:#ffffff47;
         font:700 var(--size)/1.28 system-ui,"Segoe UI",sans-serif;letter-spacing:-.028em;
         padding:.45em .18em;width:100%;overflow-wrap:anywhere;white-space:pre-wrap;
-        transform-origin:left center;transition:color .28s,filter .32s,transform .35s;transform:scale(.94)}
+        transform-origin:left center;transition:color .28s,filter .32s,transform .35s;transform:scale(1)}
       .blur button:not(:hover,:focus-visible,.close,.active){filter:blur(1.25px)}
       .scroll:hover button{filter:none!important}
-      button.close{color:#ffffff92}
+      button.close{color:#ffffff72}
       button.active,button:hover,button:focus-visible{color:white;filter:none;transform:scale(1)}
       button:focus-visible{outline:2px solid #cdbfff;outline-offset:-2px;border-radius:12px}
-      button.active span{background:linear-gradient(90deg,#fff var(--fill,0%),#ffffff65 var(--fill,0%));background-clip:text;-webkit-background-clip:text;color:transparent}
+      button.active span{background:linear-gradient(90deg,#fff calc(var(--fill,0%) - 3%),#ffffff65 calc(var(--fill,0%) + 3%));background-clip:text;-webkit-background-clip:text;color:transparent}
+      button.active .singing{text-shadow:0 0 .4em #ffffff42}
       small{display:block;color:#aaa4b3;padding:18px 6px;font-size:12px}
       .quiet button{transition:none}
     `);
@@ -67,10 +68,8 @@ function lyricsPanel(){
     scroller.addEventListener('keydown',e=>e.stopPropagation());
     rows=source.map(([stamp,text,timed],index)=>{
       const line=element(scroller,'button','',{type:'button',dir:'auto','data-row':index});
-      const pieces=[];
-      if(lastMode && timed?.length){
-        for(const [at,part] of timed)pieces.push([at,element(line,'span',part)]);
-      }else line.textContent=text||'• • •';
+      const pieces=lastMode?lyricPieces(line,source[index],source[index+1]?.[0]??media()?.duration):[];
+      if(!pieces.length)line.textContent=text||'• • •';
       line.onclick=e=>{
         e.stopPropagation();
         const m=media();
@@ -125,11 +124,8 @@ function lyricsPanel(){
       center(was!==-2);
     }
     const pieces=rows[i]?.pieces||[];
-    for(let k=0;k<pieces.length;k++){
-      const [start,span]=pieces[k],end=pieces[k+1]?.[0]??lrc[i+1]?.[0]??m.duration;
-      span.style.setProperty('--fill',clamp(100*(time-start)/Math.max(.01,end-start),0,100).toFixed(1)+'%');
-    }
-    return true;
+    fillLyrics(pieces,time);
+    return pieces;
   }
   return {reset,update};
 }

@@ -157,7 +157,7 @@ function initPlayback(){
     e.clipboardData.setData('text/plain',next);e.preventDefault();
   });
   window.addEventListener('pagehide',()=>savePosition(true));
-  for(const name of ['timeupdate','loadedmetadata','play','pause','ended','volumechange','durationchange']){
+  for(const name of ['timeupdate','seeked','loadedmetadata','play','pause','ended','volumechange','durationchange']){
     document.addEventListener(name,e=>{
       const m=e.target;
       if(!(m instanceof HTMLMediaElement)||m!==media())return;
