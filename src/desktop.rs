@@ -120,6 +120,7 @@ pub fn install(
         .text("next", t("next"))
         .separator()
         .text("patches", t("patches"))
+        .text("home", format!("YouTube Music · {}", t("home")))
         .item(&discord)
         .text("reload", t("reload"))
         .text("quit", t("quit"))
@@ -152,6 +153,7 @@ pub fn install(
             "mini"=>mini(&win,&normal),
             "pin"=>win.is_always_on_top().and_then(|p|win.set_always_on_top(!p)),
             "reload"=>win.reload(),
+            "home"=>win.navigate(tauri::Url::parse("https://music.youtube.com/").expect("home URL")),
             "discord"=>{presence.enable(discord.is_checked().unwrap_or(false));Ok(())},
             "previous"|"next"|"play"|"patches"=>{
                 if command=="patches" {

@@ -88,7 +88,7 @@ function start(){
   const main=element(body,'main');
   const footer=element(frame,'footer');
   const status=element(footer,'span','',{id:'status'});
-  element(footer,'span','ytmusic-rust   /   0.2.0');
+  element(footer,'span','ytmusic-rust   /   0.2.1');
   const mini=element(root,'div','',{id:'mini'});
   let section=7;
   const tabs=[];
