@@ -1,6 +1,25 @@
-# ytmusic-rust
+# Prism and ytmusic-rust
 
-YouTube Music on your desktop, with synced lyrics, a mini player and ad filtering.
+[English](README.md) · [Türkçe](README.tr.md)
+
+| Version | Platform | Download |
+| --- | --- | --- |
+| **ytmusic-rust 1.1.0** · Stable | Windows, Linux, macOS | [Stable packages](https://github.com/boranseasonnew/ytmusic-rust/releases/tag/v1.1.0) |
+| **Prism 2.0.0-alpha.4** · Prerelease | Windows x64 | [Portable EXE](https://github.com/boranseasonnew/ytmusic-rust/releases/download/v2.0.0-alpha.4/Prism-2.0.0-alpha.4-Windows-x64.exe) · [SHA-256](https://github.com/boranseasonnew/ytmusic-rust/releases/download/v2.0.0-alpha.4/SHA256SUMS.txt) |
+
+## Try Prism 2.0
+
+Play local files and explore the YouTube Music catalog in one window. Search with **Ctrl+K**, open synced lyrics with the microphone and save speed, pitch, bass and reverb for individual songs. A dot under the repeat icon picks up the color of the artwork.
+
+This unsigned preview requires WebView2 for sign-in and embedded playback. Playback after a real 403 refusal, personal library retrieval and live Discord artwork remain unverified. Prism sound effects do not apply to embedded Music playback.
+
+[Release notes](https://github.com/boranseasonnew/ytmusic-rust/releases/tag/v2.0.0-alpha.4) · [Usage and build guide](https://github.com/boranseasonnew/ytmusic-rust/blob/v2.0.0-alpha.4/README.md) · [Test report in Turkish](https://github.com/boranseasonnew/ytmusic-rust/blob/v2.0.0-alpha.4/native/TESTING.tr.md)
+
+![Prism sound controls with sample playlists](https://raw.githubusercontent.com/boranseasonnew/ytmusic-rust/v2.0.0-alpha.4/docs/prism-sound.png)
+
+## ytmusic-rust 1.1.0
+
+The downloads, features and build instructions below describe the stable version on this branch.
 
 ![The Patches panel showing a floating player preview and appearance controls with demo data](docs/patches.png)
 

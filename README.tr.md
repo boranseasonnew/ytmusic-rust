@@ -1,6 +1,25 @@
-# ytmusic-rust
+# Prism ve ytmusic-rust
 
-Senkronize şarkı sözleri, mini oynatıcı ve reklam filtreleme ile YouTube Music masaüstünde.
+[English](README.md) · [Türkçe](README.tr.md)
+
+| Sürüm | Platform | İndir |
+| --- | --- | --- |
+| **ytmusic-rust 1.1.0** · Kararlı | Windows, Linux, macOS | [Kararlı paketler](https://github.com/boranseasonnew/ytmusic-rust/releases/tag/v1.1.0) |
+| **Prism 2.0.0-alpha.4** · Ön sürüm | Windows x64 | [Taşınabilir EXE](https://github.com/boranseasonnew/ytmusic-rust/releases/download/v2.0.0-alpha.4/Prism-2.0.0-alpha.4-Windows-x64.exe) · [SHA-256](https://github.com/boranseasonnew/ytmusic-rust/releases/download/v2.0.0-alpha.4/SHA256SUMS.txt) |
+
+## Prism 2.0 ön sürümü
+
+Yerel dosyalarını ve YouTube Music kataloğunu aynı pencerede kullan. **Ctrl+K** ile ara, mikrofonla senkron sözleri aç. Hız, transpoze, bas ve yankı ayarlarını şarkıya özel kaydet. Döngü durumunu simgenin altındaki kapak renkli noktadan takip et.
+
+Bu imzasız ön sürümde hesap ve gömülü oynatıcı için WebView2 gerekiyor. Gerçek şarkılarda 403 sonrası oynatma, kişisel kitaplık ve Discord’da kapak görünümü doğrulanmadı. Gömülü Music oynatıcısında Prism efektleri kullanılamaz.
+
+[Sürüm notları](https://github.com/boranseasonnew/ytmusic-rust/releases/tag/v2.0.0-alpha.4) · [Kullanım ve derleme](https://github.com/boranseasonnew/ytmusic-rust/blob/v2.0.0-alpha.4/README.tr.md) · [Test raporu](https://github.com/boranseasonnew/ytmusic-rust/blob/v2.0.0-alpha.4/native/TESTING.tr.md)
+
+![Prism ses paneli ve örnek listeler](https://raw.githubusercontent.com/boranseasonnew/ytmusic-rust/v2.0.0-alpha.4/docs/prism-sound.png)
+
+## ytmusic-rust 1.1.0
+
+Aşağıdaki indirme bağlantıları, özellikler ve derleme adımları bu dalın kararlı sürümüne aittir.
 
 ![Örnek verilerle yüzen oynatıcı önizlemesini ve görünüm ayarlarını gösteren Yamalar paneli](docs/patches.png)
 
