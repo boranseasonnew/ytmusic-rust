@@ -83,7 +83,9 @@ function cueRows(text){
     const [,h,m,s,ms]=time.exec(lines[at]);
     const label=lines.slice(at+1).join('\n').replace(/<[^>]*>/g,'').trim();
     const stamp=Number(h||0)*3600+Number(m)*60+Number(s)+Number(ms)/1000;
-    if(label && Number.isFinite(stamp))rows.push([stamp,label,[]]);
+    const finish=lines[at].split('-->')[1]?.trim().match(/^(?:(\d+):)?(\d{2}):(\d{2})[.,](\d{3})/);
+    const end=finish?Number(finish[1]||0)*3600+Number(finish[2])*60+Number(finish[3])+Number(finish[4])/1000:NaN;
+    if(label && Number.isFinite(stamp)&&end>stamp)rows.push([stamp,label,[],end]);
   }
   return rows.sort((a,b)=>a[0]-b[0]);
 }

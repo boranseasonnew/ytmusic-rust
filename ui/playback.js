@@ -50,6 +50,7 @@ async function loadSegments(id){
     sponsorStatus=String(segments.length);
   }catch{if(!run.signal.aborted)sponsorStatus=t('unavailable');}
 }
+let loopLimit=0,loopRemaining=0;
 let timerEnd=0,timerHandle=0,loopA=null,loopB=null,stopOnEnd=false,lastSeek=0;
 function sleepTimer(minutes){
   clearTimeout(timerHandle);timerEnd=0;stopOnEnd=minutes===-1;
@@ -88,6 +89,7 @@ function command(action){
       if(current())store.dispatch({type:'SET_REPEAT',payload:modes[(modes.indexOf(current().repeatMode)+1)%3]});
       break;
     case 'a':
+      loopRemaining=loopLimit;
       if(m){loopA=m.currentTime;loopB=null;notice('A ✓');}
       break;
     case 'b':
@@ -102,7 +104,7 @@ function command(action){
 function syncTrack(){
   const m=media(),id=selection()?.videoId;
   if(!m || !validId(id) || m.readyState<1 || adActive() || id===loadedId)return;
-  loadedId=id;loopA=loopB=null;lastPosition=-1;
+  loadedId=id;loopLimit=loopRemaining=0;loopA=loopB=null;lastPosition=-1;
   lookupVotes(id);loadSegments(id);trackLyrics(id);pointRestore();
   refresh();
 }
@@ -123,7 +125,10 @@ function updateMedia(m){
   const q=current();
   const indexed=renderer(q?.items?.[q?.selectedItemIndex]);
   if(!loadedId || (indexed?.selected && indexed.videoId!==loadedId))syncTrack();
-  if(loopA!==null && loopB!==null && m.currentTime>=loopB)m.currentTime=loopA;
+  if(loopA!==null && loopB!==null && m.currentTime>=loopB){
+    if(loopRemaining===1){loopA=loopB=null;loopRemaining=loopLimit;}
+    else{if(loopRemaining>1)loopRemaining--;m.currentTime=loopA;}
+  }
   if(prefs.sponsor && sponsorId===loadedId && Date.now()-lastSeek>1000){
     const hit=segments.find(([a,b])=>m.currentTime>=a && m.currentTime<b-.1 && b<=m.duration+.2);
     if(hit){lastSeek=Date.now();m.currentTime=hit[1];notice('SponsorBlock · '+t('skip'));}

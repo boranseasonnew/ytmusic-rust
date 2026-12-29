@@ -122,7 +122,10 @@ pub fn install(
         .text("play", t("toggle"))
         .text("next", t("next"))
         .separator()
-        .text("local", t("local"))
+        .text("local", t("local"));
+    #[cfg(feature="studio")]
+    let menu=menu.text("live","Prism Live · ♫").text("prism",format!("Prism · {}",t("home"))).text("studio","Prism Studio");
+    let menu=menu
         .text("patches", t("patches"))
         .text("login", "Google · YouTube Music ↗")
         .text("home", format!("YouTube Music · {}", t("home")))
@@ -140,7 +143,7 @@ pub fn install(
         }
     }
     let mut builder = TrayIconBuilder::new()
-        .tooltip("ytmusic-rust")
+        .tooltip("Prism")
         .menu(&menu)
         .show_menu_on_left_click(false);
     if let Some(icon) = app.default_window_icon() {
@@ -162,6 +165,20 @@ pub fn install(
             return;
         }
         let result = match command {
+            #[cfg(feature="studio")]
+            "live"=>{
+                if let Err(e)=app.state::<crate::live::Live>().toggle(&win){eprintln!("Prism Live {e}")}
+                return
+            },
+            #[cfg(feature="studio")]
+            "studio"|"prism"=>{
+                if std::env::current_exe().and_then(|exe|{
+                    let mut launch=std::process::Command::new(exe);
+                    if command=="studio"{launch.arg("--studio");}
+                    launch.spawn()
+                }).is_ok(){app.exit(0);}
+                return
+            },
             "local"=>{
                 if let Some(w)=app.get_webview_window("local"){let _=show(&w);return;}
                 let app=app.clone();
@@ -170,7 +187,7 @@ pub fn install(
                     let mut dict=crate::locale::strings(&lang);
                     dict["lang"]=lang.into();
                     let _=tauri::WebviewWindowBuilder::new(&app,"local",tauri::WebviewUrl::App("local.html".into()))
-                        .title("ytmusic-rust").inner_size(820.,600.).min_inner_size(660.,550.)
+                        .title("Prism").inner_size(820.,600.).min_inner_size(660.,550.)
                         .initialization_script(format!("window.localLabels={dict};"))
                         .on_new_window(|_,_|tauri::webview::NewWindowResponse::Deny)
                         .build();

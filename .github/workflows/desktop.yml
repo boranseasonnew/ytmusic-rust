@@ -52,7 +52,7 @@ jobs:
         if: runner.os == 'Linux'
         run: |
           sudo apt-get update
-          sudo apt-get install -y xvfb xauth libwebkit2gtk-4.1-dev libayatana-appindicator3-dev librsvg2-dev libxdo-dev libfuse2 patchelf xdg-utils gstreamer1.0-tools gstreamer1.0-plugins-good gstreamer1.0-plugins-bad gstreamer1.0-libav
+          sudo apt-get install -y xvfb xauth libasound2-dev libwebkit2gtk-4.1-dev libayatana-appindicator3-dev librsvg2-dev libxdo-dev libfuse2 patchelf xdg-utils gstreamer1.0-tools gstreamer1.0-plugins-good gstreamer1.0-plugins-bad gstreamer1.0-libav
 
       - uses: actions/setup-node@v6
         with:
@@ -71,6 +71,9 @@ jobs:
           key: ${{ matrix.platform }}
 
       - run: npm ci
+
+      - name: Test native playback and layout on the host
+        run: cargo test --release --locked --manifest-path native/Cargo.toml --lib
 
       - name: Test playback and desktop logic
         if: runner.os == 'Linux'
@@ -105,12 +108,15 @@ jobs:
         if: runner.os == 'Linux'
         run: |
           dpkg-deb -x target/release/bundle/deb/*.deb "$RUNNER_TEMP/check"
+          xvfb-run -a "$RUNNER_TEMP/check/usr/bin/ytmusic-rust" --native-smoke-test
           xvfb-run -a "$RUNNER_TEMP/check/usr/bin/ytmusic-rust" --smoke-test
 
       - name: Check Windows webview startup
         if: runner.os == 'Windows'
         shell: pwsh
         run: |
+          $native = Start-Process -FilePath target/release/ytmusic-rust.exe -ArgumentList '--native-smoke-test --verify-login' -WindowStyle Hidden -PassThru -Wait
+          if ($native.ExitCode -ne 0) { throw "Native startup failed" }
           $check = Start-Process -FilePath target/release/ytmusic-rust.exe -ArgumentList '--smoke-test' -WindowStyle Hidden -PassThru -Wait
           if ($check.ExitCode -ne 0) { throw "Startup failed" }
 
@@ -124,7 +130,7 @@ jobs:
 
       - uses: actions/upload-artifact@v4
         with:
-          name: ytmusic-rust-${{ matrix.platform }}
+          name: Prism-${{ matrix.platform }}
           path: ${{ matrix.artifacts }}
           if-no-files-found: error
           compression-level: 0

@@ -31,7 +31,7 @@ const defaults={
   ads:true, filter:true, skipAds:true, quietAds:true, sponsor:false, nonMusic:false, hideVideo:false,
   estimate:true,onlineLyrics:false,karaoke:true,offset:0,nearby:true,floatingLyrics:false,followLine:true,blurLines:false,
   compact:false, sidebar:false, noShorts:false, noPodcasts:false, focus:false, cleanLinks:false,
-  chords:true, lyrics:false, lyricsSize:20, minimal:false, autoresume:false,
+  chords:true, lyrics:true, lyricsSize:20, minimal:false, autoresume:false,
   dbl:false, endPause:false, accent:270,dock:false,mono:false,balance:0
 };
 const limits={offset:[-5000,5000],blur:[0,48],radius:[0,48],opacity:[30,100],width:[80,100],speed:[50,200],step:[1,20],seek:[2,60],lyricsSize:[14,40],balance:[-100,100],accent:[0,360]};

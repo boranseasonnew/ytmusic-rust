@@ -4,5 +4,5 @@
   "windows":["music"],
   "local":false,
   "remote":{"urls":["https://music.youtube.com/*"]},
-  "permissions":["allow-toggle-mini","allow-record-listen","allow-sharing","allow-show-updates","allow-discord-activity","allow-discord-status","allow-show-discord"]
+  "permissions":["allow-live-frame","allow-toggle-mini","allow-record-listen","allow-sharing","allow-show-updates","allow-discord-activity","allow-discord-status","allow-show-discord"]
 }

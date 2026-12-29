@@ -161,7 +161,9 @@
     "trackOffset": "Timing per track (turn off to clear)",
     "discordArt": "Show artwork",
     "discordTime": "Show timestamps",
-    "discordClean": "Clean track details"
+    "discordClean": "Clean track details",
+    "moment": "Save moment",
+    "tapAlign": "Shift-click a line when you hear it"
   },
   "tr": {
     "name": "Türkçe",
@@ -325,7 +327,9 @@
     "trackOffset": "Şarkıya özel zamanlama (kapatınca silinir)",
     "discordArt": "Kapağı göster",
     "discordTime": "Süreyi göster",
-    "discordClean": "Şarkı bilgisini sadeleştir"
+    "discordClean": "Şarkı bilgisini sadeleştir",
+    "moment": "İşaretle",
+    "tapAlign": "Satırı duyunca Shift tuşuyla birlikte tıkla"
   },
   "es": {
     "name": "Español",
@@ -489,7 +493,9 @@
     "trackOffset": "Ajuste por canción (desactivar para borrar)",
     "discordArt": "Mostrar portada",
     "discordTime": "Mostrar tiempos",
-    "discordClean": "Simplificar títulos"
+    "discordClean": "Simplificar títulos",
+    "moment": "Guardar momento",
+    "tapAlign": "Mayús + clic al oír la línea"
   },
   "de": {
     "name": "Deutsch",
@@ -653,7 +659,9 @@
     "trackOffset": "Versatz pro Titel (Aus löscht Werte)",
     "discordArt": "Cover anzeigen",
     "discordTime": "Zeiten anzeigen",
-    "discordClean": "Titel bereinigen"
+    "discordClean": "Titel bereinigen",
+    "moment": "Markieren",
+    "tapAlign": "Beim Hören mit Umschalt klicken"
   },
   "fr": {
     "name": "Français",
@@ -817,7 +825,9 @@
     "trackOffset": "Décalage par titre (désactiver pour effacer)",
     "discordArt": "Afficher la pochette",
     "discordTime": "Afficher la durée",
-    "discordClean": "Simplifier les titres"
+    "discordClean": "Simplifier les titres",
+    "moment": "Marquer",
+    "tapAlign": "Maj + clic en entendant la ligne"
   },
   "it": {
     "name": "Italiano",
@@ -981,7 +991,9 @@
     "trackOffset": "Ritardo per brano (disattiva per cancellare)",
     "discordArt": "Mostra copertina",
     "discordTime": "Mostra tempi",
-    "discordClean": "Semplifica titoli"
+    "discordClean": "Semplifica titoli",
+    "moment": "Segna",
+    "tapAlign": "Maiusc + clic quando senti il verso"
   },
   "pt": {
     "name": "Português",
@@ -1145,7 +1157,9 @@
     "trackOffset": "Ajuste por faixa (desative para apagar)",
     "discordArt": "Mostrar capa",
     "discordTime": "Mostrar tempo",
-    "discordClean": "Simplificar títulos"
+    "discordClean": "Simplificar títulos",
+    "moment": "Marcar",
+    "tapAlign": "Shift + clique ao ouvir o verso"
   },
   "nl": {
     "name": "Nederlands",
@@ -1309,7 +1323,9 @@
     "trackOffset": "Timing per nummer (uit wist alles)",
     "discordArt": "Hoes tonen",
     "discordTime": "Tijd tonen",
-    "discordClean": "Titels opschonen"
+    "discordClean": "Titels opschonen",
+    "moment": "Markeren",
+    "tapAlign": "Shift-klik wanneer je de regel hoort"
   },
   "pl": {
     "name": "Polski",
@@ -1473,7 +1489,9 @@
     "trackOffset": "Przesunięcie utworu (wyłącz, aby usunąć)",
     "discordArt": "Pokaż okładkę",
     "discordTime": "Pokaż czas",
-    "discordClean": "Uprość tytuły"
+    "discordClean": "Uprość tytuły",
+    "moment": "Zaznacz",
+    "tapAlign": "Shift + klik, gdy usłyszysz wers"
   },
   "ru": {
     "name": "Русский",
@@ -1637,7 +1655,9 @@
     "trackOffset": "Сдвиг по трекам (отключение удалит)",
     "discordArt": "Показывать обложку",
     "discordTime": "Показывать время",
-    "discordClean": "Упростить названия"
+    "discordClean": "Упростить названия",
+    "moment": "Отметить",
+    "tapAlign": "Нажмите Shift и щёлкните по звучащей строке"
   },
   "uk": {
     "name": "Українська",
@@ -1801,7 +1821,9 @@
     "trackOffset": "Зсув для треку (вимкнення видаляє)",
     "discordArt": "Показувати обкладинку",
     "discordTime": "Показувати час",
-    "discordClean": "Спростити назви"
+    "discordClean": "Спростити назви",
+    "moment": "Позначити",
+    "tapAlign": "Натисніть Shift і клацніть рядок, коли почуєте його"
   },
   "ja": {
     "name": "日本語",
@@ -1965,7 +1987,9 @@
     "trackOffset": "曲別の補正（オフで削除）",
     "discordArt": "ジャケットを表示",
     "discordTime": "時間を表示",
-    "discordClean": "曲名を簡略化"
+    "discordClean": "曲名を簡略化",
+    "moment": "位置を保存",
+    "tapAlign": "聞こえた行を Shift + クリック"
   },
   "ko": {
     "name": "한국어",
@@ -2129,7 +2153,9 @@
     "trackOffset": "곡별 시간 보정 (끄면 삭제)",
     "discordArt": "표지 표시",
     "discordTime": "시간 표시",
-    "discordClean": "제목 정리"
+    "discordClean": "제목 정리",
+    "moment": "위치 저장",
+    "tapAlign": "들리는 줄을 Shift 키와 함께 클릭하세요"
   },
   "zh": {
     "name": "简体中文",
@@ -2293,7 +2319,9 @@
     "trackOffset": "单曲时间调整（关闭即清除）",
     "discordArt": "显示封面",
     "discordTime": "显示时间",
-    "discordClean": "精简标题"
+    "discordClean": "精简标题",
+    "moment": "添加标记",
+    "tapAlign": "听到歌词时按住 Shift 点击该行"
   },
   "hi": {
     "name": "हिन्दी",
@@ -2457,7 +2485,9 @@
     "trackOffset": "हर गाने का समय (बंद करने पर मिटेगा)",
     "discordArt": "कवर दिखाएँ",
     "discordTime": "समय दिखाएँ",
-    "discordClean": "शीर्षक सरल करें"
+    "discordClean": "शीर्षक सरल करें",
+    "moment": "चिह्न लगाएँ",
+    "tapAlign": "पंक्ति सुनते ही Shift दबाकर क्लिक करें"
   },
   "id": {
     "name": "Bahasa Indonesia",
@@ -2621,7 +2651,9 @@
     "trackOffset": "Waktu per lagu (matikan untuk menghapus)",
     "discordArt": "Tampilkan sampul",
     "discordTime": "Tampilkan waktu",
-    "discordClean": "Sederhanakan judul"
+    "discordClean": "Sederhanakan judul",
+    "moment": "Tandai",
+    "tapAlign": "Shift + klik saat baris terdengar"
   },
   "vi": {
     "name": "Tiếng Việt",
@@ -2785,7 +2817,9 @@
     "trackOffset": "Độ lệch từng bài (tắt để xóa)",
     "discordArt": "Hiện ảnh bìa",
     "discordTime": "Hiện thời gian",
-    "discordClean": "Rút gọn tiêu đề"
+    "discordClean": "Rút gọn tiêu đề",
+    "moment": "Đánh dấu",
+    "tapAlign": "Shift + nhấp khi nghe câu hát"
   },
   "th": {
     "name": "ไทย",
@@ -2949,7 +2983,9 @@
     "trackOffset": "ปรับเวลาแต่ละเพลง (ปิดเพื่อลบ)",
     "discordArt": "แสดงปก",
     "discordTime": "แสดงเวลา",
-    "discordClean": "ย่อชื่อเพลง"
+    "discordClean": "ย่อชื่อเพลง",
+    "moment": "ทำเครื่องหมาย",
+    "tapAlign": "กด Shift แล้วคลิกบรรทัดเมื่อได้ยิน"
   },
   "ro": {
     "name": "Română",
@@ -3113,7 +3149,9 @@
     "trackOffset": "Decalaj pe piesă (dezactivează pentru ștergere)",
     "discordArt": "Arată coperta",
     "discordTime": "Arată timpul",
-    "discordClean": "Simplifică titlurile"
+    "discordClean": "Simplifică titlurile",
+    "moment": "Marchează",
+    "tapAlign": "Shift + clic când auzi versul"
   },
   "sv": {
     "name": "Svenska",
@@ -3277,7 +3315,9 @@
     "trackOffset": "Tid per låt (av raderar)",
     "discordArt": "Visa omslag",
     "discordTime": "Visa tid",
-    "discordClean": "Förenkla titlar"
+    "discordClean": "Förenkla titlar",
+    "moment": "Markera",
+    "tapAlign": "Skift-klicka när du hör raden"
   },
   "cs": {
     "name": "Čeština",
@@ -3441,6 +3481,8 @@
     "trackOffset": "Posun pro skladbu (vypnutí smaže)",
     "discordArt": "Zobrazit obal",
     "discordTime": "Zobrazit čas",
-    "discordClean": "Zjednodušit názvy"
+    "discordClean": "Zjednodušit názvy",
+    "moment": "Označit",
+    "tapAlign": "Při poslechu klikni na řádek se Shiftem"
   }
 }

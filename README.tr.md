@@ -1,76 +1,53 @@
-# ytmusic-rust
+# Prism
 
-Senkronize şarkı sözleri, mini oynatıcı ve reklam filtreleme ile YouTube Music masaüstünde.
+[English](README.md) · [Türkçe](README.tr.md)
 
-![Örnek verilerle yüzen oynatıcı önizlemesini ve görünüm ayarlarını gösteren Yamalar paneli](docs/patches.png)
+Prism, Windows’ta yerel ses dosyalarını ve YouTube Music kataloğunu aynı pencerede kullanabileceğin bir masaüstü oynatıcı. **2.0.0-alpha.4 bir ön sürümdür.** Kararlı sürüm için [ytmusic-rust 1.1.0](https://github.com/boranseasonnew/ytmusic-rust/releases/tag/v1.1.0) sayfasına git.
 
-## İndir
+[Windows x64 EXE’yi indir](https://github.com/boranseasonnew/ytmusic-rust/releases/download/v2.0.0-alpha.4/Prism-2.0.0-alpha.4-Windows-x64.exe) · [Sürüm notları](https://github.com/boranseasonnew/ytmusic-rust/releases/tag/v2.0.0-alpha.4) · [SHA-256](https://github.com/boranseasonnew/ytmusic-rust/releases/download/v2.0.0-alpha.4/SHA256SUMS.txt)
 
-[İngilizce rehber](README.md) · [Sürüm notları](https://github.com/boranseasonnew/ytmusic-rust/releases/tag/v1.1.0) · [SHA-256 sağlama toplamları](https://github.com/boranseasonnew/ytmusic-rust/releases/download/v1.1.0/SHA256SUMS.txt)
+## İlk dinleme
 
-| Platform | 1.1.0 sürümünü indir | Kurulum |
-| --- | --- | --- |
-| Windows x64 | [Kurulum EXE](https://github.com/boranseasonnew/ytmusic-rust/releases/download/v1.1.0/ytmusic-rust_1.1.0_x64-setup.exe) | Kurulum dosyasını çalıştır. |
-| Linux x64 | [DEB](https://github.com/boranseasonnew/ytmusic-rust/releases/download/v1.1.0/ytmusic-rust_1.1.0_amd64.deb) veya [AppImage](https://github.com/boranseasonnew/ytmusic-rust/releases/download/v1.1.0/ytmusic-rust_1.1.0_amd64.AppImage) | DEB paketini kur veya AppImage dosyasına çalıştırma izni ver. |
-| macOS Apple silicon | [Apple silicon DMG](https://github.com/boranseasonnew/ytmusic-rust/releases/download/v1.1.0/ytmusic-rust_1.1.0_aarch64.dmg) | Uygulamayı Applications klasörüne sürükle. |
-| macOS Intel | [Intel DMG](https://github.com/boranseasonnew/ytmusic-rust/releases/download/v1.1.0/ytmusic-rust_1.1.0_x64.dmg) | Uygulamayı Applications klasörüne sürükle. |
+1. EXE’yi aç ve **Müziğim** bölümüne bir ses dosyası sürükle. Kurulum gerekmez. Bu ön sürüm dijital olarak imzalanmadı.
+2. Alt çubukta ses seviyesinin yanındaki ayar simgesini aç. **Slowed**, **Daycore**, **Nightcore** veya **Sped up** seç. Hızı 0,5× ile 2× arasında, transpozeyi bir oktav aşağı veya yukarı ayarlayabilirsin.
+3. **Bu şarkı için hatırla** seçeneği, parçaya döndüğünde o ses ayarlarını geri getirir. Diğer parçalar genel ayarları kullanır. **Normale dön** efektleri sıfırlar.
+4. Döngü açıkken simgenin altında kapaktan renk alan bir nokta görünür. Tekrar basınca nokta kaybolur ve çalma sırası devam eder.
 
-**Bu paketlerde dağıtım imzalama sertifikası ve Apple onayı yoktur.** İşletim sistemin yayıncı uyarısı gösterebilir veya uygulamayı engelleyebilir. Müzik dinlemek için internet bağlantısı gerekir. Linux’ta sistem tepsisi desteği masaüstü ortamına göre değişir.
+![Örnek listelerde ses efektleri, şarkıya özel kayıt ve döngü noktası](docs/prism-sound.png)
 
-1.0.0 sürümünden mi geçiyorsun? Yukarıdaki uygun paketi bir kez kur. Sonraki sürümler için **Yamalar → Masaüstü → Güncellemeleri kontrol et** yolunu izle. Windows x64’te onay verdiğinde uygulama kurulum dosyasını indirip çalıştırabilir. Linux ve macOS’ta yalnızca sürüm kontrolü yapılır.
+*Ekran görüntüsünde yerel test verileri kullanıldı.*
 
-## Özellikler
+## Arama, listeler ve sözler
 
-- **Oturumu geri yükleme.** Tekrar modunu, karışık çalma ayarını ve ses düzeyini hatırlar. İstersen çalma sırasını ve kaldığın konumu da geri yükleyebilirsin.
-- **Senkronize şarkı sözleri.** LRC, SRT veya WebVTT dosyası yükle ya da LRCLIB aramasını aç. İlgili ana gitmek için bir satıra tıkla. Zamanlama düzeltmelerini her şarkı için ayrı kaydedebilirsin. ≈ işareti zamanlamanın tahmini olduğunu gösterir.
-- **Mini oynatıcı.** Tekrar düğmesi ve süre önizlemesi olan kompakt oynatıcı.
-- **Ses kontrolleri.** Kapak üzerinde sesi ayarla, bir bölümü döngüye al veya uyumlu web görünümlerinde on bantlı ekolayzırı kullan.
-- **Reklam filtreleme.** Desteklenen oynatıcı yanıtlarını ve bilinen reklam sunucularını filtrele. SponsorBlock isteğe bağlıdır. Bazı reklamlar yine de oynatılabilir.
-- **Özelleştirilebilir arayüz.** Yamalar bölümünde 21 dilde arama yap ve Discord Rich Presence’ta hangi bilgilerin görüneceğini seç.
+- **Ctrl+K** ile ara. Ok tuşlarıyla öneri, şarkı, sanatçı ve albümler arasında gez. **Enter** seçer, **Esc** paneli kapatır. Canlı öneriler açıksa iki karakterden sonra metin YouTube Music’e gider. Tercihi **Ayarlar → Gizlilik** bölümünde değiştirebilirsin.
+- Yerel listede **Listeyi düzenle** ile etiket ekle. Listeler ekranında örneğin `#gece` yaz. **Ctrl+F** ile açık listedeki parçaları filtrele. **Ctrl+Z** son yerel silme işlemini sekiz saniye içinde geri alabilir.
+- **Mikrofon** veya **Ctrl+L** sözleri açar. LRC, SRT ya da VTT dosyasını pencereye bırak. Bir satıra basarak o ana git, tekerlekle sözleri incele ve **Takibe dön** ile çalmayı izle. **Esc** önceki görünüme döner.
+- **Q** sırayı, **Ctrl+M** mini oynatıcıyı, **Ctrl+,** ayarları, **Ctrl+Shift+P** komut aramasını açar. **Alt+← / →** ile gezinebilirsin.
 
-[Özellik rehberi](docs/FEATURES.md) · [Bilinen sınırlamalar](docs/FEATURES.md#limitations)
+## Hesap ve sınırlar
 
-## Kısayollar
+Windows’ta hesap ve gömülü oynatıcı WebView2 kullanır. Google’ın kendi penceresinden giriş yap. Pencere kendiliğinden kapanmazsa **Prism’e dön** veya **Ctrl+Enter** ile kitaplığı yeniden denetle. Başarısız yenilemede önceki liste ve filtre korunur. Hesap listelerini oluşturma ve düzenleme işlemlerini Music’in kendi düzenleyicisinde tamamlarsın.
 
-Önce uygulama penceresine odaklan. **Yamalar** panelini üst araç çubuğundaki ayar simgesinden de açabilirsin.
+Doğrudan ses isteği reddedilirse Music aynı pencerenin içinde açılabilir. Oynatmayı sayfadan başlatmak gerekebilir. Gömülü oynatıcı kendi sesini yönetir. Prism efektleri, söz zamanı ve otomatik sıra takibi burada çalışmaz. Gerçek sorunlu şarkıda 403 sonrası oynatma, kişisel kitaplık ve Discord’da kapak görünümü henüz doğrulanmadı.
 
-| Kısayol | İşlev |
-| --- | --- |
-| `Ctrl + Alt + P` / `Esc` | Yamalar panelini aç veya kapat / paneli kapat |
-| `Ctrl + Alt + M` | Mini oynatıcıyı aç veya kapat |
-| `Shift + ←` / `Shift + →` | Geri / ileri sar |
-| `Shift + ↑` / `Shift + ↓` | Oynatıcının sesini artır / azalt |
-| `Shift + M` | Sesi kapat veya geri aç |
-| `Shift + R` / `Shift + S` | Tekrar modunu değiştir / karışık çalmayı aç veya kapat |
-| `Shift + A` / `Shift + B` / `Shift + X` | Döngünün başlangıcını / bitişini işaretle / döngüyü temizle |
+Discord paylaşımı her açılışta kapalıdır. Kapak önizlemesi tek başına bir şey göndermez. Genel katalog kapağı için oturum paylaşımını ve kapak bağlantısı iznini aç. Yerel dosyalar, hesap kitaplığından seçilen parçalar ve gömülü oynatma paylaşılmaz.
+
+[Test raporu](native/TESTING.tr.md) · [Gizlilik](docs/PRIVACY.md) · [Aeri karşılaştırması](native/REFERENCE.md) · [Morphe matrisi](native/MORPHE.tr.md)
 
 ## Kaynaktan derleme
 
-Rust’ın kararlı sürümünü, npm ile birlikte Node.js 24’ü ve [Tauri için gerekli araçları](https://v2.tauri.app/start/prerequisites/) kur. Windows, macOS ve Ubuntu bağımlılıkları için [platform kurulumuna](docs/FEATURES.md#platform-setup) bak.
+Windows için Rust, MSVC, Windows SDK, Node.js ve [Tauri gereksinimleri](https://v2.tauri.app/start/prerequisites/) gerekir.
 
 ```sh
-git clone https://github.com/boranseasonnew/ytmusic-rust.git
+git clone --branch v2.0.0-alpha.4 https://github.com/boranseasonnew/ytmusic-rust.git
 cd ytmusic-rust
 npm ci
-npm run tauri -- dev
-```
-
-Testleri çalıştırmadan ve paket oluşturmadan önce geliştirme modunda çalışan uygulamayı durdur.
-
-```sh
 npm test
-cargo test --locked
-npm run tauri -- build
+cargo test --locked --release --manifest-path native/Cargo.toml --lib
+cargo test --locked --release --features custom-protocol
+cargo build --locked --release --features custom-protocol
 ```
 
-Yerel kurulum paketleri `target/release/bundle/` dizinine kaydedilir. Proje [GPL-3.0-only](LICENSE) lisansını kullanır.
+Çıktı `target/release/ytmusic-rust.exe` yolundadır. `--mini` mini oynatıcıyı, `--studio` Studio’yu açar. Test amaçlı `visual-test` derlemesini dağıtma.
 
-## Gizlilik
-
-- **Bu cihazda kalanlar.** Tercihler, kayıtlı çalma sıraları ve şarkıya özel söz zamanlamaları, YouTube Music’in okuyabildiği web görünümü depolamasında kalır. Sıra kaydı varsayılan olarak kapalıdır.
-- **Paylaşılan bilgiler.** Etkinleştirirsen LRCLIB, SponsorBlock, Return YouTube Dislike, Last.fm, ListenBrainz ve Discord parça bilgilerini veya kimliklerini alır. Dinleme geçmişin herkese açık olabilir. Elle güncelleme kontrolü GitHub’a bağlanır.
-- **Hesaplar ve giriş.** **Aynı profili kullanan hesaplar aynı kayıtlı çalma sırasını görebilir.** Discord paylaşım izni de o profildeki tüm hesaplar için geçerlidir. Giriş bilgilerini ve dışa aktardığın sıraları gizli tut. Google uygulama içinden girişi reddedebilir. Entegrasyonları açmadan önce [veri akışlarını, günlükleri ve güvenlik uyarılarını](docs/PRIVACY.md) incele.
-
-## Bağımsızlık beyanı
-
-ytmusic-rust’ın YouTube veya Google ile resmî bağlantısı yoktur. Bu şirketler projeyi onaylamaz ve projeye sponsor olmaz.
+Prism, **boranseason** tarafından geliştirilen bağımsız bir projedir. Google veya YouTube ile bağlantısı yoktur. [GPL-3.0-only](LICENSE).

@@ -4,7 +4,7 @@ function parseLrc(text){
   const offset=Number(text.match(/\[offset:\s*([+-]?\d+)\]/i)?.[1]||0)/1000;
   const seconds=(match)=>Math.max(0,Number(match[1])*60+Number(match[2])+offset);
   for(const line of text.split(/\r?\n/)){
-    const body=line.replace(/\[\d+:\d{1,2}(?:\.\d+)?\]/g,'').trim();
+    const body=line.replace(/\[\d+:\d{1,2}(?:\.\d+)?\]/g,'').trim().replace(/^v[12]:\s*/i,'');
     const plain=body.replace(/<\d+:\d{1,2}(?:\.\d+)?>/g,'').trim();
     const timed=[...body.matchAll(/<(\d+):(\d{1,2}(?:\.\d+)?)>([^<]*)/g)]
       .map(m=>[seconds(m),m[3]]);
@@ -21,6 +21,16 @@ function parseLrc(text){
     }
   }
   return rows.sort((a,b)=>a[0]-b[0]);
+}
+function rowEnd(rows,index,duration){
+  const [start,,words,until]=rows[index];
+  if(Number.isFinite(until))return until;
+  const last=words?.at(-1);
+  if(last && last[0]>start && !last[1].trim())return last[0];
+  let lo=index+1,hi=rows.length;
+  while(lo<hi){const mid=(lo+hi)>>1;if(rows[mid][0]<=start)lo=mid+1;else hi=mid;}
+  const end=rows[lo]?.[0]??duration;
+  return last&&last[0]>=end?last[0]+.6:end;
 }
 // Use explicit word or syllable cues first. Plain line cues can only approximate speech.
 function lyricPieces(parent,row,next){
@@ -54,6 +64,7 @@ function fillLyrics(pieces,time){
     const fraction=clamp((time-start)/Math.max(.01,end-start),0,1);
     if(span.lastFraction===fraction && (fraction===1||fraction===0))continue;
     span.lastFraction=fraction;
+    if(prefs.motion&&!prefs.lite)span.style.setProperty('--rise',(-.065*Math.sin(Math.PI*fraction)).toFixed(3)+'em');
     span.style.setProperty('--fill',(100*fraction).toFixed(2)+'%');
     span.classList.toggle('singing',fraction>0&&fraction<1&&!prefs.lite&&prefs.motion);
   }
@@ -176,7 +187,7 @@ function buildLyricsDisplay(words){
       const time=m.currentTime+lyricOffset()/1000;
       if(activeRow(lrc,time)!==index){draw();return;}
       fillLyrics(pieces,time);
-      if(time<pieces.at(-1)[2])frame=requestAnimationFrame(tick);
+      if(pieces.some(piece=>time<piece[2]))frame=requestAnimationFrame(tick);
     };
     if(!m.paused&&!prefs.lite&&prefs.motion)frame=requestAnimationFrame(tick);
   }
@@ -191,6 +202,7 @@ function buildLyricsDisplay(words){
     if(!prefs.lyrics || !m || !lrc.length || lrcId!==loadedId || adActive()){
       words.hidden=true;panel.reset();return;
     }
+    alignSource(m);
     const time=m.currentTime+lyricOffset()/1000;
     const i=activeRow(lrc,time);
     const panelPieces=panel.update(i,time,m);

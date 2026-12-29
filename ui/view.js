@@ -67,6 +67,7 @@ function button(parent,title,run,image,only=false){
   b.onclick=run;return b;
 }
 function start(){
+  installLive();
   const host=element(document.documentElement,'div','',{lang:language});
   const root=host.attachShadow({mode:'closed'});
   element(root,'style',theme);
@@ -97,7 +98,7 @@ function start(){
   const main=element(body,'main');
   const footer=element(frame,'footer');
   const status=element(footer,'span','',{id:'status'});
-  element(footer,'span','ytmusic-rust   /   1.1.0');
+  element(footer,'span','Prism   /   2.0 α3');
   const mini=element(root,'div','',{id:'mini'});
   let section=7;
   const tabs=[];
@@ -141,7 +142,7 @@ function start(){
     const row=element(parent,'div','',{class:'between'});
     const art=element(row,'div','',{class:'art'});icon(art,'music');
     const meta=element(row,'div','',{class:'meta'});
-    const title=element(meta,'b','ytmusic-rust');
+    const title=element(meta,'b','Prism');
     const artist=element(meta,'small',t('select'));
     button(row,t('prev'),()=>command('previous'),'previous',true);
     const play=button(row,t('toggle'),()=>command('play'),'play',true);play.className='play';
@@ -150,7 +151,7 @@ function start(){
     return {row,update(){
       const selected=selection();
       const item=startup.find(v=>v.selected)||startup[0];
-      title.textContent=selected?.title?.runs?.[0]?.text||bar()?.querySelector('.title')?.textContent?.trim()||item?.title||'ytmusic-rust';
+      title.textContent=selected?.title?.runs?.[0]?.text||bar()?.querySelector('.title')?.textContent?.trim()||item?.title||'Prism';
       artist.textContent=selected?.shortBylineText?.runs?.[0]?.text||item?.artist||t('select');
       const src=bar()?.querySelector('img.image,.image img')?.currentSrc;
       if(src!==lastArt){
@@ -323,7 +324,7 @@ function start(){
       prefs.noGradient&&'ytmusic-player-page,ytmusic-player-page #background,ytmusic-player-page #player-page{background:#080808!important;background-image:none!important}',
       prefs.plain&&'ytmusic-browse-response,ytmusic-app-layout,#background.ytmusic-browse-response,ytmusic-nav-bar{background:#000!important}',
       (prefs.lite||!prefs.motion)&&'ytmusic-app *,ytmusic-app *::after,ytmusic-app *::before{transition:none!important;animation-duration:0.01ms!important;animation-iteration-count:1!important}',
-      prefs.motion&&!prefs.lite&&'@keyframes ytmr-menu-in{from{opacity:0;transform:translateY(-5px)}to{opacity:1;transform:none}}ytmusic-menu-popup-renderer,ytmusic-multi-page-menu-renderer{animation:ytmr-menu-in .18s ease-out!important}ytmusic-player-bar .image{transition:transform .2s ease!important}ytmusic-player-bar .image:hover{transform:scale(1.05)}',
+      prefs.motion&&!prefs.lite&&'@keyframes ytmr-arrive{from{opacity:0;translate:0 12px}to{opacity:1;translate:0 0}}ytmusic-browse-response :is(ytmusic-carousel-shelf-renderer,ytmusic-shelf-renderer):nth-child(-n+6){animation:ytmr-arrive .56s cubic-bezier(.2,.7,.15,1) backwards}ytmusic-browse-response :is(ytmusic-carousel-shelf-renderer,ytmusic-shelf-renderer):nth-child(2){animation-delay:45ms}ytmusic-browse-response :is(ytmusic-carousel-shelf-renderer,ytmusic-shelf-renderer):nth-child(3){animation-delay:90ms}ytmusic-browse-response :is(ytmusic-carousel-shelf-renderer,ytmusic-shelf-renderer):nth-child(n+4){animation-delay:135ms}@keyframes ytmr-menu-in{from{opacity:0;transform:translateY(-5px)}to{opacity:1;transform:none}}ytmusic-menu-popup-renderer,ytmusic-multi-page-menu-renderer{animation:ytmr-menu-in .18s ease-out!important}ytmusic-player-bar .image{transition:transform .2s ease!important}ytmusic-player-bar .image:hover{transform:scale(1.05)}',
       prefs.ads&&'ytmusic-mealbar-promo-renderer,ytmusic-statement-banner-renderer,ytmusic-promoted-sparkles-web-renderer,ytmusic-premium-upsell-renderer,ytmusic-banner-promo-renderer,ytmusic-guide-entry-renderer:has(a[href*="premium"]){display:none!important}',
       prefs.hideVideo&&'ytmusic-player video{visibility:hidden!important}',
       prefs.sidebar&&'#mini-guide,ytmusic-guide-renderer,ytmusic-mini-guide-renderer{display:none!important}ytmusic-app-layout{--ytmusic-guide-width:0px!important;--ytmusic-mini-guide-width:0px!important}',
@@ -568,7 +569,7 @@ function start(){
       p(t('backupInfo'));
       const row=actions();
       button(row,t('save'),()=>{
-        downloadJson('ytmusic-rust.json',{version:2,prefs,bands:levels});
+        downloadJson('Prism.json',{version:2,prefs,bands:levels});
       });
       fileAction(row,t('import'),'.json',text=>{
         const data=JSON.parse(text);if(data.version!==2||!data.prefs||typeof data.prefs!=='object')throw Error();

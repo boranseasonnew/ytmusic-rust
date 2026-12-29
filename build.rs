@@ -1,6 +1,7 @@
 fn main() {
     let manifest = tauri_build::AppManifest::new().commands(&[
         "toggle_mini",
+        "live_frame",
         "record_listen",
         "sharing",
         "show_updates",

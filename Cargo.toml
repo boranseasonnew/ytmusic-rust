@@ -1,14 +1,17 @@
 [package]
 name="ytmusic-rust"
-version="1.1.0"
+version="2.0.0-alpha.4"
 edition="2021"
 authors=["boranseason"]
 license="GPL-3.0-only"
 [features]
+default=["studio"]
+studio=["dep:ytmusic-rust-native"]
 custom-protocol= ["tauri/custom-protocol"]
 [build-dependencies]
 tauri-build= { version = "2", features = [] }
 [dependencies]
+ytmusic-rust-native={path="native",optional=true}
 tauri= {version="2",features= ["tray-icon"] }
 serde_json="1"
 semver="1"

@@ -39,7 +39,7 @@ fn open_dialog(
     }
     let labels = crate::locale::strings(&lang);
     WebviewWindowBuilder::new(app, label, WebviewUrl::App(page.into()))
-        .title("ytmusic-rust")
+        .title("Prism")
         .inner_size(460., 285.)
         .resizable(false)
         .center()
@@ -69,7 +69,7 @@ fn get(url: &str) -> Result<ureq::Body, ()> {
         .into();
     let r = agent
         .get(url)
-        .header("User-Agent", "ytmusic-rust updater")
+        .header("User-Agent", "Prism updater")
         .call()
         .map_err(|_| ())?;
     if !r.status().is_success() {
@@ -89,7 +89,7 @@ fn parse_release(data: &Value) -> Result<Value, ()> {
     }
     let current = env!("CARGO_PKG_VERSION");
     let newer = v > Version::parse(current).map_err(|_| ())?;
-    let file = format!("ytmusic-rust_{v}_x64-setup.exe");
+    let file = format!("Prism_{v}_x64-setup.exe");
     let assets = data["assets"].as_array().ok_or(())?;
     let size = assets
         .iter()
@@ -143,7 +143,7 @@ fn install(w: WebviewWindow, version: String) -> Result<(), ()> {
         return Err(());
     }
     let size = data["size"].as_u64().ok_or(())?;
-    let file = format!("ytmusic-rust_{version}_x64-setup.exe");
+    let file = format!("Prism_{version}_x64-setup.exe");
     let url = format!("https://github.com/{REPO}/releases/download/v{version}/{file}");
     let sig = get(&format!("{url}.sig"))?
         .with_config()

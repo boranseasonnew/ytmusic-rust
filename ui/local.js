@@ -3,7 +3,7 @@
 const el=id=>document.getElementById(id);
 const strings=window.localLabels;
 document.documentElement.lang=strings.lang;
-document.title=strings.local+' · ytmusic-rust';
+document.title=strings.local+' · Prism';
 for(const id of ['volTitle','crossfade','local'])el(id).textContent=strings[id];
 for(const id of ['prev','next','toggle','add','seek'])el(id).setAttribute('aria-label',strings[id]||strings.positionLabel);
 el('add').textContent='＋ '+strings.add;
